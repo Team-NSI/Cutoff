@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import {
   ArrowUpRight, Check, ChevronLeft, ChevronRight, Compass,
   Eye, EyeOff, Globe2, Info, Layers3, Maximize, Minus, Mountain,
-  Plus, RotateCcw, Satellite, Wind, X, Keyboard, CirclePlay, ShieldAlert,
+  Plus, RotateCcw, Satellite, Wind, X, Keyboard, CirclePlay,
 } from 'lucide-react';
 import type { Destination, GlobeHandle } from './components/Globe';
 import { displayTime, safeSourceUrl, type Dataset } from './api/contracts';
@@ -21,6 +21,7 @@ import { useWeatherGlobe } from './geospatial/useWeatherGlobe';
 import { areaNotices, featureBounds, type AreaNotice } from './geospatial/areaNotices';
 import type { PreviewScene } from './dev/RehearsalPreview';
 import { roadSampleBounds } from './geospatial/geometryBounds';
+import VulnerableAreasMenu from './components/VulnerableAreasMenu';
 
 const Globe = lazy(() => import('./components/Globe'));
 const RehearsalPreview = import.meta.env.DEV ? lazy(() => import('./dev/RehearsalPreview')) : null;
@@ -229,7 +230,7 @@ export default function App() {
           <button onClick={() => navigate('europe')}>Europe</button><ChevronRight size={13} />
           <button className={!municipality && !backend.scenario ? 'active' : ''} onClick={() => chooseMunicipality(null)}>Finland</button>
           <LocationSelector selected={municipality} scenarios={backend.catalog?.scenarios ?? []} onSelect={chooseMunicipality} onPreview={choosePreview} />
-          <button className="vulnerability-trigger" aria-label={`Vulnerable areas${notices.length ? ` · ${notices.length} mapped findings` : ''}`} aria-controls="information-panel" aria-expanded={infoOpen && !selected && !overlaySelection && perspective === 'vulnerability'} title="Explore historical exposure and what-if consequences" onClick={openVulnerability}><ShieldAlert size={16} /><span>Vulnerable areas</span>{notices.length > 0 && <b className="area-notice-count">{notices.length}</b>}</button>
+          <VulnerableAreasMenu notices={notices} scope={`${backend.scope}:${previewCity?.id ?? ''}`} preview={!!previewCity} onFocus={focusNotice} onDetails={openVulnerability} />
           <button ref={filmTrigger} className="storm-film-trigger" aria-haspopup="dialog" aria-controls="storm-hannes-film" aria-expanded={filmOpen} title="Watch the Storm Hannes rehearsal film" onClick={() => setFilmOpen(true)}><CirclePlay size={16} /><span>Storm Hannes</span></button>
         </nav>
         <div className="header-actions">
