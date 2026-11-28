@@ -75,6 +75,6 @@ export default function StormVideoDialog({ onClose, returnFocusRef }: { onClose:
       {state === 'ready' ? <video ref={video} src={videoSource} controls autoPlay muted playsInline preload="metadata" aria-label="Storm Hannes rehearsal film" onError={() => setState('failed')} /> :
         <div className="storm-film-empty" role="status"><Film size={32} aria-hidden="true" /><p>{state === 'checking' ? 'Preparing the film…' : state === 'missing' ? 'The rehearsal film is coming soon.' : 'The film could not be played. Please try again.'}</p>{state !== 'checking' && <button className="text-button" onClick={() => setAttempt(value => value + 1)}><RotateCcw size={14} />Check again</button>}</div>}
     </div>
-    <div className="storm-film-caption"><p id="storm-film-description">Rehearsal visualisation · not live monitoring. Film playback is separate from the selected study’s analytical results.</p>{state === 'ready' && <span>Starts muted · enable sound in the player</span>}</div>
+    <div className="storm-film-caption"><p id="storm-film-description">Rehearsal visualisation · simulation and data in context.</p></div>
   </dialog>;
 }
