@@ -16,6 +16,7 @@ export default function ScenarioOverview({ backend, municipality, onStudy, onRoa
   const [ids, setIds] = useState<string[]>([]), [reason, setReason] = useState(''), [description, setDescription] = useState(''), [ack, setAck] = useState(false), [formError, setFormError] = useState('');
   const [previewError, setPreviewError] = useState(false);
   const observation = evidence.exposure?.weather.reading;
+  const observationValue = backend.time || scenario?.available_weather_timestamps_utc.find(time => Date.parse(time) === Date.parse(observation?.timestamp_utc ?? '')) || '';
   const requestScope = `${scope}:${observation?.timestamp_utc ?? ''}:${type}:${JSON.stringify(ids)}:${reason}:${description}:${ack}`;
   const exercise = useBackendRehearsal(requestScope);
   const physicalIds = useMemo(() => [...new Set((evidence.forest?.features ?? []).flatMap(f => typeof f.properties.physical_segment_id === 'string' ? [f.properties.physical_segment_id] : []))].sort(), [evidence.forest]);
@@ -43,6 +44,7 @@ export default function ScenarioOverview({ backend, municipality, onStudy, onRoa
       <label className="analysis-field">Available study<select value={scenario.scenario_id} onChange={e => { const s = backend.scenarios.find(s => s.scenario_id === e.target.value); if (s) onStudy(s); }}>{backend.scenarios.map(s => <option key={s.scenario_id} value={s.scenario_id}>{s.name}</option>)}</select></label>
       <p className="muted-note">Coverage: {number(scenario.study_area.radius_metres,0)} m radius around the configured study centre. This is a limited extract, not the whole municipality.</p>
       <button className="area-link" onClick={() => onStudy(scenario)}><LocateFixed size={14} />Locate study area</button>
+      {tab !== 'latest' && scenario.available_weather_timestamps_utc.length > 0 && <label className="analysis-field">Historical observation<select value={observationValue} onChange={event => backend.selectTime(event.target.value)}><option value="" disabled>Select a stored observation</option>{scenario.available_weather_timestamps_utc.map(time => <option key={time} value={time}>{displayTime(time)}</option>)}</select></label>}
     </>}
     {tab === 'historical' && scenario && <>
       {evidence.loading ? <p className="panel-description" role="status">Loading the selected historical evidence…</p> : evidence.exposure ? <>
@@ -61,7 +63,7 @@ export default function ScenarioOverview({ backend, municipality, onStudy, onRoa
     {tab === 'rehearsal' && scenario && <>
       <p className="panel-description">What-if consequences calculated from real source data and your explicit assumptions. No validated weather forecast or automatic road-failure prediction is provided.</p>
       <label className="analysis-field">Exercise mode<select value={type} onChange={e => { setType(e.target.value as ScenarioType); setIds([]); setAck(false); }}>{scenario.scenario_types.map(t => <option key={t} value={t}>{scenarioNames[t]}</option>)}</select></label>
-      <p className="muted-note">Observation: {observation ? displayTime(observation.timestamp_utc) : 'Unavailable'}. Use the timeline to select a stored observation.</p>
+      <p className="muted-note">Observation: {observation ? displayTime(observation.timestamp_utc) : 'Unavailable'}. Select a stored observation above.</p>
       {type !== 'baseline' && <><label className="analysis-field">Hypothetically unavailable road references<select multiple size={5} value={ids} onChange={e => setIds(Array.from(e.target.selectedOptions, o => o.value))} disabled={!physicalIds.length}>{physicalIds.map(id => <option key={id} value={id}>{id}</option>)}</select></label><small className="muted-note">Select explicit source references. Exposure never selects closures automatically. {ids.length} selected.</small><label className="analysis-field">Defensive exercise assumption<textarea value={reason} maxLength={1000} onChange={e => setReason(e.target.value)} placeholder="Explain why these roads are assumed unavailable for this exercise." /></label></>}
       <label className="analysis-field">Exercise description<textarea value={description} maxLength={1500} onChange={e => setDescription(e.target.value)} placeholder="Describe the comparison you want to rehearse (at least 10 characters)." /></label>
       <label className="analysis-ack"><input type="checkbox" checked={ack} onChange={e => setAck(e.target.checked)} />I understand that this is an exercise within a limited road extract, not observed closures or a safety guarantee.</label>

@@ -28,7 +28,8 @@ Optional: copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_AP
 - Independent visibility and opacity for available FMI station, Copernicus road-buffer tree-cover and OSM road overlays; selecting their real geometry opens source/measurement evidence in the existing information panel.
 - Typed, runtime-validated adapters for capabilities, scenario catalog, source datasets, exposure/network geometry and optional Sentinel-1 previews. Metadata requests time out after 15 seconds, cancel on teardown and retry on explicit refresh/selection.
 - Dataset file/validation status, source links, units, CRS, reference years, observation/retrieval times, attribution and limitations. Null metadata stays unknown. Only real-category dataset metadata is shown.
-- Historical timeline using only the catalog’s actual stored observation timestamps, with playback, pause, reset and scrubbing when evidence is available. No interpolation or live-monitoring claims.
+- Stored observation selection inside Scenario Overview, using only the catalog’s actual timestamps. The former bottom timeline is removed. No interpolation or live-monitoring claims.
+- Storm Hannes header film opens in an animated native video dialog over the dimmed globe. Add the supplied film as `public/videos/storm-hannes.mp4`; see [video instructions](public/videos/README.md). No placeholder footage is included.
 - Existing Scenario Overview panel with historical findings, latest available dataset metadata and explicit backend rehearsal, population-accessibility and deterministic advisory steps. Calculation POSTs allow 60 seconds; dependent results are invalidated on changes. No frontend simulation engine or automatic road-failure prediction.
 - Responsive layouts, keyboard focus styling, map guide, WebGL failure state, offline metadata states and external imagery fallback.
 

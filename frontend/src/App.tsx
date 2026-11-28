@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import {
   ArrowUpRight, Check, ChevronLeft, ChevronRight, Compass,
   Eye, EyeOff, Globe2, Info, Layers3, Maximize, Minus, Mountain,
-  Plus, RotateCcw, Satellite, Wind, X, Keyboard,
+  Plus, RotateCcw, Satellite, Wind, X, Keyboard, CirclePlay,
 } from 'lucide-react';
 import type { Destination, GlobeHandle } from './components/Globe';
 import { displayTime, safeSourceUrl, type Dataset } from './api/contracts';
@@ -13,7 +13,7 @@ import { useBackendEvidence } from './api/useBackendEvidence';
 import type { Municipality, Scenario } from './api/analysis';
 import LocationSelector from './components/LocationSelector';
 import ScenarioOverview from './components/ScenarioOverview';
-import ObservationTimeline from './components/ObservationTimeline';
+import StormVideoDialog from './components/StormVideoDialog';
 
 const Globe = lazy(() => import('./components/Globe'));
 
@@ -43,6 +43,8 @@ export default function App() {
   const [layersOpen, setLayersOpen] = useState(true);
   const [infoOpen, setInfoOpen] = useState(true);
   const [help, setHelp] = useState(false);
+  const [filmOpen, setFilmOpen] = useState(false);
+  const filmTrigger = useRef<HTMLButtonElement>(null);
   const [location, setLocation] = useState('Earth');
   const [selected, setSelected] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
@@ -162,6 +164,7 @@ export default function App() {
           <button onClick={() => navigate('europe')}>Europe</button><ChevronRight size={13} />
           <button className={!municipality && !backend.scenario ? 'active' : ''} onClick={() => chooseMunicipality(null)}>Finland</button>
           <LocationSelector selected={municipality} scenarios={backend.catalog?.scenarios ?? []} onSelect={chooseMunicipality} />
+          <button ref={filmTrigger} className="storm-film-trigger" aria-haspopup="dialog" aria-controls="storm-hannes-film" aria-expanded={filmOpen} title="Watch the Storm Hannes rehearsal film" onClick={() => setFilmOpen(true)}><CirclePlay size={16} /><span>Storm Hannes</span></button>
         </nav>
         <div className="header-actions">
           <button className="icon-button" onClick={() => void fullscreen()} aria-label="Toggle fullscreen"><Maximize size={17} /></button>
@@ -175,12 +178,12 @@ export default function App() {
       <p className="intro-tagline">Rehearse the crisis<br />before it happens.</p>
       <p className="intro-description">Understand what happens when<br />critical infrastructure fails.<br />Explore how space data can strengthen<br className="desktop-break" /> crisis preparedness and protect communities.</p>
       <button className="primary" disabled={!ready} onClick={() => enter()}>{ready ? 'Explore Rehearsal' : 'Preparing Earth…'}<span className="button-mark" aria-hidden="true">→</span></button>
-      <span className="intro-note">Real evidence. Clear limitations. Human decisions.</span>
+
     </section>}
 
     {phase === 'intro' && <footer className="intro-footer"><span>TEAM NSI <span className="divider">/</span> 12TH CASSINI HACKATHON</span><span className="orbit-hint"><span className="orbit-line" /> ONE PLANET. A SHARED RESPONSIBILITY.</span><span className="drag-hint">DRAG TO EXPLORE <Compass size={15} /></span></footer>}
 
-    {workspace && <div className="workspace-ui">
+    {workspace && <div className="workspace-ui without-timeline">
       <div className="workspace-title"><span className="eyebrow">FINLAND / ENVIRONMENTAL EVIDENCE</span><h1>A rehearsal starts<br />with understanding.</h1><p>{backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
       <div className="panel-toggles"><button className={layersOpen ? 'selected' : ''} onClick={() => { setLayersOpen(!layersOpen); if (innerWidth < 900) setInfoOpen(false); }}><Layers3 size={16} /> Layers</button><button className={infoOpen ? 'selected' : ''} onClick={() => { setInfoOpen(!infoOpen); if (innerWidth < 900) setLayersOpen(false); }}><Info size={16} /> Evidence</button></div>
 
@@ -213,13 +216,13 @@ export default function App() {
         <span /><button onClick={() => chooseMunicipality(null)} aria-label="Reset camera to Finland"><Globe2 size={18} /></button>
       </div>
 
-      <ObservationTimeline backend={backend} />
       <footer className="map-footer"><span><i /> {location} <span className="divider">/</span> {imagery ? 'IMAGERY' : 'ELLIPSOID'}</span><button onClick={() => setHelp(true)}><Keyboard size={14} /> Map guide</button><span>NSI / CASSINI</span></footer>
     </div>}
 
     {phase === 'flight' && <div className="flight-label"><span className="eyebrow">A CLOSER PERSPECTIVE</span><span>Earth / Europe / Finland</span><button onClick={() => enter(true)}>Finish flight <ChevronRight size={14} /></button></div>}
     {renderError && <div role="alert" className="render-error"><Globe2 size={24} /><h2>Earth could not be displayed</h2><p>{renderError}</p><button className="primary" onClick={() => window.location.reload()}>Reload</button>{!workspace && <button className="text-button" onClick={() => enter(true)}>Open evidence workspace</button>}</div>}
     {notice && <div className="toast" role="status">{notice}<button className="icon-button" onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
+    {filmOpen && <StormVideoDialog onClose={() => setFilmOpen(false)} returnFocusRef={filmTrigger} />}
     {help && <div className="dialog-backdrop" onClick={() => setHelp(false)}><section ref={guideRef} className="guide panel" role="dialog" aria-modal="true" aria-labelledby="guide-title" onClick={e => e.stopPropagation()}><div className="panel-heading"><h2 id="guide-title">Explore the map</h2><button autoFocus className="icon-button" onClick={() => setHelp(false)} aria-label="Close map guide"><X size={18} /></button></div><p>Drag to orbit. Scroll or use + / − to zoom. Right-drag to tilt. Use the compass to orient north.</p><p>Search for a municipality to navigate. Select an available study to inspect its historical evidence, dataset dates and explicit what-if exercises.</p><p>Basemap imagery is geographic context. Historical observations, exploratory radar differences and hypothetical consequences are distinct; none establishes live monitoring or a validated storm prediction.</p><button className="primary" onClick={() => setHelp(false)}><Check size={16} /> Got it</button></section></div>}
   </main>;
 }
