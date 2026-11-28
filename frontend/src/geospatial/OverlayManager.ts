@@ -1,4 +1,4 @@
-import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineDashMaterialProperty, PolylineGlowMaterialProperty, PointGraphics, ConstantPositionProperty, DistanceDisplayCondition, HeightReference, BillboardGraphics, VerticalOrigin } from 'cesium';
+import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineDashMaterialProperty, PolylineOutlineMaterialProperty, PointGraphics, ConstantPositionProperty, DistanceDisplayCondition, HeightReference, BillboardGraphics, VerticalOrigin, LabelGraphics, NearFarScalar } from 'cesium';
 import { treePercentage, type GeographicPage, type OverlayId, type WeatherReading } from './visualModes.ts';
 
 export interface OverlaySettings { visible: boolean; opacity: number }
@@ -8,6 +8,10 @@ export interface OverlayData {
   weather: { reading: WeatherReading; position: [number, number] } | null;
 }
 export interface OverlaySelection { kind: OverlayId; title: string; properties: Record<string, unknown> }
+export interface OverlayFocus { kind: OverlayId; id: string }
+export function powerMarker(properties: Record<string, unknown>) {
+  return ['substation', 'transformer'].includes(String(properties.power)) && properties.dataset_role === 'baseline_context';
+}
 
 export class OverlayManager {
   private sources: Partial<Record<OverlayId, GeoJsonDataSource | CustomDataSource>> = {};
@@ -18,6 +22,7 @@ export class OverlayManager {
   private viewer: Viewer;
   private reportError: (kind: OverlayId) => void;
   private visualTest: boolean;
+  private focus: OverlayFocus | null = null;
   constructor(viewer: Viewer, controls: OverlayControls, reportError: (kind: OverlayId) => void, visualTest = false) {
     this.viewer = viewer;
     this.controls = controls;
@@ -44,7 +49,8 @@ export class OverlayManager {
         source = await GeoJsonDataSource.load({ type: 'FeatureCollection', features: data.features }, { clampToGround: true });
         source.name = kind === 'power' ? 'OSM power infrastructure · baseline context only' : kind === 'exposure' ? 'Backend higher relative exposure' : kind === 'forest' ? 'Copernicus road-buffer tree cover' : 'OpenStreetMap baseline roads';
         let markers = 0;
-        for (const entity of source.entities.values) {
+        const markedRoads = new Set<string>();
+        for (const entity of [...source.entities.values]) {
           entity.properties?.addProperty('overlay_kind', kind);
           const properties = entity.properties?.getValue(JulianDate.now()) ?? {};
           if (kind === 'power') {
@@ -52,8 +58,8 @@ export class OverlayManager {
             entity.billboard = undefined;
             const positions = entity.polyline?.positions?.getValue(JulianDate.now());
             if (!entity.position && positions?.length) entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
-            if (entity.position && markers < 200) {
-              entity.billboard = new BillboardGraphics({ image: '/markers/power-asset.svg', width: 27, height: 35, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 400000) }); markers++;
+            if (powerMarker(properties) && entity.position && markers < 200) {
+              entity.billboard = new BillboardGraphics({ image: '/markers/power-asset.svg', width: 32, height: 40, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, scaleByDistance: new NearFarScalar(1500, 1, 100000, .65), distanceDisplayCondition: new DistanceDisplayCondition(0, 100000) }); markers++;
             }
           }
           if (kind !== 'power') entity.name = kind === 'exposure' ? `${this.visualTest ? 'Simulated scenario emphasis' : 'Higher relative exposure'} · ${properties.physical_segment_id}` : kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;
@@ -62,15 +68,18 @@ export class OverlayManager {
             if (positions?.length) {
               // A representative source vertex, not a detected damage location.
               entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
-              entity.point = new PointGraphics({ pixelSize: 7, outlineWidth: 2, outlineColor: Color.fromCssColorString('#10171d'), heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 400000) });
+              entity.point = new PointGraphics({ pixelSize: 4, outlineWidth: 1.5, outlineColor: Color.fromCssColorString('#10171d'), heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 80000) });
               markers++;
             }
           }
           if (kind === 'roads' && properties.hypothetical_change_applied === true && properties.available_in_model === false && entity.polyline && markers < 200) {
+            const roadId = String(properties.physical_segment_id ?? properties.edge_id ?? entity.id);
+            source.entities.add({ id: `restriction-casing:${entity.id}`, polyline: { positions: entity.polyline.positions, clampToGround: true }, properties: { ...properties, rendering_role: 'restriction_casing' } });
             const positions = entity.polyline.positions?.getValue(JulianDate.now());
-            if (positions?.length) {
+            if (positions?.length && !markedRoads.has(roadId)) {
+              markedRoads.add(roadId);
               entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
-              entity.billboard = new BillboardGraphics({ image: '/markers/road-lock.svg', width: 28, height: 36, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 400000) });
+              entity.billboard = new BillboardGraphics({ image: '/markers/road-lock.svg', width: 30, height: 30, verticalOrigin: VerticalOrigin.CENTER, heightReference: HeightReference.CLAMP_TO_GROUND, scaleByDistance: new NearFarScalar(1500, 1, 80000, .65), distanceDisplayCondition: new DistanceDisplayCondition(0, 80000) });
               entity.name = `Simulated road restriction · ${properties.name ?? properties.physical_segment_id ?? properties.edge_id ?? 'source road'}`;
               markers++;
             }
@@ -96,6 +105,13 @@ export class OverlayManager {
       const opacity = Math.max(0, Math.min(1, controls[kind].opacity));
       for (const entity of source.entities.values) {
         const p = entity.properties?.getValue(JulianDate.now()) ?? {};
+        const focused = this.focus?.kind === kind && this.focus.id === String(p.source_element ?? p.physical_segment_id ?? p.edge_id ?? entity.id);
+        if (p.rendering_role === 'restriction_casing' && entity.polyline) {
+          entity.polyline.material = new ColorMaterialProperty(Color.fromCssColorString('#10191f').withAlpha(opacity * .95));
+          entity.polyline.width = new ConstantProperty(focused ? 12 : 10);
+          entity.polyline.zIndex = new ConstantProperty(29);
+          continue;
+        }
         const value = treePercentage(p);
         const hypothetical = kind === 'roads' && p.hypothetical_change_applied === true && p.available_in_model === false;
         const score = typeof p.exposure_index === 'number' && Number.isFinite(p.exposure_index) ? Math.max(0, Math.min(100, p.exposure_index)) : null;
@@ -104,16 +120,20 @@ export class OverlayManager {
           : Color.fromCssColorString(kind === 'power' ? '#d4ba7c' : kind === 'weather' ? '#b5d7e4' : '#b6cbd7');
         color.alpha = opacity;
         if (entity.polygon) { entity.polygon.material = new ColorMaterialProperty(color); entity.polygon.outline = new ConstantProperty(false); }
-        if (entity.polyline) { entity.polyline.material = kind === 'exposure' ? new PolylineGlowMaterialProperty({ color, glowPower: .2 }) : hypothetical ? new PolylineDashMaterialProperty({ color, dashLength: 12 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'exposure' ? 8 : kind === 'forest' || hypothetical ? 4 : 2); }
+        if (entity.polyline) { entity.polyline.material = kind === 'exposure' ? new PolylineOutlineMaterialProperty({ color, outlineColor: Color.fromCssColorString('#10191f').withAlpha(opacity), outlineWidth: 1.5 }) : hypothetical ? new PolylineDashMaterialProperty({ color, gapColor: color.withAlpha(opacity * .22), dashLength: 32, dashPattern: 0xfff0 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'exposure' ? focused ? 8 : 6 : hypothetical ? focused ? 8 : 6 : kind === 'forest' ? 4 : 2); }
         if (entity.polygon) entity.polygon.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : 10);
         if (entity.polyline) entity.polyline.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : kind === 'forest' ? 10 : 0);
         if (entity.point) entity.point.color = new ConstantProperty(color);
         if (entity.billboard) entity.billboard.color = new ConstantProperty(Color.WHITE.withAlpha(opacity));
+        if (entity.billboard) entity.billboard.scale = new ConstantProperty(focused ? 1.22 : 1);
+        if (kind === 'power' && entity.billboard) entity.label = focused ? new LabelGraphics({ text: String(p.name ?? p.power), font: '12px sans-serif', fillColor: Color.fromCssColorString('#f0dfb0'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#10191f'), outlineWidth: 3, showBackground: true, backgroundColor: Color.fromCssColorString('#10191fed'), backgroundPadding: new Cartesian2(8, 5), pixelOffset: new Cartesian2(0, -55), heightReference: HeightReference.CLAMP_TO_GROUND }) : undefined;
         if (entity.label) entity.label.fillColor = new ConstantProperty(color);
       }
     }
     this.viewer.scene.requestRender();
   }
+
+  setFocus(focus: OverlayFocus | null) { this.focus = focus; this.update(this.controls); }
 
   destroy() {
     if (this.dead) return;

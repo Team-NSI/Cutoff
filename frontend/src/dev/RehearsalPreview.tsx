@@ -1,20 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { realRoadSample, roadSampleBounds, visualTestLayers } from './visualTestData';
-import type { GeographicPage } from '../geospatial/visualModes';
+import type { GeographicPage, GeographicFeature } from '../geospatial/visualModes';
 import type { Municipality } from '../api/analysis';
 import { areaNotices, type AreaNotice } from '../geospatial/areaNotices';
 import AreaNotifications from '../components/AreaNotifications';
 import { realPowerContext } from './powerContext';
-import { featureBounds } from '../geospatial/areaNotices';
 import type { InformationPerspective } from '../components/ScenarioOverview';
 
 const files = import.meta.glob('./fixtures/*-map-source.json', { import: 'default' });
 export interface PreviewScene { cityId: string; source: GeographicPage; roads: GeographicPage; exposure: GeographicPage | null; power: GeographicPage | null; atmosphere: boolean; paused: boolean }
 const stages = ['Baseline', 'Weather', 'Disruption', 'Review'];
-export default function RehearsalPreview({ municipality, perspective, onPerspective, onScene, onFrame, onFocus, onExit }: {
+export default function RehearsalPreview({ municipality, perspective, onPerspective, onScene, onFrame, onFocus, onPowerFocus, onExit }: {
   municipality: Municipality; perspective: InformationPerspective; onPerspective: (perspective: InformationPerspective) => void;
-  onScene: (scene: PreviewScene) => void; onFrame: (bounds: [number, number, number, number]) => void; onFocus: (notice: AreaNotice) => void; onExit: () => void;
+  onScene: (scene: PreviewScene) => void; onFrame: (bounds: [number, number, number, number]) => void; onFocus: (notice: AreaNotice) => void; onPowerFocus: (feature: GeographicFeature) => void; onExit: () => void;
 }) {
   const [source, setSource] = useState<GeographicPage | null>(null), [error, setError] = useState('');
   const [power, setPower] = useState<GeographicPage | null>(null);
@@ -65,7 +64,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
       <button className="area-link" disabled={!source} onClick={() => { if (source) onFrame(roadSampleBounds(source)); }}>Focus exercise roads →</button>
       <div className="section-label section-divider">POWER INFRASTRUCTURE CONTEXT</div>
       <p className="muted-note">{power?.features.length ? `${power.features.length} OSM power asset in the cached extract. Geometry only; electrical connections, operating state and outage consequences are not supplied.` : 'No power assets are present in this cached extract. This does not mean the municipality has no power infrastructure.'}</p>
-      {power?.features.map(feature => <button key={String(feature.id)} className="area-link" onClick={() => { const bounds = featureBounds(feature); if (bounds) onFrame(bounds); }}>{String(feature.properties.name ?? feature.properties.power)} · view on map →</button>)}
+      {power?.features.map(feature => <button key={String(feature.id)} className="area-link" onClick={() => onPowerFocus(feature)}>{String(feature.properties.name ?? feature.properties.power)} · view on map →</button>)}
     </>}
     {error && <p className="muted-note" role="status">{error}</p>}
     <p className="attribution">{source?.features.length ?? 0} real road ways · © OpenStreetMap contributors, ODbL. Bounded contemporary extracts; not historical Hannes damage records.</p>

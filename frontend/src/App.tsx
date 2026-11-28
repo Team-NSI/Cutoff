@@ -7,8 +7,8 @@ import {
 import type { Destination, GlobeHandle } from './components/Globe';
 import { displayTime, safeSourceUrl, type Dataset } from './api/contracts';
 import VisualLayerControls, { OverlayLayerControls, type OverlayAvailability } from './components/VisualLayerControls';
-import { stationLocation, treePercentage, type GeographicPage, type OverlayId, type VisualMode } from './geospatial/visualModes';
-import type { OverlayControls, OverlaySelection } from './geospatial/OverlayManager';
+import { stationLocation, treePercentage, type GeographicPage, type GeographicFeature, type OverlayId, type VisualMode } from './geospatial/visualModes';
+import type { OverlayControls, OverlaySelection, OverlayFocus } from './geospatial/OverlayManager';
 import { useBackendEvidence } from './api/useBackendEvidence';
 import type { Municipality, Scenario } from './api/analysis';
 import { activeIonToken } from './geospatial/mapProviders';
@@ -47,6 +47,7 @@ export default function App() {
   const weatherRaster = useMemo(() => weatherGlobe.product && weatherGlobe.time ? { product: weatherGlobe.product, time: weatherGlobe.time, opacity: weatherGlobe.opacity } : null, [weatherGlobe.product, weatherGlobe.time, weatherGlobe.opacity]);
   const [overlays, setOverlays] = useState<OverlayControls>({ power: { visible: false, opacity: .9 }, exposure: { visible: false, opacity: .85 }, weather: { visible: false, opacity: 0.9 }, forest: { visible: false, opacity: 0.65 }, roads: { visible: false, opacity: 0.8 } });
   const [overlaySelection, setOverlaySelection] = useState<OverlaySelection | null>(null);
+  const [overlayFocus, setOverlayFocus] = useState<OverlayFocus | null>(null);
   const [overlayFailures, setOverlayFailures] = useState<{ scope: string; kinds: OverlayId[] }>({ scope: '', kinds: [] });
   const [terrain, setTerrain] = useState(false);
   const [terrainReady, setTerrainReady] = useState(false);
@@ -115,7 +116,7 @@ export default function App() {
   useEffect(() => {
     if (exerciseMap?.scope === backend.scope && exerciseMap.page) setOverlays(current => ({ ...current, roads: { ...current.roads, visible: true } }));
   }, [exerciseMap, backend.scope]);
-  useEffect(() => { setOverlaySelection(null); setSelected(null); }, [municipality?.id, backend.scenario?.scenario_id, backend.time]);
+  useEffect(() => { setOverlaySelection(null); setOverlayFocus(null); setSelected(null); }, [municipality?.id, backend.scenario?.scenario_id, backend.time, previewCity?.id]);
 
   useEffect(() => () => flightTimers.current.forEach(clearTimeout), []);
   useEffect(() => {
@@ -184,7 +185,16 @@ export default function App() {
   function focusNotice(notice: AreaNotice) {
     const bounds = featureBounds(notice.feature);
     if (!bounds) return;
+    setOverlayFocus({ kind: notice.kind === 'exposure' ? 'exposure' : 'roads', id: String(notice.feature.properties.physical_segment_id ?? notice.feature.properties.edge_id ?? notice.feature.id) });
     setOverlays(current => ({ ...current, [notice.kind === 'exposure' ? 'exposure' : 'roads']: { ...current[notice.kind === 'exposure' ? 'exposure' : 'roads'], visible: true } }));
+    globe.current?.flyToArea(bounds);
+    if (innerWidth < 900) setInfoOpen(false);
+  }
+  function focusPower(feature: GeographicFeature) {
+    const bounds = featureBounds(feature);
+    if (!bounds) return;
+    setOverlayFocus({ kind: 'power', id: String(feature.properties.source_element ?? feature.id) });
+    setOverlays(current => ({ ...current, power: { ...current.power, visible: true } }));
     globe.current?.flyToArea(bounds);
     if (innerWidth < 900) setInfoOpen(false);
   }
@@ -211,11 +221,11 @@ export default function App() {
 
   return <main className={`app phase-${phase}`}>
     <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData} studyArea={previewCity ? null : backend.scenario?.study_area ?? null} municipality={municipality} regionLabel={municipality?.name ?? backend.scenario?.study_area.development_area ?? null} visualTest={!!previewCity}
-      weatherRaster={weatherRaster} onWeatherRaster={weatherGlobe.setImageStatus} exerciseAtmosphere={exerciseAtmosphere}
+      weatherRaster={weatherRaster} onWeatherRaster={weatherGlobe.setImageStatus} exerciseAtmosphere={exerciseAtmosphere} overlayFocus={overlayFocus}
       onReady={() => setReady(true)} onError={setRenderError} onImagery={setImageryName}
       onTerrain={ok => { setTerrainReady(ok); if (!ok) { setTerrain(false); setTerrainError(true); } }}
       onPick={() => inspect(null)} onLocation={setLocation}
-      onOverlayPick={selection => { setOverlaySelection(selection); setInfoOpen(true); if (innerWidth < 900) setLayersOpen(false); }}
+      onOverlayPick={selection => { setOverlaySelection(selection); const p = selection.properties; const id = p.source_element ?? p.physical_segment_id ?? p.edge_id; if (typeof id === 'string' || typeof id === 'number') setOverlayFocus({ kind: selection.kind, id: String(id) }); setInfoOpen(true); if (innerWidth < 900) setLayersOpen(false); }}
       onOverlayError={kind => setOverlayFailures(current => ({ scope: backend.scope, kinds: [...new Set([...(current.scope === backend.scope ? current.kinds : []), kind])] }))} /></Suspense>
     <div className="map-vignette" aria-hidden="true" />
 
@@ -275,7 +285,7 @@ export default function App() {
 
       {(infoOpen || previewCity) && <aside hidden={!infoOpen} id="information-panel" className="info-panel panel" aria-label="Detailed information">
         <div className="panel-heading"><h2>{overlaySelection ? 'Map evidence' : selected ? 'Dataset evidence' : perspective === 'vulnerability' ? 'Vulnerable areas' : 'Scenario Overview'}</h2><button className="icon-button" onClick={() => setInfoOpen(false)} aria-label="Close evidence panel"><X size={16} /></button></div>
-        {previewCity && RehearsalPreview && <div hidden={!!overlaySelection || !!selected}><Suspense fallback={<p className="muted-note">Preparing rehearsal…</p>}><RehearsalPreview key={previewCity.id} municipality={previewCity} perspective={perspective} onPerspective={changePerspective} onScene={receivePreview} onFrame={framePreview} onFocus={focusNotice} onExit={() => chooseMunicipality(previewCity)} /></Suspense></div>}
+        {previewCity && RehearsalPreview && <div hidden={!!overlaySelection || !!selected}><Suspense fallback={<p className="muted-note">Preparing rehearsal…</p>}><RehearsalPreview key={previewCity.id} municipality={previewCity} perspective={perspective} onPerspective={changePerspective} onScene={receivePreview} onFrame={framePreview} onFocus={focusNotice} onPowerFocus={focusPower} onExit={() => chooseMunicipality(previewCity)} /></Suspense></div>}
         {overlaySelection ? <><button className="text-button" onClick={() => setOverlaySelection(null)}>Back to Scenario Overview</button><MapEvidence selection={overlaySelection} datasets={realDatasets} /></> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : !previewCity && <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} notices={notices} onFocus={focusNotice} perspective={perspective} onPerspective={changePerspective} />}
       </aside>}
 

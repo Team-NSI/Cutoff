@@ -3,6 +3,9 @@ import type { OverlayData } from './OverlayManager.ts';
 
 export interface ExerciseAtmosphere { bounds: [number, number, number, number]; paused: boolean }
 export interface AtmosphereStyle { centre: [number, number]; bounds?: [number, number, number, number]; directionTo: number; speed: number; snow: boolean; paused: boolean; label: string }
+export function cameraInsideAtmosphere(bounds: AtmosphereStyle['bounds'], longitude: number, latitude: number) {
+  return !!bounds && longitude >= bounds[0] && longitude <= bounds[2] && latitude >= bounds[1] && latitude <= bounds[3];
+}
 export function visibleAtmosphereArea(points: { x: number; y: number }[], width: number, height: number) {
   const valid = points.filter(point => Number.isFinite(point.x) && Number.isFinite(point.y));
   if (!valid.length) return null;
@@ -60,19 +63,22 @@ export class AtmosphereIllustration {
       this.canvas.width = Math.round(width * scale); this.canvas.height = Math.round(height * scale);
     }
     ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, width, height);
-    if (v.camera.positionCartographic.height > 500000 || !new EllipsoidalOccluder(v.scene.globe.ellipsoid, v.camera.positionWC).isPointVisible(this.anchor)) return;
+    if (v.camera.positionCartographic.height > 500000) return;
+    const camera = v.camera.positionCartographic;
+    const inside = cameraInsideAtmosphere(this.style.bounds, camera.longitude * 180 / Math.PI, camera.latitude * 180 / Math.PI);
+    if (!inside && !new EllipsoidalOccluder(v.scene.globe.ellipsoid, v.camera.positionWC).isPointVisible(this.anchor)) return;
     const centre = SceneTransforms.worldToWindowCoordinates(v.scene, this.anchor), direction = SceneTransforms.worldToWindowCoordinates(v.scene, this.directionPoint);
-    if (!centre || !direction) return;
+    if ((!centre || !direction) && !inside) return;
     const radius = Math.min(240, Math.max(120, width * .28));
-    const projected = this.style.bounds ? (() => {
+    const projected = this.style.bounds && !inside ? (() => {
       const [w, s, e, n] = this.style.bounds!;
       return [[w, s], [w, n], [e, s], [e, n]].map(([lon, lat]) => SceneTransforms.worldToWindowCoordinates(v.scene, Cartesian3.fromDegrees(lon, lat))).filter((point): point is NonNullable<typeof point> => !!point);
-    })() : [{ x: centre.x - radius, y: centre.y - radius }, { x: centre.x + radius, y: centre.y + radius }];
-    const area = visibleAtmosphereArea(projected, width, height);
+    })() : centre ? [{ x: centre.x - radius, y: centre.y - radius }, { x: centre.x + radius, y: centre.y + radius }] : [];
+    const area = inside ? { left: 0, top: 0, width, height } : visibleAtmosphereArea(projected, width, height);
     if (!area) return;
     const originX = area.left + area.width / 2, originY = area.top + area.height / 2;
     const span = Math.hypot(area.width, area.height);
-    const angle = Math.atan2(direction.y - centre.y, direction.x - centre.x);
+    const angle = centre && direction ? Math.atan2(direction.y - centre.y, direction.x - centre.x) : this.style.directionTo * Math.PI / 180 - Math.PI / 2 - v.camera.heading;
     ctx.save(); ctx.beginPath(); ctx.rect(area.left, area.top, area.width, area.height); ctx.clip(); ctx.translate(originX, originY);
     ctx.globalAlpha = Math.min(1, (500000 - v.camera.positionCartographic.height) / 150000);
     if (this.style.snow) {

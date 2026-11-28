@@ -9,7 +9,7 @@ import { BasemapManager } from '../geospatial/BasemapManager';
 import { activeIonToken, PUBLIC_TERRAIN_URL } from '../geospatial/mapProviders';
 import { WeatherRasterManager, type WeatherRaster, type WeatherRasterStatus } from '../geospatial/WeatherRasterManager';
 import { AtmosphereIllustration, atmosphereStyle, type ExerciseAtmosphere } from '../geospatial/AtmosphereIllustration';
-import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
+import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection, type OverlayFocus } from '../geospatial/OverlayManager';
 import type { VisualMode, OverlayId } from '../geospatial/visualModes';
 import type { Municipality, Scenario } from '../api/analysis';
 
@@ -28,6 +28,7 @@ interface Props {
   mode: VisualMode;
   overlays: OverlayControls;
   overlayData: OverlayData;
+  overlayFocus?: OverlayFocus | null;
   studyArea: Scenario['study_area'] | null;
   municipality: Municipality | null;
   visualTest?: boolean;
@@ -261,6 +262,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     if (!v || !initialized || !props.overlayData || !props.overlays) return;
     const manager = new OverlayManager(v, callbacks.current.overlays, kind => callbacks.current.onOverlayError(kind), import.meta.env.DEV && callbacks.current.visualTest === true);
     overlayManager.current = manager;
+    manager.setFocus(callbacks.current.overlayFocus ?? null);
     void manager.load('power', props.overlayData.power ?? null);
     void manager.load('forest', props.overlayData.forest);
     void manager.load('roads', props.overlayData.roads);
@@ -270,6 +272,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   }, [props.overlayData, initialized]);
 
   useEffect(() => { overlayManager.current?.update(props.overlays); }, [props.overlays]);
+  useEffect(() => { overlayManager.current?.setFocus(props.overlayFocus ?? null); }, [props.overlayFocus]);
 
   useEffect(() => {
     const v = viewer.current;

@@ -22,6 +22,10 @@ Road data is **© OpenStreetMap contributors**, under [ODbL 1.0](https://opendat
 
 The production map can separately illustrate a verified FMI station’s **mean** wind direction and speed when its observation overlay is enabled. Gust does not supply direction, missing mean wind/direction produces no animated wind illustration, and snow is never inferred from station wind. These small canvas effects use no extra WebGL viewer, pause for reduced motion and stay hidden outside local map views.
 
+City previews now enable the explicitly simulated atmosphere by default. It remains animated independently of the road sequence and uses the selected municipality’s navigation envelope to keep the visual illustration visible while zooming. That envelope is not a measured storm footprint or a municipality boundary polygon. Turn the atmosphere off with its existing checkbox. Reduced-motion preferences still produce a static illustration.
+
 ## Power context
 
 The same original OSM extracts are inspected for explicitly tagged power lines, cables, substations and transformers. The current Helsinki cache contains one real substation point; Espoo and Rovaniemi caches contain no power assets. Absence from these small extracts never means absence from a municipality. The existing Layers controls provide independent visibility/opacity; a gold power pin can be inspected and framed. Source coordinates and tags remain unchanged. Operating state and outage status remain null, and electrical connectivity or consequences are never inferred from proximity. No power-network simulation or backend power endpoint is claimed.
+
+Only verified substation/transformer features receive power-asset badges; lines and cables never receive a substation icon. Selecting an asset emphasises its badge and source name. Map focus is cleared on municipality/study changes. Assumed road restrictions use long amber strokes with a dark casing and a circular lock badge, deduplicated by physical-road identity. All road positions remain the source geometry.
