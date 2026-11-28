@@ -34,6 +34,8 @@ test('visual tests label fictional assumptions separately and never mutate real 
   assert.ok(testScene.exposure.features.every(f => f.properties.synthetic_test_preview === true));
   assert.equal(JSON.stringify(page), before);
   assert.equal(visualTestLayers(page, false).roads.features.filter(f => f.properties.hypothetical_change_applied === true).length, 0);
+  const chosen = String(page.features[4].properties.physical_segment_id);
+  assert.deepEqual(visualTestLayers(page, true, [chosen, 'absent-source-id']).roads.features.filter(f => f.properties.hypothetical_change_applied === true).map(f => f.properties.physical_segment_id), [chosen]);
   // Even a hypothetical backend payload cannot admit these explicitly fictional values.
   const source = { ...testScene.exposure, total: 1, features: [testScene.exposure.features[0]] };
   const exposure = { classes: { relative_upper: { segments: 1, physical_length_m: 1 } }, summary: { evaluated_physical_segments: 1 }, weather: { reading: { timestamp_utc: '2025-12-27T22:00:00Z' } } };

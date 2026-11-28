@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { BasemapManager } from '../geospatial/BasemapManager';
 import { configuredIonToken, PUBLIC_TERRAIN_URL } from '../geospatial/mapProviders';
 import { WeatherRasterManager, type WeatherRaster, type WeatherRasterStatus } from '../geospatial/WeatherRasterManager';
+import { AtmosphereIllustration, atmosphereStyle, type ExerciseAtmosphere } from '../geospatial/AtmosphereIllustration';
 import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
 import type { VisualMode, OverlayId } from '../geospatial/visualModes';
 import type { Municipality, Scenario } from '../api/analysis';
@@ -32,6 +33,7 @@ interface Props {
   visualTest?: boolean;
   weatherRaster?: WeatherRaster | null;
   onWeatherRaster?: (status: WeatherRasterStatus) => void;
+  exerciseAtmosphere?: ExerciseAtmosphere | null;
   regionLabel: string | null;
   onReady: () => void;
   onError: (error: string) => void;
@@ -267,6 +269,15 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   }, [props.overlayData, initialized]);
 
   useEffect(() => { overlayManager.current?.update(props.overlays); }, [props.overlays]);
+
+  useEffect(() => {
+    const v = viewer.current;
+    if (!v || !initialized || props.intro) return;
+    const style = atmosphereStyle(props.overlays.weather.visible ? props.overlayData.weather : null, props.exerciseAtmosphere ?? null, import.meta.env.DEV && props.visualTest === true);
+    if (!style) return;
+    const illustration = new AtmosphereIllustration(v, style);
+    return () => illustration.destroy();
+  }, [initialized, props.intro, props.overlayData.weather, props.overlays.weather.visible, props.exerciseAtmosphere, props.visualTest]);
 
   useEffect(() => {
     const v = viewer.current;

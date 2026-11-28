@@ -21,13 +21,11 @@ export function realRoadSample(value: unknown): GeographicPage {
   return { type: 'FeatureCollection', features, total: features.length, offset: 0, limit: 16 };
 }
 
-export function visualTestLayers(source: GeographicPage, obstructed: boolean) {
-  const roads: GeographicPage = { ...source, features: source.features.map((feature, index) => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, hypothetical_change_applied: obstructed && index < 2, available_in_model: !(obstructed && index < 2), hypothetical_reason: 'Simulated exercise restriction, not an observed closure' } })) };
+export function visualTestLayers(source: GeographicPage, obstructed: boolean, selectedIds = source.features.slice(0, 2).map(feature => String(feature.properties.physical_segment_id))) {
+  const selected = new Set(selectedIds);
+  const roads: GeographicPage = { ...source, features: source.features.map(feature => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, hypothetical_change_applied: obstructed && selected.has(String(feature.properties.physical_segment_id)), available_in_model: !(obstructed && selected.has(String(feature.properties.physical_segment_id))), hypothetical_reason: 'Simulated exercise restriction, not an observed closure' } })) };
   const features = source.features.slice(2, 9).map((feature, index) => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, exposure_index: [35, 65, 90][index % 3], interpretation: 'Scenario emphasis only; not a backend exposure result or municipal risk assessment' } }));
   return { roads, exposure: { ...source, features, total: features.length } };
 }
 
-export function roadSampleBounds(source: GeographicPage): [number, number, number, number] {
-  const positions = source.features.flatMap(feature => feature.geometry.coordinates as [number, number][]);
-  return [Math.min(...positions.map(p => p[0])), Math.min(...positions.map(p => p[1])), Math.max(...positions.map(p => p[0])), Math.max(...positions.map(p => p[1]))];
-}
+export { roadSampleBounds } from '../geospatial/geometryBounds.ts';

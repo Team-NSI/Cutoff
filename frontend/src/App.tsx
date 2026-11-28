@@ -19,8 +19,11 @@ import StormVideoDialog from './components/StormVideoDialog';
 import WeatherGlobeControls from './components/WeatherGlobeControls';
 import { useWeatherGlobe } from './geospatial/useWeatherGlobe';
 import { areaNotices, featureBounds, type AreaNotice } from './geospatial/areaNotices';
+import type { PreviewScene } from './dev/RehearsalPreview';
+import { roadSampleBounds } from './geospatial/geometryBounds';
 
 const Globe = lazy(() => import('./components/Globe'));
+const RehearsalPreview = import.meta.env.DEV ? lazy(() => import('./dev/RehearsalPreview')) : null;
 
 const catalog = [
   { id: 'fmi_weather', name: 'Weather observations', note: 'FMI · historical measurements', icon: Wind },
@@ -57,15 +60,21 @@ export default function App() {
   const [selected, setSelected] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
   const [municipality, setMunicipality] = useState<Municipality | null>(null);
+  const [previewCity, setPreviewCity] = useState<Municipality | null>(null);
+  const [preview, setPreview] = useState<PreviewScene | null>(null);
+  const previewScene = preview?.cityId === previewCity?.id ? preview : null;
+  const receivePreview = useCallback((scene: PreviewScene) => setPreview(scene), []);
+  const framePreview = useCallback((bounds: [number, number, number, number]) => globe.current?.flyToArea(bounds), []);
+  const exerciseAtmosphere = useMemo(() => previewScene?.atmosphere ? { bounds: roadSampleBounds(previewScene.source), paused: previewScene.paused } : null, [previewScene]);
   const backend = useBackendEvidence(municipality, refresh);
   const availability = backend.availability;
   const [exerciseMap, setExerciseMap] = useState<{ scope: string; page: GeographicPage | null } | null>(null);
   const showExerciseRoads = useCallback((scope: string, page: GeographicPage | null) => setExerciseMap({ scope, page }), []);
-  const forestData = backend.evidence.forest;
-  const exposureData = useMemo(() => higherExposurePage(forestData, backend.evidence.exposure), [forestData, backend.evidence.exposure]);
-  const roadData = (exerciseMap?.scope === backend.scope ? exerciseMap.page : null) ?? backend.evidence.roads;
-  const notices = useMemo(() => areaNotices(exposureData, roadData), [exposureData, roadData]);
-  const weatherEvidence = backend.evidence.exposure?.weather ?? null;
+  const forestData = previewCity ? null : backend.evidence.forest;
+  const exposureData = useMemo(() => previewCity ? previewScene?.exposure ?? null : higherExposurePage(forestData, backend.evidence.exposure), [previewCity, previewScene, forestData, backend.evidence.exposure]);
+  const roadData = previewCity ? previewScene?.roads ?? null : (exerciseMap?.scope === backend.scope ? exerciseMap.page : null) ?? backend.evidence.roads;
+  const notices = useMemo(() => areaNotices(exposureData, roadData, !!previewCity), [exposureData, roadData, previewCity]);
+  const weatherEvidence = previewCity ? null : backend.evidence.exposure?.weather ?? null;
   const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
   const [notice, setNotice] = useState('');
   const guideRef = useRef<HTMLElement>(null);
@@ -81,13 +90,19 @@ export default function App() {
     const unavailable = backend.scenario ? 'Evidence is currently unavailable for this study' : 'Choose an available analytical study';
     const failed = (kind: OverlayId) => overlayFailures.scope === backend.scope && overlayFailures.kinds.includes(kind);
     const fReady = !!forestData?.features.some(f => treePercentage(f.properties) !== null);
+    if (previewCity) return {
+      exposure: { ready: !!exposureData?.features.length, note: 'Rehearsal preview · scenario emphasis, not a backend assessment' },
+      roads: { ready: !!roadData?.features.length, note: 'Real OSM geometry · exercise assumptions shown' },
+      weather: { ready: false, note: 'No historical station reading is attached to this preview' },
+      forest: { ready: false, note: 'Tree-cover analysis is not included in this preview' },
+    };
     return {
       exposure: { ready: !!exposureData?.features.length && !failed('exposure'), note: failed('exposure') ? 'This exposure layer could not be displayed' : exposureData ? `${exposureData.features.length} of ${exposureData.total} higher-class road references shown${exposureData.total > exposureData.features.length ? ' · partial layer' : ''} · historical relative exposure` : unavailable },
       weather: { ready: !!weatherEvidence && !!weatherPosition && !failed('weather'), note: failed('weather') ? 'This layer could not be displayed' : weatherEvidence ? weatherPosition ? 'FMI · historical station observation' : 'Observation available; verified station location unavailable' : unavailable },
       forest: { ready: fReady && !failed('forest'), note: failed('forest') ? 'This layer could not be displayed' : fReady ? `Source tree-cover statistics · ${weatherEvidence?.bufferMetres ?? 'source'} m road buffers${forestData!.total > forestData!.features.length ? ' · partial layer' : ''}` : unavailable },
       roads: { ready: !!roadData?.features.length && !failed('roads'), note: failed('roads') ? 'This layer could not be displayed' : roadData?.features.length ? `Source road geometry${exerciseMap?.scope === backend.scope && exerciseMap.page ? ' · exercise assumptions shown' : ' · baseline'}${roadData.total > roadData.features.length ? ' · partial layer' : ''}` : unavailable },
     };
-  }, [backend.scenario, backend.scope, exposureData, forestData, roadData, weatherEvidence, longitude, latitude, exerciseMap, overlayFailures]);
+  }, [backend.scenario, backend.scope, exposureData, forestData, roadData, weatherEvidence, longitude, latitude, exerciseMap, overlayFailures, previewCity]);
   useEffect(() => {
     if (perspective !== 'rehearsal' && perspective !== 'vulnerability') return;
     if (!overlayAvailability.exposure.ready) return;
@@ -133,9 +148,15 @@ export default function App() {
     setPhase('workspace'); globe.current?.flyTo(value);
   }
   function chooseMunicipality(value: Municipality | null) {
+    setPreviewCity(null); setPreview(null);
     flightTimers.current.forEach(clearTimeout); setMunicipality(value); backend.setScenarioId(''); setPhase('workspace'); setOverlaySelection(null); setSelected(null); setInfoOpen(true);
     if (innerWidth < 900) setLayersOpen(false);
     if (value) globe.current?.flyToArea(value.bounds); else globe.current?.flyTo('finland');
+  }
+  function choosePreview(value: Municipality) {
+    if (!import.meta.env.DEV) return;
+    chooseMunicipality(value); setPreviewCity(value); setPerspective('rehearsal'); setMode('analytical');
+    setOverlays(current => ({ ...current, roads: { ...current.roads, visible: true }, exposure: { ...current.exposure, visible: true } }));
   }
   function chooseStudy(value: Scenario) {
     flightTimers.current.forEach(clearTimeout); backend.setScenarioId(value.scenario_id); setPhase('workspace'); setSelected(null); setOverlaySelection(null); setInfoOpen(true); globe.current?.flyToStudy(value.study_area);
@@ -167,7 +188,8 @@ export default function App() {
     setPerspective(value);
     if (value === 'rehearsal') {
       flightTimers.current.forEach(clearTimeout); setPhase('workspace');
-      if (municipality) globe.current?.flyToArea(municipality.bounds);
+      if (previewScene) globe.current?.flyToArea(roadSampleBounds(previewScene.source));
+      else if (municipality) globe.current?.flyToArea(municipality.bounds);
       else if (backend.scenario) globe.current?.flyToStudy(backend.scenario.study_area);
     }
   }
@@ -184,8 +206,8 @@ export default function App() {
   function changeTerrain(enabled: boolean) { setTerrain(enabled); setTerrainError(false); if (!enabled || !terrain) setTerrainReady(false); }
 
   return <main className={`app phase-${phase}`}>
-    <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData} studyArea={backend.scenario?.study_area ?? null} municipality={municipality} regionLabel={municipality?.name ?? backend.scenario?.study_area.development_area ?? null}
-      weatherRaster={weatherRaster} onWeatherRaster={weatherGlobe.setImageStatus}
+    <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData} studyArea={previewCity ? null : backend.scenario?.study_area ?? null} municipality={municipality} regionLabel={municipality?.name ?? backend.scenario?.study_area.development_area ?? null} visualTest={!!previewCity}
+      weatherRaster={weatherRaster} onWeatherRaster={weatherGlobe.setImageStatus} exerciseAtmosphere={exerciseAtmosphere}
       onReady={() => setReady(true)} onError={setRenderError} onImagery={setImageryName}
       onTerrain={ok => { setTerrainReady(ok); if (!ok) { setTerrain(false); setTerrainError(true); } }}
       onPick={() => inspect(null)} onLocation={setLocation}
@@ -203,7 +225,7 @@ export default function App() {
           <button onClick={() => navigate('earth')}>Earth</button><ChevronRight size={13} />
           <button onClick={() => navigate('europe')}>Europe</button><ChevronRight size={13} />
           <button className={!municipality && !backend.scenario ? 'active' : ''} onClick={() => chooseMunicipality(null)}>Finland</button>
-          <LocationSelector selected={municipality} scenarios={backend.catalog?.scenarios ?? []} onSelect={chooseMunicipality} />
+          <LocationSelector selected={municipality} scenarios={backend.catalog?.scenarios ?? []} onSelect={chooseMunicipality} onPreview={choosePreview} />
           <button className="vulnerability-trigger" aria-label={`Vulnerable areas${notices.length ? ` · ${notices.length} mapped findings` : ''}`} aria-controls="information-panel" aria-expanded={infoOpen && !selected && !overlaySelection && perspective === 'vulnerability'} title="Explore historical exposure and what-if consequences" onClick={openVulnerability}><ShieldAlert size={16} /><span>Vulnerable areas</span>{notices.length > 0 && <b className="area-notice-count">{notices.length}</b>}</button>
           <button ref={filmTrigger} className="storm-film-trigger" aria-haspopup="dialog" aria-controls="storm-hannes-film" aria-expanded={filmOpen} title="Watch the Storm Hannes rehearsal film" onClick={() => setFilmOpen(true)}><CirclePlay size={16} /><span>Storm Hannes</span></button>
         </nav>
@@ -225,7 +247,7 @@ export default function App() {
     {phase === 'intro' && <footer className="intro-footer"><span>TEAM NSI <span className="divider">/</span> 12TH CASSINI HACKATHON</span><span className="orbit-hint"><span className="orbit-line" /> ONE PLANET. A SHARED RESPONSIBILITY.</span><span className="drag-hint">DRAG TO EXPLORE <Compass size={15} /></span></footer>}
 
     {workspace && <div className="workspace-ui without-timeline">
-      <div className="workspace-title"><span className="eyebrow">FINLAND / ENVIRONMENTAL EVIDENCE</span><h1>A rehearsal starts<br />with understanding.</h1><p>{backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
+      <div className="workspace-title"><span className="eyebrow">FINLAND / {previewCity ? 'REHEARSAL PREVIEW' : 'ENVIRONMENTAL EVIDENCE'}</span><h1>A rehearsal starts<br />with understanding.</h1><p>{previewCity ? `${previewCity.name} test · real roads, simulated conditions` : backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
       <div className="panel-toggles"><button className={layersOpen ? 'selected' : ''} onClick={() => { setLayersOpen(!layersOpen); if (innerWidth < 900) setInfoOpen(false); }}><Layers3 size={16} /> Layers</button><button className={infoOpen ? 'selected' : ''} onClick={() => { setInfoOpen(!infoOpen); if (innerWidth < 900) setLayersOpen(false); }}><Info size={16} /> Detailed information</button></div>
 
       {layersOpen && <aside className="layer-panel panel" aria-label="Map layers">
@@ -235,7 +257,7 @@ export default function App() {
         <div className="section-label">BASEMAP</div>
         <div className="basemap-row"><Satellite size={17} /><span><strong>Earth imagery</strong><small>{imageryName}</small></span><button className="icon-button" onClick={() => setImagery(!imagery)} aria-label={imagery ? 'Hide Earth imagery' : 'Show Earth imagery'} aria-pressed={imagery}>{imagery ? <Eye size={16} /> : <EyeOff size={16} />}</button></div>
         <div className="basemap-row"><Mountain size={17} /><span><strong>World terrain</strong><small>{terrainError ? 'Provider unavailable' : terrain ? terrainReady ? `${ionEnabled ? 'Cesium ion' : 'Esri'} · enabled` : 'Loading elevation…' : `${ionEnabled ? 'Cesium ion' : 'Esri'} · optional`}</small></span><button className="switch" aria-label="Toggle world terrain" role="switch" aria-checked={terrain} onClick={() => changeTerrain(!terrain)}><span /></button></div>
-        <OverlayLayerControls overlays={overlays} onOverlay={changeOverlay} availability={overlayAvailability} weather={weatherEvidence} />
+        <OverlayLayerControls overlays={overlays} onOverlay={changeOverlay} availability={overlayAvailability} weather={weatherEvidence} preview={!!previewCity} />
         <div className="section-label section-divider">ENVIRONMENTAL DATA <span>METADATA</span></div>
         {catalog.map(item => {
           const d = realDatasets.find(d => d.dataset_id === item.id);
@@ -247,9 +269,10 @@ export default function App() {
         <button className="text-button retry" disabled={backend.loading} onClick={() => setRefresh(x => x + 1)}><RotateCcw size={13} />{backend.loading ? 'Checking available evidence…' : 'Refresh availability'}</button>
       </aside>}
 
-      {infoOpen && <aside id="information-panel" className="info-panel panel" aria-label="Detailed information">
+      {(infoOpen || previewCity) && <aside hidden={!infoOpen} id="information-panel" className="info-panel panel" aria-label="Detailed information">
         <div className="panel-heading"><h2>{overlaySelection ? 'Map evidence' : selected ? 'Dataset evidence' : perspective === 'vulnerability' ? 'Vulnerable areas' : 'Scenario Overview'}</h2><button className="icon-button" onClick={() => setInfoOpen(false)} aria-label="Close evidence panel"><X size={16} /></button></div>
-        {overlaySelection ? <MapEvidence selection={overlaySelection} datasets={realDatasets} /> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} notices={notices} onFocus={focusNotice} perspective={perspective} onPerspective={changePerspective} />}
+        {previewCity && RehearsalPreview && <div hidden={!!overlaySelection || !!selected}><Suspense fallback={<p className="muted-note">Preparing rehearsal…</p>}><RehearsalPreview key={previewCity.id} municipality={previewCity} perspective={perspective} onPerspective={changePerspective} onScene={receivePreview} onFrame={framePreview} onFocus={focusNotice} onExit={() => chooseMunicipality(previewCity)} /></Suspense></div>}
+        {overlaySelection ? <><button className="text-button" onClick={() => setOverlaySelection(null)}>Back to Scenario Overview</button><MapEvidence selection={overlaySelection} datasets={realDatasets} /></> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : !previewCity && <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} notices={notices} onFocus={focusNotice} perspective={perspective} onPerspective={changePerspective} />}
       </aside>}
 
       <div className="map-controls" aria-label="Map controls">
@@ -271,6 +294,12 @@ export default function App() {
 
 function MapEvidence({ selection, datasets }: { selection: OverlaySelection; datasets: Dataset[] }) {
   const p = selection.properties;
+  if (import.meta.env.DEV && p.synthetic_test_preview === true) return <>
+    <div className="context-kicker">REHEARSAL PREVIEW / SIMULATED CONDITIONS</div><h3>{String(p.name ?? selection.title)}</h3>
+    <p className="panel-description">{p.hypothetical_change_applied === true ? 'This real road is assumed unavailable in the selected exercise.' : 'Real source road geometry with illustrative scenario emphasis.'}</p>
+    <p className="muted-note">This preview does not establish observed damage, actual road status or backend exposure. Map pins reference vertices of the source road.</p>
+    <p className="attribution">© OpenStreetMap contributors · ODbL.</p>
+  </>;
   const sourceId = selection.kind === 'forest' || selection.kind === 'exposure' ? 'tree_cover_density' : selection.kind === 'weather' ? 'fmi_weather' : 'osm_roads';
   const source = datasets.find(d => d.dataset_id === sourceId);
   const rows: [string, string][] = selection.kind === 'exposure'

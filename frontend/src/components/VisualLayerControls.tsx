@@ -21,15 +21,16 @@ export default function VisualLayerControls(p: Props) {
   </>;
 }
 
-export function OverlayLayerControls(p: Pick<Props, 'overlays' | 'onOverlay' | 'availability' | 'weather'>) {
+export function OverlayLayerControls(p: Pick<Props, 'overlays' | 'onOverlay' | 'availability' | 'weather'> & { preview?: boolean }) {
   return <>
     <div className="section-label section-divider">MAP OVERLAYS</div>
     {(['exposure', 'weather', 'forest', 'roads'] as const).map(kind => <div className="overlay-control" key={kind}>
-      <div className="overlay-heading"><span>{overlayLabels[kind]}</span><button className="icon-button" aria-label={`${p.overlays[kind].visible && p.availability[kind].ready ? 'Hide' : 'Show'} ${overlayLabels[kind]}`} aria-pressed={p.overlays[kind].visible && p.availability[kind].ready} disabled={!p.availability[kind].ready} onClick={() => p.onOverlay(kind, { visible: !p.overlays[kind].visible })}>{p.overlays[kind].visible && p.availability[kind].ready ? <Eye size={16} /> : <EyeOff size={16} />}</button></div>
+      <div className="overlay-heading"><span>{p.preview && kind === 'exposure' ? 'Scenario emphasis' : overlayLabels[kind]}</span><button className="icon-button" aria-label={`${p.overlays[kind].visible && p.availability[kind].ready ? 'Hide' : 'Show'} ${p.preview && kind === 'exposure' ? 'Scenario emphasis' : overlayLabels[kind]}`} aria-pressed={p.overlays[kind].visible && p.availability[kind].ready} disabled={!p.availability[kind].ready} onClick={() => p.onOverlay(kind, { visible: !p.overlays[kind].visible })}>{p.overlays[kind].visible && p.availability[kind].ready ? <Eye size={16} /> : <EyeOff size={16} />}</button></div>
       <small>{p.availability[kind].note}</small>
       <label className="overlay-opacity"><span>Opacity</span><input type="range" min="0" max="100" value={Math.round(p.overlays[kind].opacity * 100)} disabled={!p.availability[kind].ready || !p.overlays[kind].visible} aria-label={`${overlayLabels[kind]} opacity`} onChange={e => p.onOverlay(kind, { opacity: Number(e.target.value) / 100 })} /><output>{Math.round(p.overlays[kind].opacity * 100)}%</output></label>
     </div>)}
-    {p.overlays.exposure.visible && p.availability.exposure.ready && <div className="overlay-legend">
+    {p.preview && p.overlays.exposure.visible && p.availability.exposure.ready && <div className="overlay-legend"><small>Amber and rose highlight exercise areas on real roads. These colours are scenario assumptions, not measured exposure or temperature.</small></div>}
+    {!p.preview && p.overlays.exposure.visible && p.availability.exposure.ready && <div className="overlay-legend">
       <svg width="100%" height="52" role="img" aria-label="Relative exposure legend: amber to rose shows the 0 to 100 index; markers represent backend road geometry"><defs><linearGradient id="relative-exposure-colours"><stop stopColor="#e9c48b" /><stop offset="1" stopColor="#de8b91" /></linearGradient></defs><path d="M8 12 H240" stroke="url(#relative-exposure-colours)" strokeWidth="7" /><circle cx="130" cy="12" r="5" fill="#de8b91" stroke="#10171d" strokeWidth="2" /><text x="8" y="37" fill="currentColor" fontSize="10">0</text><text x="220" y="37" fill="currentColor" fontSize="10">100</text></svg>
       <small>Relative exposure index · only the backend’s higher class is highlighted. Up to 200 markers identify representative road vertices; the loaded roads remain drawn. This is not temperature, measured damage or a continuous hazard surface.</small>
     </div>}

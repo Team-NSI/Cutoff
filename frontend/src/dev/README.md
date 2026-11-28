@@ -1,10 +1,10 @@
-# Isolated city visual tests
+# Municipality rehearsal previews
 
-Run `npm run dev`, then open [the local visual-test page](http://127.0.0.1:5173/visual-test.html). The user explicitly authorised clearly labelled fictional examples for visual development. This page is separate from the real-data application, is gated to Vite development, and is not a production build entry.
+Run `npm run dev`, open [CutOff Rehearse](http://127.0.0.1:5173/), enter the workspace and search **Helsinki test**, **Espoo test** or **Rovaniemi test** in the municipality selector. Previews now use the existing header, panels, map controls and single Cesium viewer. They are gated to local development and kept separate from backend assessments. The [standalone inspection page](http://127.0.0.1:5173/visual-test.html) remains available for source inspection.
 
-Choose **Helsinki test**, **Espoo test** or **Rovaniemi test**. Each uses official Statistics Finland municipality names/envelopes and up to 16 real named OSM road ways. “Inspect real road sample” frames the cached roads; “Frame municipality” returns to the municipal envelope. Toggle example emphasis and two assumed obstructions independently.
+Each preview uses official Statistics Finland municipality names/envelopes and up to 16 real named OSM road ways. Select source roads, then play, pause, reset or scrub the 12-second Baseline → Weather → Disruption → Review sequence. Simulated restrictions appear only at the disruption stage, with dashed roads and orange lock pins. “Vulnerable areas” shows exercise cards with map-focus actions. Snow and gust atmosphere is an optional, explicit assumption. No snowfall measurements or municipality-wide wind field are inferred.
 
-**The emphasis values and obstructions are fictional UI fixtures.** They are not backend assessments, temperature, observed closures, vulnerability rankings, affected populations or actual road availability. The preview calls no backend API and persists no rehearsal result. The main application rejects the preview's `synthetic_test_preview` properties. Its data adapters, scientific findings and model calculations remain separate.
+**Scenario emphasis and restrictions are simulated exercise assumptions.** They are not backend assessments, temperature, observed closures, vulnerability rankings, affected populations or actual road availability. Preview conditions are never submitted to a backend endpoint and no rehearsal result is persisted. The normal backend adapter rejects `synthetic_test_preview` properties. Its scientific findings and calculations remain separate. A preview does not compute road-network accessibility, power outages or population consequences.
 
 ## Real source caches
 
@@ -19,3 +19,5 @@ Road data is **© OpenStreetMap contributors**, under [ODbL 1.0](https://opendat
 ## Checks and deployment boundary
 
 `npm test` checks source hashes, geometry preservation, invalid-source rejection, fixture isolation and overlay lifecycle/styling. The production build was checked to contain neither `visual-test.html` nor the three test labels. The source caches are in `src/dev/fixtures/`, not `public/`, so they are not copied into the production site. Keep the normal production build entry unchanged; these examples are local visual tests, not a deployed scientific demo.
+
+The production map can separately illustrate a verified FMI station’s **mean** wind direction and speed when its observation overlay is enabled. Gust does not supply direction, missing mean wind/direction produces no animated wind illustration, and snow is never inferred from station wind. These small canvas effects use no extra WebGL viewer, pause for reduced motion and stay hidden outside local map views.
