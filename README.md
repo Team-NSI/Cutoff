@@ -3,7 +3,7 @@
 Backend foundation for a space-enabled crisis preparedness and infrastructure resilience platform for the 12th CASSINI Hackathon.
 
 ## Current status
-Phase 5 adds a validated metric baseline network, directed distance routing, physical-segment mapping, topology/boundary diagnostics and population-to-node associations to the Phase 4B real-data preprocessing. It preserves 183 original nodes, all 368 keyed directed edges and 209 physical references. At the initial 250 m engineering threshold, 320 of 355 included GHSL cells associate by proximity; access remains unverified. Preprocessing retains tree-cover statistics and optional forest heights with null missing values. Outputs, reports and geographical previews have versioned source/config/code/output provenance. No hazard/exposure scores, closures, isolated-population calculations, simulation or AI are implemented; `simulation_ready` remains false. Frontend development belongs to other team members. Application datasets are strictly real; synthetic fixtures exist only in isolated unit tests and are never labelled real.
+Phase 6 adds an explainable wind–vegetation exposure index, fixed relative classifications, actual event time-series results and engineering sensitivity comparisons. It uses real historical FMI gusts and Copernicus tree-cover statistics across all 209 physical road references; optional Luke height remains supporting evidence with missing values null. Earlier preprocessing, the original keyed road topology, baseline routing and population associations are preserved. Outputs and geographical previews have source/config/code/output provenance. The index is not a failure probability or evidence of closures/damage. No disruptions, affected-population calculations or AI are implemented; `simulation_ready` remains false. Frontend development belongs to other team members. Application datasets are strictly real; synthetic fixtures exist only in isolated unit tests and are never labelled real.
 
 No separate project description, detailed architecture document, or implementation roadmap was present. This README and AGENTS.md document the supplied scope; missing detailed requirements have not been invented.
 
@@ -117,7 +117,7 @@ Actual results: 183 road nodes, 368 directed edges, one weakly connected compone
 See [DATA_SOURCES.md](docs/DATA_SOURCES.md) for exact selected raster names/URLs, actual metadata/checksums, licensing, original-response provenance, reproducible commands and manual fallback instructions. Local raster imports use `--import-raster path/to/authentic_native_grid_subset.tif`; deliberately selected alternatives require complete verified `--product-metadata path/to/product.json`. Preview PNGs are under `data/results/previews/`; detailed measured metadata is in `data/results/raster_metadata_summary.json`. Original regional archives and unchanged provider byte ranges are preserved under raw storage; extracted GeoTIFFs are explicitly derived. Missing/special values never become zero. No global raster products were downloaded. Detailed project/scientific design documents are still unavailable.
 
 ## Proposed next phase (requires approval)
-Review the Phase 5 baseline and exposure input contract, then explicitly authorize a scientifically documented exposure-index phase with sensitivity analysis. Hazard scoring and hypothetical simulation require later approval. Stop after Phase 5.
+Review the Phase 6 exposure results and limitations, then explicitly authorize a specification for hypothetical physical-road disruption assumptions and baseline comparisons. Exposure classes are not calibrated failure probabilities. Stop after Phase 6.
 
 ## Offline preprocessing
 
@@ -159,4 +159,30 @@ Read existing artifacts through:
 
 Feature collections use EPSG:4326 and accept `offset` (default 0) and `limit` (default 500, maximum 5000). Route distance is in metres; no travel time is inferred. Unknown nodes return 404, unreachable directed destinations 409, malformed requests 422 and unavailable/stale artifacts 503. Same-node routes have distance zero, no edges and null geometry. Requests never build or acquire datasets. CORS permits GET and POST for configured origins, with no credentials. Status uses registry hashes plus file metadata for freshness; offline builds/integration checks rehash bytes.
 
-The [exposure-model contract](docs/EXPOSURE_MODEL.md) specifies future inputs and missing-data behavior without implementing scoring. Height remains optional and missing values remain null. No verified facilities, road closures, hazard scores, disruptions or affected/isolated population are provided. `simulation_ready` is false. Stop after Phase 5; further model development requires explicit approval.
+The [exposure-model specification](docs/EXPOSURE_MODEL.md) documents the subsequent Phase 6 implementation and missing-data behavior. Height remains optional and missing values remain null. No verified facilities, road closures, disruptions or affected/isolated population are provided. `simulation_ready` is false; further model development requires explicit approval.
+
+## Phase 6 explainable exposure
+
+```sh
+conda run -n cutoff python -m scripts.build_exposure_model
+```
+
+The offline model computes `100 * min(gust / reference, 1) * (mean_valid_tree_cover_percent / 100)` after validating nonnegative finite gusts, cover in 0–100 and a positive finite reference. Default configuration is `data/scenarios/hannes_2025_exposure.config.json`: 50 m buffer and 35 m/s reference. Required missing inputs give unavailable results; valid zero stays zero. Actual Luke heights are retained as evidence and never enter the primary score. This is relative wind–vegetation exposure, not road failure probability, total storm hazard or observed damage.
+
+Actual peak-event results: 209 available physical scores, range 0–45.301641, mean 11.803695, median 11.739894. The measured peak gust is 20.4 m/s at 2025-12-27 22:00 UTC (Dec 28 00:00 Helsinki). Positive peak-score tertiles define fixed boundaries 8.860099 and 14.875221; zero/unavailable are separate and ties stay in the lower class. All timestamps and all nine 25/50/100 m × 25/35/45 m/s comparisons reuse these boundaries. Constant/all-zero references do not manufacture upper classes.
+
+The full local Dec 27–28 event contains 288 observed timestamps, producing 60,192 stored physical-segment rows. Missing weather is never interpolated; ordinary wind direction is contextual, and gust direction is unknown. All segments use the same real station observation without fabricated spatial variation. The wider three-day source remains unchanged. Historical observations are not forecasts; source years differ, and actual closure calibration is unavailable.
+
+Versioned artifacts are under `data/processed/exposure/hannes_2025/<run_id>/`: `road_exposure.gpkg`, `road_exposure.geojson`, `exposure_timeseries.csv`, `exposure_summary.json`, `exposure_sensitivity.json`, `run_report.json`. The latest report is `data/results/exposure_model_report.json`. Four actual-data previews are under `data/results/previews/exposure/<run_id>/`. Source and output checksums, shared upstream generations, formulas, geometry, temporal identity, height nulls and physical lengths are verified before registration. Unchanged valid reruns preserve bytes and timestamps.
+
+Read-only APIs:
+
+- `GET /api/v1/exposure/status`
+- `GET /api/v1/exposure/summary?timestamp=<ISO timestamp with offset>` (default peak)
+- `GET /api/v1/exposure/layers?timestamp=<ISO timestamp with offset>` (EPSG:4326 GeoJSON)
+- `GET /api/v1/exposure/timeseries?physical_segment_id=<optional ID>` (default aggregate timeline)
+- `GET /api/v1/exposure/sensitivity` (peak-event comparisons)
+
+Feature/time-series pagination supports `offset` and `limit` (default 500, maximum 5000). Timestamp selection uses stored event observations only: malformed/naive timestamps return 422, unavailable/off-grid/outside-event timestamps 404. Unknown physical IDs return 404 and stale/missing artifacts 503. HTTP never builds, acquires or preprocesses data. `exposure_ready` is true only after successful output validation; `simulation_ready` remains false.
+
+See [EXPOSURE_MODEL.md](docs/EXPOSURE_MODEL.md) for the mathematical specification, fixed class policy, supporting-height semantics, reproducible commands, API contracts and scientific limitations, and [DATA_SOURCES.md](docs/DATA_SOURCES.md) for measured results and exact output paths. Stop after Phase 6 pending further approval.
