@@ -1,3 +1,1688 @@
 {
-  "datasets": []
+  "datasets": [
+    {
+      "dataset_id": "osm_facilities",
+      "name": "OSM public facilities",
+      "provider": "OpenStreetMap contributors",
+      "description": "Optional public facility locations for later accessibility analysis",
+      "source_url": "https://osmnx.readthedocs.io/",
+      "acquisition_method": null,
+      "local_path": null,
+      "file_format": null,
+      "data_category": "real",
+      "status": "pending",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": null,
+      "sha256_checksum": null,
+      "license": null,
+      "attribution": null,
+      "validation_errors": [],
+      "limitations": [
+        "Completeness, facility function, opening hours and historical validity are unverified."
+      ],
+      "validation": null,
+      "provenance": {},
+      "representation": null,
+      "required": false,
+      "file_mtime_ns": null
+    },
+    {
+      "dataset_id": "digiroad",
+      "name": "Digiroad",
+      "provider": "Finnish Transport Infrastructure Agency",
+      "description": "Optional alternative or complementary road source",
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": null,
+      "file_format": null,
+      "data_category": "real",
+      "status": "pending",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": null,
+      "sha256_checksum": null,
+      "license": null,
+      "attribution": null,
+      "validation_errors": [],
+      "limitations": [
+        "Specific release, access link and license have not been verified."
+      ],
+      "validation": null,
+      "provenance": {},
+      "representation": null,
+      "required": false,
+      "file_mtime_ns": null
+    },
+    {
+      "dataset_id": "sentinel_1",
+      "name": "Sentinel-1",
+      "provider": "Copernicus",
+      "description": "Optional Earth observation evidence; acquisition purpose and scenes need specification",
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": null,
+      "file_format": null,
+      "data_category": "real",
+      "status": "pending",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": null,
+      "sha256_checksum": null,
+      "license": null,
+      "attribution": null,
+      "validation_errors": [],
+      "limitations": [
+        "No scenes or event-change interpretation verified."
+      ],
+      "validation": null,
+      "provenance": {},
+      "representation": null,
+      "required": false,
+      "file_mtime_ns": null
+    },
+    {
+      "dataset_id": "sentinel_2",
+      "name": "Sentinel-2",
+      "provider": "Copernicus",
+      "description": "Optional optical Earth observation context",
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": null,
+      "file_format": null,
+      "data_category": "real",
+      "status": "pending",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": null,
+      "sha256_checksum": null,
+      "license": null,
+      "attribution": null,
+      "validation_errors": [],
+      "limitations": [
+        "Cloud cover, snow, daylight, acquisition dates and usable scenes are unverified."
+      ],
+      "validation": null,
+      "provenance": {},
+      "representation": null,
+      "required": false,
+      "file_mtime_ns": null
+    },
+    {
+      "dataset_id": "historical_outages",
+      "name": "Historical outage reports",
+      "provider": null,
+      "description": "Optional independent evidence for later comparison",
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": null,
+      "file_format": null,
+      "data_category": "real",
+      "status": "pending",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": null,
+      "sha256_checksum": null,
+      "license": null,
+      "attribution": null,
+      "validation_errors": [],
+      "limitations": [
+        "No provider, reports, timestamps, locations or reuse license have been verified."
+      ],
+      "validation": null,
+      "provenance": {},
+      "representation": null,
+      "required": false,
+      "file_mtime_ns": null
+    },
+    {
+      "dataset_id": "osm_raw_bceaade46dfee6a79b297b4b7c35fd14ff94e3e4",
+      "name": "Original cached Overpass response",
+      "provider": "OpenStreetMap contributors",
+      "description": null,
+      "source_url": "https://www.openstreetmap.org/",
+      "acquisition_method": "Local cache import or cached OSMnx provider response",
+      "local_path": "data/raw/roads/cache/bceaade46dfee6a79b297b4b7c35fd14ff94e3e4.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 383247,
+      "sha256_checksum": "16b7848273aea09a29163125df6df8779c6dc6f1a8e24dca7b21a6f04781763f",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "validation_errors": [],
+      "limitations": [
+        "Original request geometry/options and retrieval timestamp are unknown for imported cache."
+      ],
+      "validation": null,
+      "provenance": {
+        "timestamp_osm_base": "2026-11-27T13:07:19Z",
+        "graph_node_ids_present_in_response": true,
+        "imported_at": "2026-11-28T07:50:26.152068+00:00"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795784913571524842
+    },
+    {
+      "dataset_id": "fmi_source_b612ff33d968",
+      "name": "FMI original response or CSV import",
+      "provider": "Finnish Meteorological Institute",
+      "description": null,
+      "source_url": "https://opendata.fmi.fi/wfs",
+      "acquisition_method": "Provider response cache or preserved local import",
+      "local_path": "data/raw/fmi/metadata/station_discovery.xml",
+      "file_format": "xml",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 45485,
+      "sha256_checksum": "129d30c27be6465c4c0dc9de8c2d53832840d9aefe2c42676d0117a17c0881f5",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; downloaded does not mean analysis-ready."
+      ],
+      "validation": null,
+      "provenance": {
+        "parent_dataset_id": "fmi_weather"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795851805151969714
+    },
+    {
+      "dataset_id": "fmi_source_75c6d7930ead",
+      "name": "FMI original response or CSV import",
+      "provider": "Finnish Meteorological Institute",
+      "description": null,
+      "source_url": "https://opendata.fmi.fi/wfs",
+      "acquisition_method": "Provider response cache or preserved local import",
+      "local_path": "data/raw/fmi/metadata/stored_queries.xml",
+      "file_format": "xml",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 66273,
+      "sha256_checksum": "6f435e81ab689c2ddcdc2f5d9c181d5d9a105426d71fecb6a0b7575ac8a9c140",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; downloaded does not mean analysis-ready."
+      ],
+      "validation": null,
+      "provenance": {
+        "parent_dataset_id": "fmi_weather"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795851630617730641
+    },
+    {
+      "dataset_id": "fmi_source_b9c568ed735e",
+      "name": "FMI original response or CSV import",
+      "provider": "Finnish Meteorological Institute",
+      "description": null,
+      "source_url": "https://opendata.fmi.fi/meta?observableProperty=observation&param=t2m,ws_10min,wg_10min,wd_10min,snow_aws&language=eng",
+      "acquisition_method": "Provider response cache or preserved local import",
+      "local_path": "data/raw/fmi/metadata/weather_parameters.xml",
+      "file_format": "xml",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 2915,
+      "sha256_checksum": "05689196a0df3b9890744425e48b82141c14c17dfde6237d97008109fb31bf60",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; downloaded does not mean analysis-ready."
+      ],
+      "validation": null,
+      "provenance": {
+        "parent_dataset_id": "fmi_weather"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795851954569105672
+    },
+    {
+      "dataset_id": "fmi_source_3110af49eb91",
+      "name": "FMI original response or CSV import",
+      "provider": "Finnish Meteorological Institute",
+      "description": null,
+      "source_url": "https://opendata.fmi.fi/wfs",
+      "acquisition_method": "Provider response cache or preserved local import",
+      "local_path": "data/raw/fmi/metadata/weather_query.xml",
+      "file_format": "xml",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 5057,
+      "sha256_checksum": "2f4a7249b98257eea2eb69d96e208643e89bbec548ed5f0889616ccf3b56a48f",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; downloaded does not mean analysis-ready."
+      ],
+      "validation": null,
+      "provenance": {
+        "parent_dataset_id": "fmi_weather"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795851641190867627
+    },
+    {
+      "dataset_id": "fmi_source_f30f24f4bfb6",
+      "name": "FMI original response or CSV import",
+      "provider": "Finnish Meteorological Institute",
+      "description": null,
+      "source_url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Atimevaluepair&fmisid=101118&parameters=snow_aws%2Ct2m%2Cwd_10min%2Cwg_10min%2Cws_10min&timestep=10&starttime=2025-12-26T22%3A00%3A00%2B00%3A00&endtime=2025-12-27T21%3A50%3A00%2B00%3A00",
+      "acquisition_method": "Provider response cache or preserved local import",
+      "local_path": "data/raw/fmi/responses/71ee01e6c69bf03a0ec0f2d2b2266281b16e05b1134ad631d5344c91b0731952.xml",
+      "file_format": "xml",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": "2026-11-28T07:47:01.203753Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 251080,
+      "sha256_checksum": "558edc7893035b97326199e871f7098a99aafc095d5fc8065caf62d512394e9d",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; downloaded does not mean analysis-ready."
+      ],
+      "validation": null,
+      "provenance": {
+        "parent_dataset_id": "fmi_weather"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795852021203277711
+    },
+    {
+      "dataset_id": "fmi_source_93327529ebec",
+      "name": "FMI original response or CSV import",
+      "provider": "Finnish Meteorological Institute",
+      "description": null,
+      "source_url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Atimevaluepair&fmisid=101118&parameters=snow_aws%2Ct2m%2Cwd_10min%2Cwg_10min%2Cws_10min&timestep=10&starttime=2025-12-25T22%3A00%3A00%2B00%3A00&endtime=2025-12-26T21%3A50%3A00%2B00%3A00",
+      "acquisition_method": "Provider response cache or preserved local import",
+      "local_path": "data/raw/fmi/responses/93a2f2c62915cf7268694ee73832d2d88d996d020292d315d4620e52fa71d737.xml",
+      "file_format": "xml",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": "2026-11-28T07:47:01.030268Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 251006,
+      "sha256_checksum": "03c6e84f8912c68105d5660158ca80fcddeb6787ae613f9c643f19b176370df5",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; downloaded does not mean analysis-ready."
+      ],
+      "validation": null,
+      "provenance": {
+        "parent_dataset_id": "fmi_weather"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795852021029827921
+    },
+    {
+      "dataset_id": "fmi_source_b6f8a555f068",
+      "name": "FMI original response or CSV import",
+      "provider": "Finnish Meteorological Institute",
+      "description": null,
+      "source_url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=GetFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Atimevaluepair&fmisid=101118&parameters=snow_aws%2Ct2m%2Cwd_10min%2Cwg_10min%2Cws_10min&timestep=10&starttime=2025-12-27T22%3A00%3A00%2B00%3A00&endtime=2025-12-28T21%3A50%3A00%2B00%3A00",
+      "acquisition_method": "Provider response cache or preserved local import",
+      "local_path": "data/raw/fmi/responses/d6cf6dbba782740fcf53b61fad3b4cd7cb38bc567b312cf7dd4c936ebd0f9ca0.xml",
+      "file_format": "xml",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": "2026-11-28T07:47:01.395821Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 251156,
+      "sha256_checksum": "d122ae5f8129f7c13caa0e99c9c258765bb37e348b00432a69a91ef0a1b8af55",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; downloaded does not mean analysis-ready."
+      ],
+      "validation": null,
+      "provenance": {
+        "parent_dataset_id": "fmi_weather"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795852021395719696
+    },
+    {
+      "dataset_id": "tree_cover_density_source",
+      "name": "Copernicus HRL Tree Cover Density 2018, 10 m, E50N43 — retained source evidence",
+      "provider": "Copernicus Land Monitoring Service / EEA; access copy hosted by FMI",
+      "description": null,
+      "source_url": "https://copernicus.data.lit.fmi.fi/land/eu_forestcover/fi/TCD_2018_010m_E50N43_03035_v020.tif",
+      "acquisition_method": "Preserved local import, regional provider archive or byte-range response cache index",
+      "local_path": "data/raw/copernicus/tree_cover_2018/ranges/ranges.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": "2026-11-28T08:12:24.849580Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": 2018,
+      "product_version": "v020 (advertised tile identifier)",
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 1023,
+      "sha256_checksum": "5c2093fba9b277339c937a66f2af6ae1242ce836fdf4ced7c131e19b57d3e019",
+      "license": "Copernicus full, free and open data policy; source attribution and modification notice required",
+      "attribution": "Contains modified Copernicus Land Monitoring Service information 2018 / European Environment Agency; access copy: FMI",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; this entry is not an analysis-ready raster.",
+        "Timestamp records local acquisition/verification; individual network retrieval times are retained in cache metadata when available."
+      ],
+      "validation": null,
+      "provenance": {
+        "raster_product": {
+          "dataset_id": "tree_cover_density",
+          "name": "Copernicus HRL Tree Cover Density 2018, 10 m, E50N43",
+          "version": "v020 (advertised tile identifier)",
+          "reference_year": 2018,
+          "provider": "Copernicus Land Monitoring Service / EEA; access copy hosted by FMI",
+          "source_url": "https://copernicus.data.lit.fmi.fi/land/eu_forestcover/fi/TCD_2018_010m_E50N43_03035_v020.tif",
+          "documentation_urls": [
+            "https://copernicus.data.lit.fmi.fi/land/index.html",
+            "https://land.copernicus.eu/en/technical-library/hrl-forest-2018/@@download/file",
+            "https://land.copernicus.eu/en/data-policy"
+          ],
+          "units": "%",
+          "quantity": "Vertical projection of tree crowns onto the ground, percent per native cell",
+          "crs": "EPSG:3035",
+          "resolution": 10.0,
+          "excluded_values": [
+            254.0,
+            255.0
+          ],
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "scale_to_units": 1,
+          "license": "Copernicus full, free and open data policy; source attribution and modification notice required",
+          "attribution": "Contains modified Copernicus Land Monitoring Service information 2018 / European Environment Agency; access copy: FMI",
+          "limitations": [
+            "2018 baseline predates the 2025 storm by seven years; intervening tree-cover changes are not observed here.",
+            "Native pixel values are estimates of crown cover, not tree height or storm damage.",
+            "The FMI access copy has file-level NoData metadata in addition to the product's special codes."
+          ]
+        }
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795853125645919684
+    },
+    {
+      "dataset_id": "ghsl_population_source",
+      "name": "GHS-POP R2023A, epoch 2020, 100 m, V1_0, tile R2_C20 — retained source evidence",
+      "provider": "European Commission, Joint Research Centre (JRC)",
+      "description": null,
+      "source_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R2_C20.zip",
+      "acquisition_method": "Preserved local import, regional provider archive or byte-range response cache index",
+      "local_path": "data/raw/ghsl/ghsl_population/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R2_C20.zip",
+      "file_format": "zip",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": "2026-11-28T08:12:30.230576Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": 2020,
+      "product_version": "R2023A V1_0",
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 8002777,
+      "sha256_checksum": "adf21f01872acfc0d9896097360a5da841eaa40b5c621b1bf405e458d77d46e6",
+      "license": "CC-BY-4.0",
+      "attribution": "Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission JRC; doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE; geographically subsetted",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; this entry is not an analysis-ready raster.",
+        "Timestamp records local acquisition/verification; individual network retrieval times are retained in cache metadata when available."
+      ],
+      "validation": null,
+      "provenance": {
+        "raster_product": {
+          "dataset_id": "ghsl_population",
+          "name": "GHS-POP R2023A, epoch 2020, 100 m, V1_0, tile R2_C20",
+          "version": "R2023A V1_0",
+          "reference_year": 2020,
+          "provider": "European Commission, Joint Research Centre (JRC)",
+          "source_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R2_C20.zip",
+          "documentation_urls": [
+            "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+            "https://human-settlement.emergency.copernicus.eu/data/ghs_pop2023.json",
+            "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/copyright.txt"
+          ],
+          "units": "people/cell",
+          "quantity": "Modelled residential population count per native 100 m cell; 2020 estimate, not a projection",
+          "crs": "ESRI:54009",
+          "resolution": 100.0,
+          "excluded_values": [
+            -200.0
+          ],
+          "minimum": 0.0,
+          "maximum": null,
+          "scale_to_units": 1,
+          "license": "CC-BY-4.0",
+          "attribution": "Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission JRC; doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE; geographically subsetted",
+          "limitations": [
+            "Estimated residential population, not exact census counts, live locations or vulnerable-resident records.",
+            "The 2020 epoch is a modelled estimate; 2025/2030 are projections and were not substituted.",
+            "The 2020 baseline does not observe demographic changes through December 2025.",
+            "Keep the native equal-area cell counts; no reprojection, density conversion or population impact calculation is performed."
+          ]
+        }
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795853124401091245
+    },
+    {
+      "dataset_id": "luke_forest_source",
+      "name": "Luke MS-NFI Raster Maps 2023, stand mean height (keskipituus) — retained source evidence",
+      "provider": "Natural Resources Institute Finland (Luke)",
+      "description": null,
+      "source_url": "https://www.nic.funet.fi/index/geodata/luke/vmi/2023/keskipituus_vmi1x_1923.tif",
+      "acquisition_method": "Preserved local import, regional provider archive or byte-range response cache index",
+      "local_path": "data/raw/luke/luke_forest/ranges/ranges.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "downloaded",
+      "acquisition_timestamp": "2026-11-28T08:12:35.322191Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": 2023,
+      "product_version": "MS-NFI 2023; keskipituus_vmi1x_1923.tif",
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 3369,
+      "sha256_checksum": "64bca3395d614d739e59645c3755f94efc0ecddf9837d398efa48eadcbbfd4b2",
+      "license": "CC-BY-4.0",
+      "attribution": "©Natural Resources Institute Finland, 2023; The Multi-source National Forest Inventory Raster Maps of 2023; geographically subsetted",
+      "validation_errors": [],
+      "limitations": [
+        "Source evidence is retained; this entry is not an analysis-ready raster.",
+        "Timestamp records local acquisition/verification; individual network retrieval times are retained in cache metadata when available."
+      ],
+      "validation": null,
+      "provenance": {
+        "raster_product": {
+          "dataset_id": "luke_forest",
+          "name": "Luke MS-NFI Raster Maps 2023, stand mean height (keskipituus)",
+          "version": "MS-NFI 2023; keskipituus_vmi1x_1923.tif",
+          "reference_year": 2023,
+          "provider": "Natural Resources Institute Finland (Luke)",
+          "source_url": "https://www.nic.funet.fi/index/geodata/luke/vmi/2023/keskipituus_vmi1x_1923.tif",
+          "documentation_urls": [
+            "https://kartta.luke.fi/README-2023.txt",
+            "https://kartta.luke.fi/inspireatom/MVMI-2023.xml"
+          ],
+          "units": "dm",
+          "quantity": "Modelled stand mean height; one stored unit is 1 decimetre (0.1 metre)",
+          "crs": "EPSG:3067",
+          "resolution": 16.0,
+          "excluded_values": [
+            32766.0,
+            32767.0
+          ],
+          "minimum": 0.0,
+          "maximum": null,
+          "scale_to_units": 1,
+          "license": "CC-BY-4.0",
+          "attribution": "©Natural Resources Institute Finland, 2023; The Multi-source National Forest Inventory Raster Maps of 2023; geographically subsetted",
+          "limitations": [
+            "Stand-level modelled height is not individual tree height or an observed tree-fall distance.",
+            "32766 denotes unavailable estimates; 32767 denotes excluded land/outside Finland, not zero height.",
+            "Source README describes mixed underlying observation years; 2023 is the product reference year.",
+            "Later exposure models must support missing height input without fabricating values."
+          ]
+        }
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795853372472252301
+    },
+    {
+      "dataset_id": "electricity_infrastructure",
+      "name": "Simplified electricity infrastructure",
+      "provider": null,
+      "description": "Optional real simplified electricity infrastructure; source not yet selected",
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": null,
+      "file_format": null,
+      "data_category": "real",
+      "status": "pending",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": null,
+      "sha256_checksum": null,
+      "license": null,
+      "attribution": null,
+      "validation_errors": [],
+      "limitations": [
+        "Real source not yet selected; no claim of operational topology or outage status.",
+        "Synthetic application alternatives are prohibited."
+      ],
+      "validation": null,
+      "provenance": {},
+      "representation": null,
+      "required": false,
+      "file_mtime_ns": null
+    },
+    {
+      "dataset_id": "osm_roads",
+      "name": "OSM driving road graph",
+      "provider": "OpenStreetMap contributors",
+      "description": "Driving connectivity, future graph simulation and accessibility analysis",
+      "source_url": "https://osmnx.readthedocs.io/",
+      "acquisition_method": "Verified local import or bounded OSMnx download",
+      "local_path": "data/processed/roads/roads.graphml",
+      "file_format": "graphml",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": "Verified intersection with Pirkkala 1000 m development area; original query options unknown for imports",
+      "bounding_box": [
+        23.6262767,
+        61.4560117,
+        23.663728,
+        61.4718315
+      ],
+      "crs": "epsg:4326",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 237068,
+      "sha256_checksum": "1cfc069e3b85a6d02de666c6a2ce89735b05a25a1a7e51c1f71d2e5d0720a575",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "validation_errors": [],
+      "limitations": [
+        "Present-day OSM snapshot is not necessarily identical to the December 2025 road network.",
+        "Small development network, not all of Pirkkala or Pirkanmaa.",
+        "Baseline disconnected components are not evidence of storm damage.",
+        "Disconnected components, if present, are baseline topology, not evidence of storm damage.",
+        "Present-day OSM geometry is not verified as the December 2025 network.",
+        "Imported graph was already simplified; original OSMnx simplification options are unknown."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T08:17:34.283281Z",
+        "kind": "graph",
+        "errors": [],
+        "limitations": [
+          "Disconnected components, if present, are baseline topology, not evidence of storm damage.",
+          "Present-day OSM geometry is not verified as the December 2025 network.",
+          "Imported graph was already simplified; original OSMnx simplification options are unknown."
+        ],
+        "details": {
+          "nodes": 183,
+          "edges": 368,
+          "directed": true,
+          "multigraph": true,
+          "crs": "epsg:4326",
+          "simplified": true,
+          "weakly_connected_components": 1,
+          "edges_missing_required_attributes": 0,
+          "required_edge_attributes": [
+            "osmid",
+            "highway",
+            "length"
+          ],
+          "bounding_box": [
+            23.6262767,
+            61.4560117,
+            23.663728,
+            61.4718315
+          ],
+          "intersects_study_area": true
+        }
+      },
+      "provenance": {
+        "origin": "previous local cutoff-data-test experiment",
+        "original_acquisition_timestamp": null,
+        "graph_created_date_as_stored": "2026-11-27 15:08:33",
+        "created_date_timezone": null,
+        "imported_or_checked_at": "2026-11-28T07:50:26.152068+00:00"
+      },
+      "representation": "derived",
+      "required": true,
+      "file_mtime_ns": 1795784913831777976
+    },
+    {
+      "dataset_id": "osm_roads_geojson_import",
+      "name": "Previous experiment edge GeoJSON",
+      "provider": "OpenStreetMap contributors",
+      "description": null,
+      "source_url": "https://osmnx.readthedocs.io/",
+      "acquisition_method": "Unmodified local experiment import",
+      "local_path": "data/processed/roads/imported/roads.geojson",
+      "file_format": "geojson",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": [
+        23.6262767,
+        61.4560117,
+        23.663728,
+        61.4718315
+      ],
+      "crs": "EPSG:4326",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 188086,
+      "sha256_checksum": "882f3184f5d417ee75869bc47e032e6e6cd2f01adef3a5069176bf5c57e5e541",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "validation_errors": [],
+      "limitations": [
+        "Present-day OSM snapshot is not necessarily identical to the December 2025 road network.",
+        "Small development network, not all of Pirkkala or Pirkanmaa.",
+        "Baseline disconnected components are not evidence of storm damage.",
+        "Geometry validation does not establish thematic completeness or accuracy."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T08:17:34.415475Z",
+        "kind": "vector",
+        "errors": [],
+        "limitations": [
+          "Geometry validation does not establish thematic completeness or accuracy."
+        ],
+        "details": {
+          "crs": "EPSG:4326",
+          "feature_count": 368,
+          "geometry_types": [
+            "LineString"
+          ],
+          "missing_geometries": 0,
+          "empty_geometries": 0,
+          "invalid_geometries": 0,
+          "bounding_box": [
+            23.6262767,
+            61.4560117,
+            23.663728,
+            61.4718315
+          ],
+          "intersects_study_area": true
+        }
+      },
+      "provenance": {
+        "origin": "previous local cutoff-data-test experiment",
+        "imported_at": "2026-11-28T07:50:26.152068+00:00"
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795784913949925490
+    },
+    {
+      "dataset_id": "osm_roads_geojson",
+      "name": "Road graph edge map export",
+      "provider": "OpenStreetMap contributors",
+      "description": "Derived edge geometry map, not a replacement for the directed graph",
+      "source_url": "https://osmnx.readthedocs.io/",
+      "acquisition_method": "Exported from verified project GraphML without further simplification",
+      "local_path": "data/processed/roads/roads.geojson",
+      "file_format": "geojson",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": [
+        23.6262767,
+        61.4560117,
+        23.663728,
+        61.4718315
+      ],
+      "crs": "EPSG:4326",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 188086,
+      "sha256_checksum": "882f3184f5d417ee75869bc47e032e6e6cd2f01adef3a5069176bf5c57e5e541",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "validation_errors": [],
+      "limitations": [
+        "Present-day OSM snapshot is not necessarily identical to the December 2025 road network.",
+        "Small development network, not all of Pirkkala or Pirkanmaa.",
+        "Baseline disconnected components are not evidence of storm damage.",
+        "Geometry validation does not establish thematic completeness or accuracy."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T08:17:34.452923Z",
+        "kind": "vector",
+        "errors": [],
+        "limitations": [
+          "Geometry validation does not establish thematic completeness or accuracy."
+        ],
+        "details": {
+          "crs": "EPSG:4326",
+          "feature_count": 368,
+          "geometry_types": [
+            "LineString"
+          ],
+          "missing_geometries": 0,
+          "empty_geometries": 0,
+          "invalid_geometries": 0,
+          "bounding_box": [
+            23.6262767,
+            61.4560117,
+            23.663728,
+            61.4718315
+          ],
+          "intersects_study_area": true
+        }
+      },
+      "provenance": {
+        "parent_dataset_id": "osm_roads"
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795852029054369491
+    },
+    {
+      "dataset_id": "fmi_weather",
+      "name": "FMI historical station observations",
+      "provider": "Finnish Meteorological Institute",
+      "description": "Wind gust, speed, direction, temperature and snow depth when actually available; preferred station Tampere-Pirkkala airport",
+      "source_url": "https://opendata.fmi.fi/wfs",
+      "acquisition_method": "Verified WFS historical observations",
+      "local_path": "data/processed/weather/hannes_2025_observations.csv",
+      "file_format": "csv",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T07:55:59.128557Z",
+      "observation_start": "2025-12-25T22:00:00Z",
+      "observation_end": "2025-12-28T21:50:00Z",
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": "Observation station(s): 101118",
+      "bounding_box": [
+        23.62256,
+        61.4194,
+        23.62256,
+        61.4194
+      ],
+      "crs": "EPSG:4326",
+      "spatial_resolution": null,
+      "units": {
+        "snow_aws": "cm",
+        "t2m": "degC",
+        "wd_10min": "deg",
+        "wg_10min": "m/s",
+        "ws_10min": "m/s"
+      },
+      "file_size_bytes": 225823,
+      "sha256_checksum": "9beb0e957318bde6388a970ae39ba85596be2310147bb843024be43b604c0978",
+      "license": "CC-BY-4.0",
+      "attribution": "Finnish Meteorological Institute",
+      "validation_errors": [],
+      "limitations": [
+        "Station/parameter availability must be verified historically; observations are not forecasts.",
+        "November 2026 sample is excluded from the Hannes replay.",
+        "snow_aws: 432 missing/invalid values; no interpolation performed",
+        "Snow depth has no valid observations in this table",
+        "Observations are a retrospective replay, not forecasts or validated pre-event predictions.",
+        "Station measurements are not spatially uniform conditions throughout the study area."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T08:17:34.484006Z",
+        "kind": "weather",
+        "errors": [],
+        "limitations": [
+          "snow_aws: 432 missing/invalid values; no interpolation performed",
+          "Snow depth has no valid observations in this table",
+          "Observations are a retrospective replay, not forecasts or validated pre-event predictions.",
+          "Station measurements are not spatially uniform conditions throughout the study area."
+        ],
+        "details": {
+          "rows": 2160,
+          "missing_columns": [],
+          "parameters": [
+            "snow_aws",
+            "t2m",
+            "wd_10min",
+            "wg_10min",
+            "ws_10min"
+          ],
+          "parameters_with_values": [
+            "t2m",
+            "wd_10min",
+            "wg_10min",
+            "ws_10min"
+          ],
+          "missing_core_parameters": [],
+          "invalid_timestamps": 0,
+          "naive_timestamps": 0,
+          "outside_requested_window": 0,
+          "missing_or_invalid_values": 432,
+          "station_ids": [
+            "101118"
+          ],
+          "requested_start_utc": "2025-12-25T22:00:00+00:00",
+          "requested_end_exclusive_utc": "2025-12-28T22:00:00+00:00",
+          "observation_start": "2025-12-25T22:00:00+00:00",
+          "observation_end": "2025-12-28T21:50:00+00:00",
+          "parameter_details": {
+            "snow_aws": {
+              "rows": 432,
+              "units": [
+                "cm"
+              ],
+              "missing_values": 432,
+              "stations": {
+                "101118": {
+                  "modal_interval_seconds": 600.0,
+                  "irregular_intervals": 0,
+                  "start": "2025-12-25T22:00:00+00:00",
+                  "end": "2025-12-28T21:50:00+00:00"
+                }
+              }
+            },
+            "t2m": {
+              "rows": 432,
+              "units": [
+                "degC"
+              ],
+              "missing_values": 0,
+              "stations": {
+                "101118": {
+                  "modal_interval_seconds": 600.0,
+                  "irregular_intervals": 0,
+                  "start": "2025-12-25T22:00:00+00:00",
+                  "end": "2025-12-28T21:50:00+00:00"
+                }
+              }
+            },
+            "wd_10min": {
+              "rows": 432,
+              "units": [
+                "deg"
+              ],
+              "missing_values": 0,
+              "stations": {
+                "101118": {
+                  "modal_interval_seconds": 600.0,
+                  "irregular_intervals": 0,
+                  "start": "2025-12-25T22:00:00+00:00",
+                  "end": "2025-12-28T21:50:00+00:00"
+                }
+              }
+            },
+            "wg_10min": {
+              "rows": 432,
+              "units": [
+                "m/s"
+              ],
+              "missing_values": 0,
+              "stations": {
+                "101118": {
+                  "modal_interval_seconds": 600.0,
+                  "irregular_intervals": 0,
+                  "start": "2025-12-25T22:00:00+00:00",
+                  "end": "2025-12-28T21:50:00+00:00"
+                }
+              }
+            },
+            "ws_10min": {
+              "rows": 432,
+              "units": [
+                "m/s"
+              ],
+              "missing_values": 0,
+              "stations": {
+                "101118": {
+                  "modal_interval_seconds": 600.0,
+                  "irregular_intervals": 0,
+                  "start": "2025-12-25T22:00:00+00:00",
+                  "end": "2025-12-28T21:50:00+00:00"
+                }
+              }
+            }
+          },
+          "latitude": [
+            61.4194
+          ],
+          "longitude": [
+            23.62256
+          ],
+          "crs": "EPSG:4326",
+          "bounding_box": [
+            23.62256,
+            61.4194,
+            23.62256,
+            61.4194
+          ]
+        }
+      },
+      "provenance": {
+        "stored_query": "fmi::observations::weather::timevaluepair",
+        "station_id": "101118",
+        "requested_timestep_minutes": 10,
+        "parameter_metadata": "data/raw/fmi/metadata/weather_parameters.xml",
+        "station_metadata": "data/raw/fmi/metadata/station_discovery.xml",
+        "station_coordinate_axis_order": "FMI GML authority order; transformed to EPSG:4326",
+        "selected_parameters": [
+          "snow_aws",
+          "t2m",
+          "wd_10min",
+          "wg_10min",
+          "ws_10min"
+        ]
+      },
+      "representation": "derived",
+      "required": true,
+      "file_mtime_ns": 1795852559125734025
+    },
+    {
+      "dataset_id": "tree_cover_density",
+      "name": "Copernicus HRL Tree Cover Density 2018, 10 m, E50N43",
+      "provider": "Copernicus Land Monitoring Service / EEA; access copy hosted by FMI",
+      "description": "Vertical projection of tree crowns onto the ground, percent per native cell",
+      "source_url": "https://copernicus.data.lit.fmi.fi/land/eu_forestcover/fi/TCD_2018_010m_E50N43_03035_v020.tif",
+      "acquisition_method": "CRS-aware native-grid window from verified real source; no resampling",
+      "local_path": "data/processed/copernicus/hannes_2025_tree_cover_density_2018.tif",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T08:12:24.849580Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": 2018,
+      "product_version": "v020 (advertised tile identifier)",
+      "spatial_coverage": "Study area plus actual road geometry bounds and documented 500 m acquisition margin",
+      "bounding_box": [
+        5043870.0,
+        4331190.0,
+        5047590.0,
+        4334870.0
+      ],
+      "crs": "EPSG:3035",
+      "spatial_resolution": "10 m (native source grid)",
+      "units": {
+        "band_1": "%"
+      },
+      "file_size_bytes": 46007,
+      "sha256_checksum": "f7ee75d5ba257ec2ab2e9f943480a843fb637fd3a429abcfffd009ca470e8097",
+      "license": "Copernicus full, free and open data policy; source attribution and modification notice required",
+      "attribution": "Contains modified Copernicus Land Monitoring Service information 2018 / European Environment Agency; access copy: FMI",
+      "validation_errors": [],
+      "limitations": [
+        "2018 baseline predates the 2025 storm by seven years; intervening tree-cover changes are not observed here.",
+        "Native pixel values are estimates of crown cover, not tree height or storm damage.",
+        "The FMI access copy has file-level NoData metadata in addition to the product's special codes.",
+        "Structural and extent validation only; pixel values, product-specific flags and units need separate review.",
+        "NoData and provider-specific missing-value codes must not be treated as zero."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T08:17:35.005743Z",
+        "kind": "raster",
+        "errors": [],
+        "limitations": [
+          "Structural and extent validation only; pixel values, product-specific flags and units need separate review.",
+          "NoData and provider-specific missing-value codes must not be treated as zero."
+        ],
+        "details": {
+          "crs": "EPSG:3035",
+          "bounding_box": [
+            5043870.0,
+            4331190.0,
+            5047590.0,
+            4334870.0
+          ],
+          "width": 372,
+          "height": 368,
+          "bands": 1,
+          "resolution": [
+            10.0,
+            10.0
+          ],
+          "nodata": [
+            240.0
+          ],
+          "data_types": [
+            "uint8"
+          ],
+          "intersects_study_area": true,
+          "valid_pixel_count": 136896,
+          "missing_pixel_count": 0,
+          "minimum_valid_value": 0.0,
+          "maximum_valid_value": 100.0,
+          "excluded_values": [
+            254.0,
+            255.0
+          ],
+          "units": "%",
+          "unexpected_value_count": 0,
+          "study_pixel_count": 31367,
+          "study_valid_pixel_count": 31367,
+          "study_missing_pixel_count": 0,
+          "study_valid_pixel_fraction": 1.0,
+          "study_footprint_coverage_fraction": 0.9999999999999999,
+          "covers_required_acquisition_extent": true,
+          "product_version": "v020 (advertised tile identifier)",
+          "reference_year": 2018
+        }
+      },
+      "provenance": {
+        "raster_product": {
+          "dataset_id": "tree_cover_density",
+          "name": "Copernicus HRL Tree Cover Density 2018, 10 m, E50N43",
+          "version": "v020 (advertised tile identifier)",
+          "reference_year": 2018,
+          "provider": "Copernicus Land Monitoring Service / EEA; access copy hosted by FMI",
+          "source_url": "https://copernicus.data.lit.fmi.fi/land/eu_forestcover/fi/TCD_2018_010m_E50N43_03035_v020.tif",
+          "documentation_urls": [
+            "https://copernicus.data.lit.fmi.fi/land/index.html",
+            "https://land.copernicus.eu/en/technical-library/hrl-forest-2018/@@download/file",
+            "https://land.copernicus.eu/en/data-policy"
+          ],
+          "units": "%",
+          "quantity": "Vertical projection of tree crowns onto the ground, percent per native cell",
+          "crs": "EPSG:3035",
+          "resolution": 10.0,
+          "excluded_values": [
+            254.0,
+            255.0
+          ],
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "scale_to_units": 1,
+          "license": "Copernicus full, free and open data policy; source attribution and modification notice required",
+          "attribution": "Contains modified Copernicus Land Monitoring Service information 2018 / European Environment Agency; access copy: FMI",
+          "limitations": [
+            "2018 baseline predates the 2025 storm by seven years; intervening tree-cover changes are not observed here.",
+            "Native pixel values are estimates of crown cover, not tree height or storm damage.",
+            "The FMI access copy has file-level NoData metadata in addition to the product's special codes."
+          ]
+        },
+        "acquisition_extent": {
+          "crs": "EPSG:3067",
+          "bounding_box": [
+            319719.9465499291,
+            6817658.967725545,
+            322758.22736633,
+            6820682.4080326855
+          ],
+          "geographic_crs": "EPSG:4326",
+          "geographic_bounding_box": [
+            23.61476418235078,
+            61.45063538195417,
+            23.6745937043415,
+            61.479133578726405
+          ],
+          "study_bounding_box": [
+            320256.17326603085,
+            6818182.4080326855,
+            322256.17326603085,
+            6820182.4080326855
+          ],
+          "road_bounding_box": [
+            320219.9465499291,
+            6818158.967725545,
+            322258.22736633,
+            6819933.080121348
+          ],
+          "margin_metres": 500,
+          "method": "Bounding rectangle of the union of metric study buffer and actual road geometries, expanded on each side by the stated metric margin",
+          "limitation": "Acquisition context only; does not expand the scenario study area or define impact coverage."
+        },
+        "range_cache": "data/raw/copernicus/tree_cover_2018/ranges/ranges.json",
+        "source_object_bytes": 64823375,
+        "preserved_range_bytes": 262144,
+        "range_cache_limitation": "Original provider byte ranges and headers are preserved, not a full original raster download",
+        "source_crs": "EPSG:3035",
+        "source_dimensions": [
+          10000,
+          10000
+        ],
+        "source_bounds": [
+          5000000.0,
+          4300000.0,
+          5100000.0,
+          4400000.0
+        ],
+        "source_window": [
+          4387,
+          6513,
+          372,
+          368
+        ],
+        "resampling": "none; native pixel values/grid preserved",
+        "subset_sha256": "f7ee75d5ba257ec2ab2e9f943480a843fb637fd3a429abcfffd009ca470e8097",
+        "source_dataset_id": "tree_cover_density_source",
+        "scale_to_metres": null
+      },
+      "representation": "derived",
+      "required": true,
+      "file_mtime_ns": 1795853544846491600
+    },
+    {
+      "dataset_id": "ghsl_population",
+      "name": "GHS-POP R2023A, epoch 2020, 100 m, V1_0, tile R2_C20",
+      "provider": "European Commission, Joint Research Centre (JRC)",
+      "description": "Modelled residential population count per native 100 m cell; 2020 estimate, not a projection",
+      "source_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R2_C20.zip",
+      "acquisition_method": "CRS-aware native-grid window from verified real source; no resampling",
+      "local_path": "data/processed/ghsl/hannes_2025_ghsl_population_2020.tif",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T08:12:30.230576Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": 2020,
+      "product_version": "R2023A V1_0",
+      "spatial_coverage": "Study area plus actual road geometry bounds and documented 500 m acquisition margin",
+      "bounding_box": [
+        1487200.0,
+        7014200.0,
+        1491800.0,
+        7017000.0
+      ],
+      "crs": "ESRI:54009",
+      "spatial_resolution": "100 m (native source grid)",
+      "units": {
+        "band_1": "people/cell"
+      },
+      "file_size_bytes": 6077,
+      "sha256_checksum": "98bcee1b7791ccdbfbbb32fa48b48a080a21e8113cac362c478a3cd575e3245b",
+      "license": "CC-BY-4.0",
+      "attribution": "Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission JRC; doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE; geographically subsetted",
+      "validation_errors": [],
+      "limitations": [
+        "Estimated residential population, not exact census counts, live locations or vulnerable-resident records.",
+        "The 2020 epoch is a modelled estimate; 2025/2030 are projections and were not substituted.",
+        "The 2020 baseline does not observe demographic changes through December 2025.",
+        "Keep the native equal-area cell counts; no reprojection, density conversion or population impact calculation is performed.",
+        "Structural and extent validation only; pixel values, product-specific flags and units need separate review.",
+        "NoData and provider-specific missing-value codes must not be treated as zero."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T08:17:35.133020Z",
+        "kind": "raster",
+        "errors": [],
+        "limitations": [
+          "Structural and extent validation only; pixel values, product-specific flags and units need separate review.",
+          "NoData and provider-specific missing-value codes must not be treated as zero."
+        ],
+        "details": {
+          "crs": "ESRI:54009",
+          "bounding_box": [
+            1487200.0,
+            7014200.0,
+            1491800.0,
+            7017000.0
+          ],
+          "width": 46,
+          "height": 28,
+          "bands": 1,
+          "resolution": [
+            100.0,
+            100.0
+          ],
+          "nodata": [
+            -200.0
+          ],
+          "data_types": [
+            "float64"
+          ],
+          "intersects_study_area": true,
+          "valid_pixel_count": 1288,
+          "missing_pixel_count": 0,
+          "minimum_valid_value": 0.0,
+          "maximum_valid_value": 83.28484344482422,
+          "excluded_values": [
+            -200.0
+          ],
+          "units": "people/cell",
+          "unexpected_value_count": 0,
+          "study_pixel_count": 312,
+          "study_valid_pixel_count": 312,
+          "study_missing_pixel_count": 0,
+          "study_valid_pixel_fraction": 1.0,
+          "study_footprint_coverage_fraction": 1.0,
+          "covers_required_acquisition_extent": true,
+          "product_version": "R2023A V1_0",
+          "reference_year": 2020
+        }
+      },
+      "provenance": {
+        "raster_product": {
+          "dataset_id": "ghsl_population",
+          "name": "GHS-POP R2023A, epoch 2020, 100 m, V1_0, tile R2_C20",
+          "version": "R2023A V1_0",
+          "reference_year": 2020,
+          "provider": "European Commission, Joint Research Centre (JRC)",
+          "source_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R2_C20.zip",
+          "documentation_urls": [
+            "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+            "https://human-settlement.emergency.copernicus.eu/data/ghs_pop2023.json",
+            "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/copyright.txt"
+          ],
+          "units": "people/cell",
+          "quantity": "Modelled residential population count per native 100 m cell; 2020 estimate, not a projection",
+          "crs": "ESRI:54009",
+          "resolution": 100.0,
+          "excluded_values": [
+            -200.0
+          ],
+          "minimum": 0.0,
+          "maximum": null,
+          "scale_to_units": 1,
+          "license": "CC-BY-4.0",
+          "attribution": "Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission JRC; doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE; geographically subsetted",
+          "limitations": [
+            "Estimated residential population, not exact census counts, live locations or vulnerable-resident records.",
+            "The 2020 epoch is a modelled estimate; 2025/2030 are projections and were not substituted.",
+            "The 2020 baseline does not observe demographic changes through December 2025.",
+            "Keep the native equal-area cell counts; no reprojection, density conversion or population impact calculation is performed."
+          ]
+        },
+        "acquisition_extent": {
+          "crs": "EPSG:3067",
+          "bounding_box": [
+            319719.9465499291,
+            6817658.967725545,
+            322758.22736633,
+            6820682.4080326855
+          ],
+          "geographic_crs": "EPSG:4326",
+          "geographic_bounding_box": [
+            23.61476418235078,
+            61.45063538195417,
+            23.6745937043415,
+            61.479133578726405
+          ],
+          "study_bounding_box": [
+            320256.17326603085,
+            6818182.4080326855,
+            322256.17326603085,
+            6820182.4080326855
+          ],
+          "road_bounding_box": [
+            320219.9465499291,
+            6818158.967725545,
+            322258.22736633,
+            6819933.080121348
+          ],
+          "margin_metres": 500,
+          "method": "Bounding rectangle of the union of metric study buffer and actual road geometries, expanded on each side by the stated metric margin",
+          "limitation": "Acquisition context only; does not expand the scenario study area or define impact coverage."
+        },
+        "archive_member": "GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R2_C20.tif",
+        "source_crs": "ESRI:54009",
+        "source_dimensions": [
+          10000,
+          10000
+        ],
+        "source_bounds": [
+          959000.0,
+          7000000.0,
+          1959000.0,
+          8000000.0
+        ],
+        "source_window": [
+          5282,
+          9830,
+          46,
+          28
+        ],
+        "resampling": "none; native pixel values/grid preserved",
+        "subset_sha256": "98bcee1b7791ccdbfbbb32fa48b48a080a21e8113cac362c478a3cd575e3245b",
+        "source_dataset_id": "ghsl_population_source",
+        "scale_to_metres": null
+      },
+      "representation": "derived",
+      "required": true,
+      "file_mtime_ns": 1795853550227548855
+    },
+    {
+      "dataset_id": "luke_forest",
+      "name": "Luke MS-NFI Raster Maps 2023, stand mean height (keskipituus)",
+      "provider": "Natural Resources Institute Finland (Luke)",
+      "description": "Modelled stand mean height; one stored unit is 1 decimetre (0.1 metre)",
+      "source_url": "https://www.nic.funet.fi/index/geodata/luke/vmi/2023/keskipituus_vmi1x_1923.tif",
+      "acquisition_method": "CRS-aware native-grid window from verified real source; no resampling",
+      "local_path": "data/processed/luke/hannes_2025_luke_forest_2023.tif",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T08:12:35.322191Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": 2023,
+      "product_version": "MS-NFI 2023; keskipituus_vmi1x_1923.tif",
+      "spatial_coverage": "Study area plus actual road geometry bounds and documented 500 m acquisition margin",
+      "bounding_box": [
+        319712.0,
+        6817648.0,
+        322768.0,
+        6820688.0
+      ],
+      "crs": "EPSG:3067",
+      "spatial_resolution": "16 m (native source grid)",
+      "units": {
+        "band_1": "dm"
+      },
+      "file_size_bytes": 17322,
+      "sha256_checksum": "cd7dd3d8635be06a21bbfe2bc3e072405f5b0533ddd3c597e3fc0acb004b998d",
+      "license": "CC-BY-4.0",
+      "attribution": "©Natural Resources Institute Finland, 2023; The Multi-source National Forest Inventory Raster Maps of 2023; geographically subsetted",
+      "validation_errors": [],
+      "limitations": [
+        "Stand-level modelled height is not individual tree height or an observed tree-fall distance.",
+        "32766 denotes unavailable estimates; 32767 denotes excluded land/outside Finland, not zero height.",
+        "Source README describes mixed underlying observation years; 2023 is the product reference year.",
+        "Later exposure models must support missing height input without fabricating values.",
+        "Structural and extent validation only; pixel values, product-specific flags and units need separate review.",
+        "NoData and provider-specific missing-value codes must not be treated as zero.",
+        "Only 13.99% of study-area pixel centres have valid values; excluded/missing cells remain unavailable, not zero or imputed."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T08:17:35.185645Z",
+        "kind": "raster",
+        "errors": [],
+        "limitations": [
+          "Structural and extent validation only; pixel values, product-specific flags and units need separate review.",
+          "NoData and provider-specific missing-value codes must not be treated as zero.",
+          "Only 13.99% of study-area pixel centres have valid values; excluded/missing cells remain unavailable, not zero or imputed."
+        ],
+        "details": {
+          "crs": "EPSG:3067",
+          "bounding_box": [
+            319712.0,
+            6817648.0,
+            322768.0,
+            6820688.0
+          ],
+          "width": 191,
+          "height": 190,
+          "bands": 1,
+          "resolution": [
+            16.0,
+            16.0
+          ],
+          "nodata": [
+            32767.0
+          ],
+          "data_types": [
+            "uint16"
+          ],
+          "intersects_study_area": true,
+          "valid_pixel_count": 7558,
+          "missing_pixel_count": 28732,
+          "minimum_valid_value": 0.0,
+          "maximum_valid_value": 307.0,
+          "excluded_values": [
+            32766.0,
+            32767.0
+          ],
+          "units": "dm",
+          "unexpected_value_count": 0,
+          "study_pixel_count": 12244,
+          "study_valid_pixel_count": 1713,
+          "study_missing_pixel_count": 10531,
+          "study_valid_pixel_fraction": 0.13990525971904608,
+          "study_footprint_coverage_fraction": 1.0,
+          "covers_required_acquisition_extent": true,
+          "product_version": "MS-NFI 2023; keskipituus_vmi1x_1923.tif",
+          "reference_year": 2023
+        }
+      },
+      "provenance": {
+        "raster_product": {
+          "dataset_id": "luke_forest",
+          "name": "Luke MS-NFI Raster Maps 2023, stand mean height (keskipituus)",
+          "version": "MS-NFI 2023; keskipituus_vmi1x_1923.tif",
+          "reference_year": 2023,
+          "provider": "Natural Resources Institute Finland (Luke)",
+          "source_url": "https://www.nic.funet.fi/index/geodata/luke/vmi/2023/keskipituus_vmi1x_1923.tif",
+          "documentation_urls": [
+            "https://kartta.luke.fi/README-2023.txt",
+            "https://kartta.luke.fi/inspireatom/MVMI-2023.xml"
+          ],
+          "units": "dm",
+          "quantity": "Modelled stand mean height; one stored unit is 1 decimetre (0.1 metre)",
+          "crs": "EPSG:3067",
+          "resolution": 16.0,
+          "excluded_values": [
+            32766.0,
+            32767.0
+          ],
+          "minimum": 0.0,
+          "maximum": null,
+          "scale_to_units": 1,
+          "license": "CC-BY-4.0",
+          "attribution": "©Natural Resources Institute Finland, 2023; The Multi-source National Forest Inventory Raster Maps of 2023; geographically subsetted",
+          "limitations": [
+            "Stand-level modelled height is not individual tree height or an observed tree-fall distance.",
+            "32766 denotes unavailable estimates; 32767 denotes excluded land/outside Finland, not zero height.",
+            "Source README describes mixed underlying observation years; 2023 is the product reference year.",
+            "Later exposure models must support missing height input without fabricating values."
+          ]
+        },
+        "acquisition_extent": {
+          "crs": "EPSG:3067",
+          "bounding_box": [
+            319719.9465499291,
+            6817658.967725545,
+            322758.22736633,
+            6820682.4080326855
+          ],
+          "geographic_crs": "EPSG:4326",
+          "geographic_bounding_box": [
+            23.61476418235078,
+            61.45063538195417,
+            23.6745937043415,
+            61.479133578726405
+          ],
+          "study_bounding_box": [
+            320256.17326603085,
+            6818182.4080326855,
+            322256.17326603085,
+            6820182.4080326855
+          ],
+          "road_bounding_box": [
+            320219.9465499291,
+            6818158.967725545,
+            322258.22736633,
+            6819933.080121348
+          ],
+          "margin_metres": 500,
+          "method": "Bounding rectangle of the union of metric study buffer and actual road geometries, expanded on each side by the stated metric margin",
+          "limitation": "Acquisition context only; does not expand the scenario study area or define impact coverage."
+        },
+        "range_cache": "data/raw/luke/luke_forest/ranges/ranges.json",
+        "source_object_bytes": 1855625781,
+        "preserved_range_bytes": 983040,
+        "range_cache_limitation": "Original provider byte ranges and headers are preserved, not a full original raster download",
+        "source_crs": "EPSG:3067",
+        "source_dimensions": [
+          42240,
+          73472
+        ],
+        "source_bounds": [
+          57632.0,
+          6602752.0,
+          733472.0,
+          7778304.0
+        ],
+        "source_window": [
+          16380,
+          59851,
+          191,
+          190
+        ],
+        "resampling": "none; native pixel values/grid preserved",
+        "subset_sha256": "cd7dd3d8635be06a21bbfe2bc3e072405f5b0533ddd3c597e3fc0acb004b998d",
+        "source_dataset_id": "luke_forest_source",
+        "scale_to_metres": 0.1
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795853555319977988
+    }
+  ]
 }
