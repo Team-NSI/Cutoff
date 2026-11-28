@@ -1,6 +1,6 @@
 # Dataset sources and acquisition
 
-Inspected and acquired on 2026-11-28. This file reports actual local results separately from implemented acquisition tools. No hazard scores, emergency impacts, population consequences, or scenario simulation results have been computed.
+Inspected and acquired on 2026-11-28. This file reports actual local results separately from implemented acquisition tools. Phase 6 adds a derived relative wind–vegetation exposure index from real measurements; no observed damage, road closures, affected population or disruption simulation results are inferred.
 
 ## Study area and historical window
 
@@ -458,3 +458,109 @@ Available endpoints: `GET /api/v1/network/{status,summary,nodes,edges,population
 The complete backend suite passed **149 tests** (121 existing + 28 Phase 5) using `conda run -n cutoff python -m pytest backend/tests -v`. All **31 registered local files** pass SHA-256 checks. Actual GraphML round-trip, native population value/identity preservation, conservation, API/route responses, all four visually inspected previews and an unchanged no-write rerun are verified. `data/results/network_model_verification.json` records the independent checks. All 37 registry entries remain real-source records or honest pending plans.
 
 [EXPOSURE_MODEL.md](EXPOSURE_MODEL.md) defines available wind/road/tree inputs and optional-height/null semantics, without a formula. The primary future model must work without height; an index is not a calibrated failure probability. Recommended next phase: explicitly approve an exposure-index specification/implementation with sensitivity and evidence-based validation, retaining all missing-data and boundary limitations. No scoring or hypothetical disruption is authorized by Phase 5. Stop here pending approval.
+
+
+## Phase 6: explainable wind–vegetation exposure
+
+Current generation: `6eade77e198951b028693803`. The versioned configuration is `data/scenarios/hannes_2025_exposure.config.json`, model `wind_vegetation_exposure` version `1.0.0`. Active inputs are resolved through the registry and upstream reports, never hardcoded generation IDs. All earlier real datasets and registry records are preserved.
+
+### Formula and observed inputs
+
+The primary bounded heuristic is `100 * min(max(observed_gust_mps / wind_reference_mps, 0), 1) * (mean_valid_tree_cover_percent / 100)`. Negative/nonfinite gusts, out-of-range cover and invalid references are rejected. Missing required inputs produce unavailable exposure with reasons; valid zeros remain valid. It is a relative wind–vegetation index, not road-failure/tree-fall probability, observed damage, closure, structural vulnerability or total storm hazard.
+
+The default is a 50 m road buffer and 35 m/s normalization reference, both engineering assumptions. Real peak-event weather from FMI station 101118 is **20.4 m/s gust**, **11.0 m/s ordinary wind speed**, **337° ordinary direction**, at **2025-12-27 22:00 UTC / 2025-12-28 00:00 Europe/Helsinki**. Gust direction is unknown/null. The station is 5220.61 m from the study centre; all segments share the actual selected contextual observation without fabricated spatial variation. Historical observations are not historical forecasts. Missing snow is excluded from the formula.
+
+Physical road geometry/length and all original keyed edge references come from validated OSM/preprocessed/network artifacts. Tree-cover means come from native Copernicus TCD 2018 buffer samples. Luke 2023 heights stay optional supporting evidence, excluded from the formula throughout the network, with valid dm already converted to metres. Mean/median/maximum, valid counts, coverage, source year and availability are preserved; missing heights are never filled or used to adjust scores. Source identifiers, geometry-origin flags, physical mappings and model version accompany every geographical result.
+
+### Actual score distribution and physical lengths
+
+Evaluated physical references: **209**; available scores: **209**; unavailable scores: **0**. This preserves all 368 associated directed keyed edges without double-counting opposite directions as physical exposure results. Mean index: **11.803694506**.
+
+| Statistic | Actual index |
+|---|---:|
+| minimum | 0.000000000 |
+| p10 | 3.164951909 |
+| p25 | 6.940925553 |
+| median | 11.739894180 |
+| p75 | 15.784584718 |
+| p90 | 19.299746820 |
+| p95 | 20.973095034 |
+| maximum | 45.301641337 |
+
+Positive default peak scores define linear empirical tertiles at **8.860098522167487** and **14.87522077922078**. Zero/unavailable are separate; ties at boundaries remain in the lower class. All 288 timestamps and nine sensitivity comparisons reuse these exact boundaries. Constant-positive references use a uniform-positive class; all-zero references never manufacture upper classes. Collapsed quantiles may leave a class empty and are not adjusted for visual appearance.
+
+| Relative class | Physical references | Physical length (m) |
+|---|---:|---:|
+| relative_lower | 69 | 5641.564111680 |
+| relative_middle | 68 | 7536.543243659 |
+| relative_upper | 68 | 9709.613586582 |
+| valid_zero | 4 | 335.711943210 |
+
+Class lengths sum to **23223.432885130 m**. Four valid-zero segments are distinct from unavailable scores. No population is used in the formula or counted as affected.
+
+### Temporal results and actual sensitivity
+
+The configured local Dec 27–28 event contains **288 actual gust timestamps**, from `2025-12-26T22:00:00Z` to `2025-12-28T21:50:00Z`, for **60,192 physical-segment rows**. There are **0 missing event gust values**. Observations are not interpolated; selected timestamps must exist inside the event period. All-missing event gusts cannot establish an observed peak reference and block publication. The wider three-day 432-observation/core-parameter source remains unchanged. Event mean-index values range from **1.215086199** to **11.803694506**; these are unweighted means across physical references, not regional area-weighted hazard estimates.
+
+All nine engineering combinations use real previously prepared native buffer statistics and the same actual event peak. Classes are compared against fixed default peak boundaries, never new per-combination percentiles.
+
+| Buffer (m) | Reference (m/s) | Mean | Median | Maximum | Changed classes vs default | Spearman rank consistency |
+|---|---|---:|---:|---:|---:|---:|
+| 25 | 25 | 11.643771 | 9.997907 | 64.300800 | 74 | 0.912230 |
+| 25 | 35 | 8.316979 | 7.141362 | 45.929143 | 101 | 0.912230 |
+| 25 | 45 | 6.468762 | 5.554393 | 35.722667 | 132 | 0.912230 |
+| 50 | 25 | 16.525172 | 16.435852 | 63.422298 | 80 | 1.000000 |
+| 50 | 35 | 11.803695 | 11.739894 | 45.301641 | 0 | 1.000000 |
+| 50 | 45 | 9.180651 | 9.131029 | 35.234610 | 71 | 1.000000 |
+| 100 | 25 | 20.008134 | 19.696966 | 48.383781 | 121 | 0.780375 |
+| 100 | 35 | 14.291525 | 14.069262 | 34.559844 | 100 | 0.780375 |
+| 100 | 45 | 11.115630 | 10.942759 | 26.879879 | 84 | 0.780375 |
+
+Within a buffer, these observed gusts do not saturate any reference, so changing the reference rescales scores without changing ranks. Changing buffer alters measured vegetation associations and ranks; it is a material engineering assumption. Wider buffers do not make every individual segment more exposed (maximum scores can decrease). Defaults remain 50 m / 35 m/s; no parameter is selected to manufacture more upper-class roads. Reports also retain all percentiles, class counts/lengths and mean absolute score deltas.
+
+### Missingness and scientific limitations
+
+At the default buffer all **209** segments have valid tree samples, minimum valid fraction **1.0**, and **0** partially covered tree buffers. Height is **partial on 93**, **unavailable/null on 116**; the full-height evidence remains separate from the primary calculation. Required-input missingness remains an explicit unavailable result in the reusable engine and temporal format. The actual event has no unavailable primary scores.
+
+No road closures, storm damage, failure probabilities, network disruptions, affected population, facilities, electricity outages or AI recommendations are inferred. Mixed years (TCD 2018, Luke 2023, OSM 2026, weather 2025), contextual station weather, unknown gust direction, native sampling/overlapping buffers, approximate physical references, endpoint-derived geometry and missing external network alternatives limit interpretation. No observed closure data exists for calibration. There is no Phase 6 implementation blocker; operational and historical-failure validation remain unavailable.
+
+### Created/modified files and outputs
+
+Created: `backend/app/schemas/exposure.py`; `backend/app/simulation/exposure_model.py`; `backend/app/simulation/exposure_validation.py`; `backend/app/services/exposure_service.py`; `backend/app/geospatial/exposure_previews.py`; `backend/app/api/routes/exposure.py`; `backend/tests/test_exposure.py`; `scripts/build_exposure_model.py`; `data/scenarios/hannes_2025_exposure.config.json`.
+
+Modified: `AGENTS.md`, `README.md`, `backend/app/api/router.py`, `data/manifest.json`, `docs/EXPOSURE_MODEL.md` and this document. No frontend changes, dependencies, downloads, commits or pushes.
+
+```text
+data/processed/exposure/hannes_2025/6eade77e198951b028693803/
+  road_exposure.gpkg
+  road_exposure.geojson
+  exposure_timeseries.csv
+  exposure_summary.json
+  exposure_sensitivity.json
+  run_report.json
+data/results/
+  exposure_model_report.json
+  exposure_model_verification.json
+  previews/exposure/6eade77e198951b028693803/
+    road_exposure_map.png
+    exposure_distribution.png
+    exposure_timeseries.png
+    exposure_sensitivity.png
+```
+
+GeoPackage uses EPSG:3067; GeoJSON uses EPSG:4326 longitude/latitude. Physical map features contain nested directed-edge references; GeoPackage stores those lists as JSON text. The 17-digit CSV preserves fractional numerical values. All geographical previews use actual roads/results, actual study boundary, model version, weather timestamp, relative labels/units, attribution and explicit non-probability interpretation. Non-map figures include an actual study-context inset. All four final PNGs were visually inspected.
+
+### Provenance, API, tests and reproduction
+
+```sh
+conda run -n cutoff python -m scripts.build_exposure_model
+conda run -n cutoff python -m pytest backend/tests -v
+```
+
+Six new validated derived registry records represent the five data exports plus the canonical report. Provenance identifies real parents, shared preprocessing/network generations, configuration, code/output checksums, source metadata and the calculated heuristic interpretation. The builder verifies all required inputs and upstream artifacts, actual physical mappings, serialized geometry/formulas/weather timestamps/height nulls/class policies and conserved physical lengths before registering a complete generation. Unchanged valid reruns verify outputs and preserve bytes and timestamps; original source/preprocessed/baseline data is untouched. Interrupted publication can safely reuse byte-identical previews while preserving their actual freshness metadata. Existing single-writer atomic registry conventions apply.
+
+Available read-only endpoints: `GET /api/v1/exposure/{status,summary,layers,timeseries,sensitivity}`. Summary/layers accept an explicit-offset ISO `timestamp`, defaulting to the actual peak. Time series serves aggregate stored summaries or one verified `physical_segment_id`. Layer/time-series pagination uses `offset=0`, `limit=500`, maximum 5000. Invalid/naive timestamps return 422; unavailable/off-grid/outside-event timestamps or unknown physical IDs return 404; missing/stale/invalid artifacts return 503. Responses include fixed reference boundaries and scientific limitations; no absolute paths. HTTP never acquires/builds data. First reads verify artifact SHA-256 and status uses validated registry hashes with size/mtime freshness.
+
+The complete backend suite passed **201 tests** (149 existing + 52 Phase 6). Coverage includes formula/bounds, invalid/missing inputs, zero versus unavailable, height-independent scoring, actual timestamp selection, physical uniqueness/mappings, ties/constant/all-zero distributions, fixed temporal classes, sensitivity, length conservation, provenance, API behavior, integrity and no-write reproducibility. All **37 registered local files** match SHA-256; **43 registry entries** retain real-source metadata or honest pending plans. Independent verification confirms every earlier registry record and local file remains unchanged, all four previews are inspected, and the identical rerun preserves manifest/report/output/preview bytes and timestamps. See `data/results/exposure_model_verification.json`.
+
+`preprocessing_ready=true`, `network_ready=true`, `exposure_ready=true`, `simulation_ready=false`. The [model specification](EXPOSURE_MODEL.md) documents the formula, engineering assumptions, fixed classes and limitations. Recommended next phase: explicitly approve transparent hypothetical physical-road disruption assumptions and before/after comparisons, separating simulated conditions from observations and accounting for network boundaries. Exposure classes must not be treated as calibrated failure probabilities. Stop after Phase 6 pending approval.
