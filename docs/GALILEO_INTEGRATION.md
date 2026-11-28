@@ -28,3 +28,8 @@ Future evidence states must remain distinct: unknown position source, generic GN
 Hardware/data requirements: genuine Galileo-compatible receiver logs, device/firmware/protocol documentation, source/observation provenance and, for independent OSNMA verification, separately approved implementation and trusted material. Do not install frameworks, download models or implement a full receiver/cryptographic stack without separate approval. No local/external LLM is used.
 
 Public facility acquisition is separately approved public-data retrieval, not transfer of citizen locations. Routing and preview generation run locally. No citizen coordinate input/history is implemented. These facts do not establish GDPR compliance or secure operational authorisation. Existing demonstration-only human review is not official public-warning approval.
+
+
+## Phase 10B evidence audit
+
+The 28 November 2026 audit found no supplied genuine receiver export and made no parser/API/readiness changes. See [GNSS_EVIDENCE_HANDOVER.md](GNSS_EVIDENCE_HANDOVER.md) for the exact actual-file requirements and conditional local ingestion design, [SAFEHAVEN_SOURCE_REVIEW.md](SAFEHAVEN_SOURCE_REVIEW.md) for official EWSS test-access findings, and [PHASE10B_REPORT.md](PHASE10B_REPORT.md) for current verification. Receiver-reported fix usage and navigation authentication remain unknown/unavailable; independent verification is absent.
