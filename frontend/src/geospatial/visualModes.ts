@@ -1,5 +1,5 @@
 export type VisualMode = 'satellite' | 'night' | 'analytical' | 'weather' | 'environmental' | 'terrain';
-export type OverlayId = 'weather' | 'forest' | 'roads';
+export type OverlayId = 'weather' | 'forest' | 'roads' | 'exposure';
 export const visualModes: { id: VisualMode; label: string; description: string }[] = [
   { id: 'satellite', label: 'Satellite', description: 'Geographic imagery; not historical Hannes evidence.' },
   { id: 'night', label: 'Night', description: 'NASA / NOAA VIIRS · 2012 night-light composite. Not live lighting or outage evidence.' },

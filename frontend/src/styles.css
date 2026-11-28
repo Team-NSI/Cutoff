@@ -1411,5 +1411,10 @@ button,a{
 @keyframes storm-film-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes storm-film-backdrop-out{from{opacity:1}to{opacity:0}}
 @media(max-width:900px){.without-timeline>.info-panel,.without-timeline>.layer-panel{max-height:calc(100% - 255px)}}
-@media(max-width:760px){.geo-nav>button:not(.storm-film-trigger),.geo-nav>svg{display:none}.geo-nav .location-selector .region-button{max-width:150px}.geo-nav .storm-film-trigger{font-size:11px;padding:8px;gap:6px}}
+@media(max-width:760px){.geo-nav>button:not(.storm-film-trigger):not(.vulnerability-trigger),.geo-nav>svg{display:none}.geo-nav .location-selector .region-button{max-width:150px}.geo-nav .storm-film-trigger{font-size:11px;padding:8px;gap:6px}}
 @media(max-width:600px){.geo-nav>.storm-film-trigger{display:inline-flex;width:32px;height:32px;padding:7px;justify-content:center}.storm-film-trigger span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.geo-nav .location-selector .region-button{max-width:106px}.storm-film-dialog{width:calc(100vw - 24px);border-radius:6px}.storm-film-heading{padding:18px}.storm-film-heading h2{font-size:24px}.storm-film-caption{padding:15px 18px}}
+.geo-nav .vulnerability-trigger{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);color:var(--accent);white-space:nowrap;font-size:12px;transition:background 180ms ease,border-color 180ms ease}
+.geo-nav .vulnerability-trigger:hover,.geo-nav .vulnerability-trigger[aria-expanded=true]{background:#b7d7e50c;border-color:#b7d7e560}
+@media(max-width:760px){.geo-nav .vulnerability-trigger{font-size:11px;padding:8px;gap:6px}}
+@media(max-width:600px){.geo-nav>.vulnerability-trigger{width:32px;height:32px;padding:7px;justify-content:center}.vulnerability-trigger span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:480px){.brand small{white-space:nowrap}.geo-nav .location-selector .region-button{max-width:70px}}

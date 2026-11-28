@@ -1,10 +1,10 @@
-import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineDashMaterialProperty } from 'cesium';
+import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineDashMaterialProperty, PolylineGlowMaterialProperty, PointGraphics, ConstantPositionProperty, DistanceDisplayCondition, HeightReference } from 'cesium';
 import { treePercentage, type GeographicPage, type OverlayId, type WeatherReading } from './visualModes.ts';
 
 export interface OverlaySettings { visible: boolean; opacity: number }
 export type OverlayControls = Record<OverlayId, OverlaySettings>;
 export interface OverlayData {
-  forest: GeographicPage | null; roads: GeographicPage | null;
+  forest: GeographicPage | null; roads: GeographicPage | null; exposure: GeographicPage | null;
   weather: { reading: WeatherReading; position: [number, number] } | null;
 }
 export interface OverlaySelection { kind: OverlayId; title: string; properties: Record<string, unknown> }
@@ -14,13 +14,16 @@ export class OverlayManager {
   private dead = false;
   private controls: OverlayControls;
   private credited = new Set<OverlayId>();
-  private credits = { weather: new Credit('Finnish Meteorological Institute · CC BY 4.0', true), forest: new Credit('Copernicus Land Monitoring Service / EEA · Tree Cover Density', true), roads: new Credit('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · ODbL', true) };
+  private credits = { exposure: new Credit('Historical relative exposure · FMI (CC BY 4.0), Copernicus CLMS / EEA tree cover, © OpenStreetMap contributors (ODbL). Not temperature, damage or failure probability.', true), weather: new Credit('Finnish Meteorological Institute · CC BY 4.0', true), forest: new Credit('Copernicus Land Monitoring Service / EEA · Tree Cover Density', true), roads: new Credit('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · ODbL', true) };
   private viewer: Viewer;
   private reportError: (kind: OverlayId) => void;
-  constructor(viewer: Viewer, controls: OverlayControls, reportError: (kind: OverlayId) => void) {
+  private visualTest: boolean;
+  constructor(viewer: Viewer, controls: OverlayControls, reportError: (kind: OverlayId) => void, visualTest = false) {
     this.viewer = viewer;
     this.controls = controls;
     this.reportError = reportError;
+    this.visualTest = visualTest;
+    if (visualTest) this.credits.exposure = new Credit('FICTIONAL VISUAL TEST · example styling only. Real road geometry: © OpenStreetMap contributors, ODbL. No FMI/Copernicus risk assessment.', true);
   }
 
   async load(kind: OverlayId, data: GeographicPage | OverlayData['weather']) {
@@ -39,11 +42,21 @@ export class OverlayManager {
         });
       } else if ('features' in data) {
         source = await GeoJsonDataSource.load({ type: 'FeatureCollection', features: data.features }, { clampToGround: true });
-        source.name = kind === 'forest' ? 'Copernicus road-buffer tree cover' : 'OpenStreetMap baseline roads';
+        source.name = kind === 'exposure' ? 'Backend higher relative exposure' : kind === 'forest' ? 'Copernicus road-buffer tree cover' : 'OpenStreetMap baseline roads';
+        let markers = 0;
         for (const entity of source.entities.values) {
           entity.properties?.addProperty('overlay_kind', kind);
           const properties = entity.properties?.getValue(JulianDate.now()) ?? {};
-          entity.name = kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;
+          entity.name = kind === 'exposure' ? `${this.visualTest ? 'Fictional visual test' : 'Higher relative exposure'} · ${properties.physical_segment_id}` : kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;
+          if (kind === 'exposure' && entity.polyline && markers < 200) {
+            const positions = entity.polyline.positions?.getValue(JulianDate.now());
+            if (positions?.length) {
+              // A representative source vertex, not a detected damage location.
+              entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
+              entity.point = new PointGraphics({ pixelSize: 7, outlineWidth: 2, outlineColor: Color.fromCssColorString('#10171d'), heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 400000) });
+              markers++;
+            }
+          }
         }
       } else return;
       if (this.dead) { if (source instanceof GeoJsonDataSource) source.entities.removeAll(); return; }
@@ -56,7 +69,7 @@ export class OverlayManager {
 
   update(controls: OverlayControls) {
     this.controls = controls;
-    for (const kind of ['forest', 'roads', 'weather'] as const) {
+    for (const kind of ['forest', 'roads', 'weather', 'exposure'] as const) {
       const source = this.sources[kind];
       if (!source) continue;
       source.show = controls[kind].visible;
@@ -67,12 +80,15 @@ export class OverlayManager {
         const p = entity.properties?.getValue(JulianDate.now()) ?? {};
         const value = treePercentage(p);
         const hypothetical = kind === 'roads' && p.hypothetical_change_applied === true && p.available_in_model === false;
-        const color = hypothetical ? Color.fromCssColorString('#e7a17d') : kind === 'forest'
+        const score = typeof p.exposure_index === 'number' && Number.isFinite(p.exposure_index) ? Math.max(0, Math.min(100, p.exposure_index)) : null;
+        const color = kind === 'exposure' ? score === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#e9c48b'), Color.fromCssColorString('#de8b91'), score / 100, new Color()) : hypothetical ? Color.fromCssColorString('#e7a17d') : kind === 'forest'
           ? value === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#d8d3a0'), Color.fromCssColorString('#2b9a72'), value / 100, new Color())
           : Color.fromCssColorString(kind === 'weather' ? '#b5d7e4' : '#b6cbd7');
         color.alpha = opacity;
         if (entity.polygon) { entity.polygon.material = new ColorMaterialProperty(color); entity.polygon.outline = new ConstantProperty(false); }
-        if (entity.polyline) { entity.polyline.material = hypothetical ? new PolylineDashMaterialProperty({ color, dashLength: 12 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'forest' || hypothetical ? 4 : 2); }
+        if (entity.polyline) { entity.polyline.material = kind === 'exposure' ? new PolylineGlowMaterialProperty({ color, glowPower: .2 }) : hypothetical ? new PolylineDashMaterialProperty({ color, dashLength: 12 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'exposure' ? 8 : kind === 'forest' || hypothetical ? 4 : 2); }
+        if (entity.polygon) entity.polygon.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : 10);
+        if (entity.polyline) entity.polyline.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : kind === 'forest' ? 10 : 0);
         if (entity.point) entity.point.color = new ConstantProperty(color);
         if (entity.label) entity.label.fillColor = new ConstantProperty(color);
       }

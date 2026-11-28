@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { BasemapManager } from '../geospatial/BasemapManager';
 import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
 import type { VisualMode, OverlayId } from '../geospatial/visualModes';
-import type { Scenario } from '../api/analysis';
+import type { Municipality, Scenario } from '../api/analysis';
 
 export type Destination = 'opening' | 'earth' | 'europe' | 'finland';
 export interface GlobeHandle {
@@ -26,6 +26,8 @@ interface Props {
   overlays: OverlayControls;
   overlayData: OverlayData;
   studyArea: Scenario['study_area'] | null;
+  municipality: Municipality | null;
+  visualTest?: boolean;
   regionLabel: string | null;
   onReady: () => void;
   onError: (error: string) => void;
@@ -141,16 +143,18 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         input = new ScreenSpaceEventHandler(v.scene.canvas);
         input.setInputAction((event: { position: Cartesian2 }) => {
           const picked = v.scene.pick(event.position);
-          if (picked?.id?.id === 'study-centre') callbacks.current.onPick();
+          if (['study-centre', 'municipality-centre'].includes(picked?.id?.id)) callbacks.current.onPick();
           else if (picked?.id?.properties) {
             const properties = picked.id.properties.getValue(JulianDate.now());
-            if (['forest', 'roads', 'weather'].includes(properties.overlay_kind)) callbacks.current.onOverlayPick({ kind: properties.overlay_kind, title: picked.id.name, properties });
+            if (['forest', 'roads', 'weather', 'exposure'].includes(properties.overlay_kind)) callbacks.current.onOverlayPick({ kind: properties.overlay_kind, title: picked.id.name, properties });
           }
         }, ScreenSpaceEventType.LEFT_CLICK);
         removeCamera = v.camera.changed.addEventListener(() => {
           const h = v.camera.positionCartographic.height;
-          const pin = v.entities.getById('study-centre');
-          if (pin) pin.show = !rotating.current && h < 3500000;
+          for (const id of ['study-centre', 'municipality-centre']) {
+            const pin = v.entities.getById(id);
+            if (pin) pin.show = !rotating.current && h < 3500000;
+          }
           callbacks.current.onLocation(h > 5000000 ? 'Earth' : h > 3000000 ? 'Europe' : h > 300000 ? 'Finland' : callbacks.current.regionLabel ?? 'Local view');
         });
         removeRenderError = v.scene.renderError.addEventListener(() => {
@@ -215,12 +219,32 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
 
   useEffect(() => {
     const v = viewer.current;
+    if (!v || !initialized) return;
+    v.entities.removeById('municipality-centre');
+    const m = props.municipality;
+    if (m) {
+      const [w, s, e, n] = m.bounds;
+      v.entities.add({
+        id: 'municipality-centre', name: `${m.name} · municipality navigation marker`,
+        position: Cartesian3.fromDegrees((w + e) / 2, (s + n) / 2),
+        point: { pixelSize: 10, color: Color.fromCssColorString('#b5d7e4'), outlineColor: Color.fromCssColorString('#10171d'), outlineWidth: 3, disableDepthTestDistance: Infinity },
+        label: { text: `${m.name.toUpperCase()} · MUNICIPALITY`, font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -25), disableDepthTestDistance: Infinity },
+        show: !props.intro && v.camera.positionCartographic.height < 3500000,
+      });
+    }
+    v.scene.requestRender();
+    return () => { if (!v.isDestroyed()) { v.entities.removeById('municipality-centre'); v.scene.requestRender(); } };
+  }, [props.municipality, props.intro, initialized]);
+
+  useEffect(() => {
+    const v = viewer.current;
     if (!v || !initialized || !props.overlayData || !props.overlays) return;
-    const manager = new OverlayManager(v, callbacks.current.overlays, kind => callbacks.current.onOverlayError(kind));
+    const manager = new OverlayManager(v, callbacks.current.overlays, kind => callbacks.current.onOverlayError(kind), import.meta.env.DEV && callbacks.current.visualTest === true);
     overlayManager.current = manager;
     void manager.load('forest', props.overlayData.forest);
     void manager.load('roads', props.overlayData.roads);
     void manager.load('weather', props.overlayData.weather);
+    void manager.load('exposure', props.overlayData.exposure);
     return () => { manager.destroy(); if (overlayManager.current === manager) overlayManager.current = null; };
   }, [props.overlayData, initialized]);
 

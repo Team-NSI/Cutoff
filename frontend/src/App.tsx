@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import {
   ArrowUpRight, Check, ChevronLeft, ChevronRight, Compass,
   Eye, EyeOff, Globe2, Info, Layers3, Maximize, Minus, Mountain,
-  Plus, RotateCcw, Satellite, Wind, X, Keyboard, CirclePlay,
+  Plus, RotateCcw, Satellite, Wind, X, Keyboard, CirclePlay, ShieldAlert,
 } from 'lucide-react';
 import type { Destination, GlobeHandle } from './components/Globe';
 import { displayTime, safeSourceUrl, type Dataset } from './api/contracts';
@@ -11,8 +11,9 @@ import { stationLocation, treePercentage, type GeographicPage, type OverlayId, t
 import type { OverlayControls, OverlaySelection } from './geospatial/OverlayManager';
 import { useBackendEvidence } from './api/useBackendEvidence';
 import type { Municipality, Scenario } from './api/analysis';
+import { higherExposurePage } from './api/vulnerability';
 import LocationSelector from './components/LocationSelector';
-import ScenarioOverview from './components/ScenarioOverview';
+import ScenarioOverview, { type InformationPerspective } from './components/ScenarioOverview';
 import StormVideoDialog from './components/StormVideoDialog';
 
 const Globe = lazy(() => import('./components/Globe'));
@@ -34,7 +35,7 @@ export default function App() {
   const [imagery, setImagery] = useState(true);
   const [imageryName, setImageryName] = useState('Loading bundled imagery…');
   const [mode, setMode] = useState<VisualMode>('satellite');
-  const [overlays, setOverlays] = useState<OverlayControls>({ weather: { visible: false, opacity: 0.9 }, forest: { visible: false, opacity: 0.65 }, roads: { visible: false, opacity: 0.8 } });
+  const [overlays, setOverlays] = useState<OverlayControls>({ exposure: { visible: false, opacity: .85 }, weather: { visible: false, opacity: 0.9 }, forest: { visible: false, opacity: 0.65 }, roads: { visible: false, opacity: 0.8 } });
   const [overlaySelection, setOverlaySelection] = useState<OverlaySelection | null>(null);
   const [overlayFailures, setOverlayFailures] = useState<{ scope: string; kinds: OverlayId[] }>({ scope: '', kinds: [] });
   const [terrain, setTerrain] = useState(false);
@@ -42,6 +43,7 @@ export default function App() {
   const [terrainError, setTerrainError] = useState(false);
   const [layersOpen, setLayersOpen] = useState(true);
   const [infoOpen, setInfoOpen] = useState(true);
+  const [perspective, setPerspective] = useState<InformationPerspective>('historical');
   const [help, setHelp] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
   const filmTrigger = useRef<HTMLButtonElement>(null);
@@ -54,6 +56,7 @@ export default function App() {
   const [exerciseMap, setExerciseMap] = useState<{ scope: string; page: GeographicPage | null } | null>(null);
   const showExerciseRoads = useCallback((scope: string, page: GeographicPage | null) => setExerciseMap({ scope, page }), []);
   const forestData = backend.evidence.forest;
+  const exposureData = useMemo(() => higherExposurePage(forestData, backend.evidence.exposure), [forestData, backend.evidence.exposure]);
   const roadData = (exerciseMap?.scope === backend.scope ? exerciseMap.page : null) ?? backend.evidence.roads;
   const weatherEvidence = backend.evidence.exposure?.weather ?? null;
   const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
@@ -65,18 +68,27 @@ export default function App() {
   const realDatasets = availability?.datasets.filter(d => d.data_category === 'real') ?? [];
   const weatherPosition = stationLocation(availability?.datasets.find(d => d.dataset_id === 'fmi_weather'), weatherEvidence?.reading.station_id);
   const longitude = weatherPosition?.[0], latitude = weatherPosition?.[1];
-  const overlayData = useMemo(() => ({ forest: forestData, roads: roadData, weather: weatherEvidence && longitude !== undefined && latitude !== undefined ? { reading: weatherEvidence.reading, position: [longitude, latitude] as [number, number] } : null }), [forestData, roadData, weatherEvidence, longitude, latitude]);
+  const overlayData = useMemo(() => ({ exposure: exposureData, forest: forestData, roads: roadData, weather: weatherEvidence && longitude !== undefined && latitude !== undefined ? { reading: weatherEvidence.reading, position: [longitude, latitude] as [number, number] } : null }), [exposureData, forestData, roadData, weatherEvidence, longitude, latitude]);
 
   const overlayAvailability = useMemo<Record<OverlayId, OverlayAvailability>>(() => {
     const unavailable = backend.scenario ? 'Evidence is currently unavailable for this study' : 'Choose an available analytical study';
     const failed = (kind: OverlayId) => overlayFailures.scope === backend.scope && overlayFailures.kinds.includes(kind);
     const fReady = !!forestData?.features.some(f => treePercentage(f.properties) !== null);
     return {
+      exposure: { ready: !!exposureData?.features.length && !failed('exposure'), note: failed('exposure') ? 'This exposure layer could not be displayed' : exposureData ? `${exposureData.features.length} of ${exposureData.total} higher-class road references shown${exposureData.total > exposureData.features.length ? ' · partial layer' : ''} · historical relative exposure` : unavailable },
       weather: { ready: !!weatherEvidence && !!weatherPosition && !failed('weather'), note: failed('weather') ? 'This layer could not be displayed' : weatherEvidence ? weatherPosition ? 'FMI · historical station observation' : 'Observation available; verified station location unavailable' : unavailable },
       forest: { ready: fReady && !failed('forest'), note: failed('forest') ? 'This layer could not be displayed' : fReady ? `Source tree-cover statistics · ${weatherEvidence?.bufferMetres ?? 'source'} m road buffers${forestData!.total > forestData!.features.length ? ' · partial layer' : ''}` : unavailable },
       roads: { ready: !!roadData?.features.length && !failed('roads'), note: failed('roads') ? 'This layer could not be displayed' : roadData?.features.length ? `Source road geometry${exerciseMap?.scope === backend.scope && exerciseMap.page ? ' · exercise assumptions shown' : ' · baseline'}${roadData.total > roadData.features.length ? ' · partial layer' : ''}` : unavailable },
     };
-  }, [backend.scenario, backend.scope, forestData, roadData, weatherEvidence, longitude, latitude, exerciseMap, overlayFailures]);
+  }, [backend.scenario, backend.scope, exposureData, forestData, roadData, weatherEvidence, longitude, latitude, exerciseMap, overlayFailures]);
+  useEffect(() => {
+    if (perspective !== 'rehearsal' && perspective !== 'vulnerability') return;
+    if (!overlayAvailability.exposure.ready) return;
+    setOverlays(current => ({ ...current, exposure: { ...current.exposure, visible: true } }));
+  }, [perspective, exposureData, overlayAvailability.exposure.ready]);
+  useEffect(() => {
+    if (exerciseMap?.scope === backend.scope && exerciseMap.page) setOverlays(current => ({ ...current, roads: { ...current.roads, visible: true } }));
+  }, [exerciseMap, backend.scope]);
   useEffect(() => { setOverlaySelection(null); setSelected(null); }, [municipality?.id, backend.scenario?.scenario_id, backend.time]);
 
   useEffect(() => () => flightTimers.current.forEach(clearTimeout), []);
@@ -133,6 +145,18 @@ export default function App() {
     setSelected(id); setInfoOpen(true);
     if (window.innerWidth < 900) setLayersOpen(false);
   }
+  function openVulnerability() {
+    setPerspective('vulnerability'); setOverlaySelection(null); setSelected(null); setInfoOpen(true);
+    if (innerWidth < 900) setLayersOpen(false);
+  }
+  function changePerspective(value: InformationPerspective) {
+    setPerspective(value);
+    if (value === 'rehearsal') {
+      flightTimers.current.forEach(clearTimeout); setPhase('workspace');
+      if (municipality) globe.current?.flyToArea(municipality.bounds);
+      else if (backend.scenario) globe.current?.flyToStudy(backend.scenario.study_area);
+    }
+  }
   function changeMode(value: VisualMode) {
     setMode(value);
     if (value === 'terrain') changeTerrain(tokenAvailable);
@@ -145,7 +169,7 @@ export default function App() {
   function changeTerrain(enabled: boolean) { setTerrain(enabled); setTerrainError(false); if (!enabled || !terrain) setTerrainReady(false); }
 
   return <main className={`app phase-${phase}`}>
-    <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData} studyArea={backend.scenario?.study_area ?? null} regionLabel={municipality?.name ?? backend.scenario?.study_area.development_area ?? null}
+    <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData} studyArea={backend.scenario?.study_area ?? null} municipality={municipality} regionLabel={municipality?.name ?? backend.scenario?.study_area.development_area ?? null}
       onReady={() => setReady(true)} onError={setRenderError} onImagery={setImageryName}
       onTerrain={ok => { setTerrainReady(ok); if (!ok) { setTerrain(false); setTerrainError(true); } }}
       onPick={() => inspect(null)} onLocation={setLocation}
@@ -164,6 +188,7 @@ export default function App() {
           <button onClick={() => navigate('europe')}>Europe</button><ChevronRight size={13} />
           <button className={!municipality && !backend.scenario ? 'active' : ''} onClick={() => chooseMunicipality(null)}>Finland</button>
           <LocationSelector selected={municipality} scenarios={backend.catalog?.scenarios ?? []} onSelect={chooseMunicipality} />
+          <button className="vulnerability-trigger" aria-label="Vulnerability" aria-controls="information-panel" aria-expanded={infoOpen && !selected && !overlaySelection && perspective === 'vulnerability'} title="Explore historical exposure and what-if consequences" onClick={openVulnerability}><ShieldAlert size={16} /><span>Vulnerability</span></button>
           <button ref={filmTrigger} className="storm-film-trigger" aria-haspopup="dialog" aria-controls="storm-hannes-film" aria-expanded={filmOpen} title="Watch the Storm Hannes rehearsal film" onClick={() => setFilmOpen(true)}><CirclePlay size={16} /><span>Storm Hannes</span></button>
         </nav>
         <div className="header-actions">
@@ -185,7 +210,7 @@ export default function App() {
 
     {workspace && <div className="workspace-ui without-timeline">
       <div className="workspace-title"><span className="eyebrow">FINLAND / ENVIRONMENTAL EVIDENCE</span><h1>A rehearsal starts<br />with understanding.</h1><p>{backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
-      <div className="panel-toggles"><button className={layersOpen ? 'selected' : ''} onClick={() => { setLayersOpen(!layersOpen); if (innerWidth < 900) setInfoOpen(false); }}><Layers3 size={16} /> Layers</button><button className={infoOpen ? 'selected' : ''} onClick={() => { setInfoOpen(!infoOpen); if (innerWidth < 900) setLayersOpen(false); }}><Info size={16} /> Evidence</button></div>
+      <div className="panel-toggles"><button className={layersOpen ? 'selected' : ''} onClick={() => { setLayersOpen(!layersOpen); if (innerWidth < 900) setInfoOpen(false); }}><Layers3 size={16} /> Layers</button><button className={infoOpen ? 'selected' : ''} onClick={() => { setInfoOpen(!infoOpen); if (innerWidth < 900) setLayersOpen(false); }}><Info size={16} /> Detailed information</button></div>
 
       {layersOpen && <aside className="layer-panel panel" aria-label="Map layers">
         <div className="panel-heading"><h2>Layers</h2><button className="icon-button" onClick={() => setLayersOpen(false)} aria-label="Collapse layers"><ChevronLeft size={16} /></button></div>
@@ -205,9 +230,9 @@ export default function App() {
         <button className="text-button retry" disabled={backend.loading} onClick={() => setRefresh(x => x + 1)}><RotateCcw size={13} />{backend.loading ? 'Checking available evidence…' : 'Refresh availability'}</button>
       </aside>}
 
-      {infoOpen && <aside className="info-panel panel" aria-label="Selected evidence">
-        <div className="panel-heading"><h2>{overlaySelection ? 'Map evidence' : selected ? 'Dataset evidence' : 'Scenario Overview'}</h2><button className="icon-button" onClick={() => setInfoOpen(false)} aria-label="Close evidence panel"><X size={16} /></button></div>
-        {overlaySelection ? <MapEvidence selection={overlaySelection} datasets={realDatasets} /> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} />}
+      {infoOpen && <aside id="information-panel" className="info-panel panel" aria-label="Detailed information">
+        <div className="panel-heading"><h2>{overlaySelection ? 'Map evidence' : selected ? 'Dataset evidence' : perspective === 'vulnerability' ? 'Vulnerability' : 'Scenario Overview'}</h2><button className="icon-button" onClick={() => setInfoOpen(false)} aria-label="Close evidence panel"><X size={16} /></button></div>
+        {overlaySelection ? <MapEvidence selection={overlaySelection} datasets={realDatasets} /> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} perspective={perspective} onPerspective={changePerspective} />}
       </aside>}
 
       <div className="map-controls" aria-label="Map controls">
@@ -229,9 +254,11 @@ export default function App() {
 
 function MapEvidence({ selection, datasets }: { selection: OverlaySelection; datasets: Dataset[] }) {
   const p = selection.properties;
-  const sourceId = selection.kind === 'forest' ? 'tree_cover_density' : selection.kind === 'weather' ? 'fmi_weather' : 'osm_roads';
+  const sourceId = selection.kind === 'forest' || selection.kind === 'exposure' ? 'tree_cover_density' : selection.kind === 'weather' ? 'fmi_weather' : 'osm_roads';
   const source = datasets.find(d => d.dataset_id === sourceId);
-  const rows: [string, string][] = selection.kind === 'forest'
+  const rows: [string, string][] = selection.kind === 'exposure'
+    ? [['Road reference', String(p.physical_segment_id ?? 'Unavailable')], ['Relative exposure index', typeof p.exposure_index === 'number' ? `${p.exposure_index.toFixed(2)} / 100` : 'Unavailable'], ['Backend class', 'Higher relative exposure'], ['Observation', displayTime(typeof p.timestamp_utc === 'string' ? p.timestamp_utc : null)]]
+    : selection.kind === 'forest'
     ? [['Mean tree cover', treePercentage(p) === null ? 'Unavailable' : `${treePercentage(p)!.toFixed(2)} %`], ['Reference year', String(p.tree_reference_year ?? source?.reference_year ?? 'Not documented')], ['Buffer width', typeof p.buffer_metres === 'number' ? `${p.buffer_metres} m` : 'See source metadata']]
     : selection.kind === 'weather'
       ? [['Station ID', String(p.station_id)], ['Gust', typeof p.wind_gust_mps === 'number' ? `${p.wind_gust_mps} m/s` : 'Unavailable'], ['Mean wind', typeof p.ordinary_wind_speed_mps === 'number' ? `${p.ordinary_wind_speed_mps} m/s` : 'Unavailable'], ['Observation', displayTime(typeof p.timestamp_utc === 'string' ? p.timestamp_utc : null)]]
@@ -240,7 +267,8 @@ function MapEvidence({ selection, datasets }: { selection: OverlaySelection; dat
   return <>
     <div className="context-kicker">{source?.provider ?? sourceId}</div><h3>{selection.title}</h3>
     <dl className="metadata">{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    <div className="evidence-note"><Info size={15} /><p>{selection.kind === 'forest' ? 'Mean tree cover in source road buffers. This is not continuous forest coverage or a storm damage map. Grey means unavailable, not zero.' : selection.kind === 'weather' ? 'Historical station observation. Gust and mean wind are distinct. No heatmap or road-level wind field is inferred.' : p.hypothetical_change_applied === true ? 'Explicit hypothetical road unavailability in this exercise, not observed historical damage or verified current passability.' : 'Source OSM geometry, not observed historical closures or verified accessibility.'}</p></div>
+    <div className="evidence-note"><Info size={15} /><p>{selection.kind === 'exposure' ? 'Backend wind–vegetation exposure on real road geometry. The marker is a representative source vertex, not a detected obstruction. Colour is visual styling of the exposure index, not temperature or failure probability.' : selection.kind === 'forest' ? 'Mean tree cover in source road buffers. This is not continuous forest coverage or a storm damage map. Grey means unavailable, not zero.' : selection.kind === 'weather' ? 'Historical station observation. Gust and mean wind are distinct. No heatmap or road-level wind field is inferred.' : p.hypothetical_change_applied === true ? 'Explicit hypothetical road unavailability in this exercise, not observed historical damage or verified current passability.' : 'Source OSM geometry, not observed historical closures or verified accessibility.'}</p></div>
+    {selection.kind === 'exposure' && <p className="attribution">FMI · Copernicus CLMS / EEA · © OpenStreetMap contributors. Source-specific terms are retained in Datasets.</p>}
     {source?.limitations.map((value, i) => <p className="limitation" key={i}>{value}</p>)}
     <p className="attribution">{source?.attribution ?? source?.provider ?? sourceId}</p>
     <p className="muted-note">License: {source?.license ?? 'Not documented'}</p>

@@ -15,7 +15,7 @@ export function useBackendEvidence(municipality: Municipality | null, refresh: n
   const [evidence, setEvidence] = useState<EvidenceState>({ scope: '', loading: false, exposure: null, forest: null, roads: null, radar: null });
   const scenarios = useMemo(() => municipality ? municipalScenarios(municipality, catalog?.scenarios ?? []) : catalog?.scenarios ?? [], [municipality, catalog]);
   const scenario = scenarios.find(s => s.scenario_id === scenarioId) ?? (municipality ? scenarios[0] ?? null : null);
-  const time = timeSelection && timeSelection.id === scenario?.scenario_id && scenario?.available_weather_timestamps_utc.includes(timeSelection.time) ? timeSelection.time : '';
+  const time = timeSelection && timeSelection.id === scenario?.scenario_id && scenario?.available_weather_timestamps_utc.includes(timeSelection.time) ? timeSelection.time : scenario?.available_weather_timestamps_utc.at(-1) ?? '';
   const scope = `${municipality?.id ?? 'finland'}:${scenario?.scenario_id ?? ''}:${time}:${refresh}`;
   useEffect(() => {
     const controller = new AbortController();
