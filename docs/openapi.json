@@ -1,0 +1,5754 @@
+{
+  "components": {
+    "schemas": {
+      "AlertPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "title": "Area",
+            "type": "null"
+          },
+          "certainty": {
+            "const": "Unknown",
+            "default": "Unknown",
+            "title": "Certainty",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "format": {
+            "const": "CAP_style_JSON_subset_not_CAP_validated",
+            "default": "CAP_style_JSON_subset_not_CAP_validated",
+            "title": "Format",
+            "type": "string"
+          },
+          "headline": {
+            "const": "EXERCISE PREVIEW ONLY \u2014 NOT TRANSMITTED",
+            "default": "EXERCISE PREVIEW ONLY \u2014 NOT TRANSMITTED",
+            "title": "Headline",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "observed_weather_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Weather Timestamp"
+          },
+          "official_approval_verified": {
+            "const": false,
+            "default": false,
+            "title": "Official Approval Verified",
+            "type": "boolean"
+          },
+          "official_public_warning": {
+            "const": false,
+            "default": false,
+            "title": "Official Public Warning",
+            "type": "boolean"
+          },
+          "plan_id": {
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "preview_id": {
+            "title": "Preview Id",
+            "type": "string"
+          },
+          "preview_only": {
+            "const": true,
+            "default": true,
+            "title": "Preview Only",
+            "type": "boolean"
+          },
+          "received_from_satellite": {
+            "const": false,
+            "default": false,
+            "title": "Received From Satellite",
+            "type": "boolean"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scope": {
+            "const": "Private",
+            "default": "Private",
+            "title": "Scope",
+            "type": "string"
+          },
+          "sender": {
+            "const": "local_exercise_preview_no_official_authority",
+            "default": "local_exercise_preview_no_official_authority",
+            "title": "Sender",
+            "type": "string"
+          },
+          "severity": {
+            "const": "Unknown",
+            "default": "Unknown",
+            "title": "Severity",
+            "type": "string"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "Exercise",
+            "default": "Exercise",
+            "title": "Status",
+            "type": "string"
+          },
+          "transmitted": {
+            "const": false,
+            "default": false,
+            "title": "Transmitted",
+            "type": "boolean"
+          },
+          "urgency": {
+            "const": "Unknown",
+            "default": "Unknown",
+            "title": "Urgency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "preview_id",
+          "scenario_id",
+          "simulation_id",
+          "plan_id",
+          "observed_weather_timestamp",
+          "description",
+          "evidence_ids",
+          "review_status",
+          "limitations"
+        ],
+        "title": "AlertPreview",
+        "type": "object"
+      },
+      "AlertPreviewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "plan_id": {
+            "pattern": "^plan_[a-f0-9]{32}$",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "simulation_id": {
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id",
+          "simulation_id"
+        ],
+        "title": "AlertPreviewRequest",
+        "type": "object"
+      },
+      "ApplicationStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "backend_health": {
+            "const": "healthy",
+            "default": "healthy",
+            "title": "Backend Health",
+            "type": "string"
+          },
+          "baseline_backend_demo_ready": {
+            "title": "Baseline Backend Demo Ready",
+            "type": "boolean"
+          },
+          "capabilities": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CapabilityReadiness"
+            },
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "frontend_rendering_verified": {
+            "const": false,
+            "default": false,
+            "title": "Frontend Rendering Verified",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "operational_readiness_verified": {
+            "const": false,
+            "default": false,
+            "title": "Operational Readiness Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "capabilities",
+          "baseline_backend_demo_ready",
+          "limitations"
+        ],
+        "title": "ApplicationStatus",
+        "type": "object"
+      },
+      "AppliedChange": {
+        "properties": {
+          "hypothetical": {
+            "const": true,
+            "default": true,
+            "title": "Hypothetical",
+            "type": "boolean"
+          },
+          "interpretation": {
+            "const": "user_supplied_exercise_assumption",
+            "default": "user_supplied_exercise_assumption",
+            "title": "Interpretation",
+            "type": "string"
+          },
+          "physical_length_m": {
+            "title": "Physical Length M",
+            "type": "number"
+          },
+          "physical_segment_id": {
+            "title": "Physical Segment Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "removed_directed_edges": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Removed Directed Edges",
+            "type": "array"
+          }
+        },
+        "required": [
+          "physical_segment_id",
+          "reason",
+          "removed_directed_edges",
+          "physical_length_m"
+        ],
+        "title": "AppliedChange",
+        "type": "object"
+      },
+      "CapabilityReadiness": {
+        "additionalProperties": false,
+        "properties": {
+          "data_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Available"
+          },
+          "demonstration_ready": {
+            "title": "Demonstration Ready",
+            "type": "boolean"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "operational_capability": {
+            "enum": [
+              "not_assessed",
+              "analysis_only",
+              "exercise_only",
+              "unverified",
+              "not_implemented"
+            ],
+            "title": "Operational Capability",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "software_implemented": {
+            "title": "Software Implemented",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "software_implemented",
+          "data_available",
+          "demonstration_ready",
+          "operational_capability"
+        ],
+        "title": "CapabilityReadiness",
+        "type": "object"
+      },
+      "CategoryTotal": {
+        "properties": {
+          "cell_count": {
+            "minimum": 0.0,
+            "title": "Cell Count",
+            "type": "integer"
+          },
+          "estimated_population": {
+            "minimum": 0.0,
+            "title": "Estimated Population",
+            "type": "number"
+          },
+          "percent_of_included_population": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent Of Included Population"
+          }
+        },
+        "required": [
+          "cell_count",
+          "estimated_population",
+          "percent_of_included_population"
+        ],
+        "title": "CategoryTotal",
+        "type": "object"
+      },
+      "ComponentMembership": {
+        "properties": {
+          "component_id": {
+            "title": "Component Id",
+            "type": "string"
+          },
+          "contains_potential_boundary_nodes": {
+            "title": "Contains Potential Boundary Nodes",
+            "type": "boolean"
+          },
+          "external_connectivity": {
+            "const": "unverified",
+            "default": "unverified",
+            "title": "External Connectivity",
+            "type": "string"
+          },
+          "limited_network_extent": {
+            "const": true,
+            "default": true,
+            "title": "Limited Network Extent",
+            "type": "boolean"
+          },
+          "node_count": {
+            "title": "Node Count",
+            "type": "integer"
+          },
+          "node_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Node Ids",
+            "type": "array"
+          },
+          "potential_boundary_node_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Potential Boundary Node Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "component_id",
+          "node_ids",
+          "node_count",
+          "contains_potential_boundary_nodes",
+          "potential_boundary_node_ids"
+        ],
+        "title": "ComponentMembership",
+        "type": "object"
+      },
+      "ConnectivitySnapshot": {
+        "properties": {
+          "directed_edge_count": {
+            "title": "Directed Edge Count",
+            "type": "integer"
+          },
+          "largest_strong_component_nodes": {
+            "title": "Largest Strong Component Nodes",
+            "type": "integer"
+          },
+          "largest_weak_component_nodes": {
+            "title": "Largest Weak Component Nodes",
+            "type": "integer"
+          },
+          "node_count": {
+            "title": "Node Count",
+            "type": "integer"
+          },
+          "node_membership": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Node Membership",
+            "type": "array"
+          },
+          "physical_availability": {
+            "$ref": "#/components/schemas/PhysicalAvailability"
+          },
+          "reachable_ordered_node_pairs": {
+            "title": "Reachable Ordered Node Pairs",
+            "type": "integer"
+          },
+          "strong_component_count": {
+            "title": "Strong Component Count",
+            "type": "integer"
+          },
+          "strong_components": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentMembership"
+            },
+            "title": "Strong Components",
+            "type": "array"
+          },
+          "unreachable_ordered_node_pairs": {
+            "title": "Unreachable Ordered Node Pairs",
+            "type": "integer"
+          },
+          "weak_component_count": {
+            "title": "Weak Component Count",
+            "type": "integer"
+          },
+          "weak_components": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentMembership"
+            },
+            "title": "Weak Components",
+            "type": "array"
+          },
+          "zero_degree_node_ids_within_model": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Zero Degree Node Ids Within Model",
+            "type": "array"
+          }
+        },
+        "required": [
+          "node_count",
+          "directed_edge_count",
+          "weak_component_count",
+          "strong_component_count",
+          "largest_weak_component_nodes",
+          "largest_strong_component_nodes",
+          "reachable_ordered_node_pairs",
+          "unreachable_ordered_node_pairs",
+          "physical_availability",
+          "weak_components",
+          "strong_components",
+          "node_membership",
+          "zero_degree_node_ids_within_model"
+        ],
+        "title": "ConnectivitySnapshot",
+        "type": "object"
+      },
+      "ConnectivityTotals": {
+        "properties": {
+          "directed_edge_count": {
+            "title": "Directed Edge Count",
+            "type": "integer"
+          },
+          "largest_strong_component_nodes": {
+            "title": "Largest Strong Component Nodes",
+            "type": "integer"
+          },
+          "largest_weak_component_nodes": {
+            "title": "Largest Weak Component Nodes",
+            "type": "integer"
+          },
+          "node_count": {
+            "title": "Node Count",
+            "type": "integer"
+          },
+          "physical_availability": {
+            "$ref": "#/components/schemas/PhysicalAvailability"
+          },
+          "reachable_ordered_node_pairs": {
+            "title": "Reachable Ordered Node Pairs",
+            "type": "integer"
+          },
+          "strong_component_count": {
+            "title": "Strong Component Count",
+            "type": "integer"
+          },
+          "unreachable_ordered_node_pairs": {
+            "title": "Unreachable Ordered Node Pairs",
+            "type": "integer"
+          },
+          "weak_component_count": {
+            "title": "Weak Component Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "node_count",
+          "directed_edge_count",
+          "weak_component_count",
+          "strong_component_count",
+          "largest_weak_component_nodes",
+          "largest_strong_component_nodes",
+          "reachable_ordered_node_pairs",
+          "unreachable_ordered_node_pairs",
+          "physical_availability"
+        ],
+        "title": "ConnectivityTotals",
+        "type": "object"
+      },
+      "DataGap": {
+        "additionalProperties": false,
+        "properties": {
+          "consequence": {
+            "title": "Consequence",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "finding": {
+            "title": "Finding",
+            "type": "string"
+          },
+          "finding_id": {
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id"
+          }
+        },
+        "required": [
+          "finding_id",
+          "evidence_ids",
+          "finding",
+          "consequence"
+        ],
+        "title": "DataGap",
+        "type": "object"
+      },
+      "EstimateTotals": {
+        "properties": {
+          "absolute_tolerance_people": {
+            "title": "Absolute Tolerance People",
+            "type": "number"
+          },
+          "associated_population": {
+            "title": "Associated Population",
+            "type": "number"
+          },
+          "association_conservation_difference": {
+            "title": "Association Conservation Difference",
+            "type": "number"
+          },
+          "categories": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CategoryTotal"
+            },
+            "title": "Categories",
+            "type": "object"
+          },
+          "conservation_difference": {
+            "title": "Conservation Difference",
+            "type": "number"
+          },
+          "included_population": {
+            "title": "Included Population",
+            "type": "number"
+          },
+          "unassociated_population": {
+            "title": "Unassociated Population",
+            "type": "number"
+          }
+        },
+        "required": [
+          "included_population",
+          "associated_population",
+          "unassociated_population",
+          "categories",
+          "conservation_difference",
+          "association_conservation_difference",
+          "absolute_tolerance_people"
+        ],
+        "title": "EstimateTotals",
+        "type": "object"
+      },
+      "EvidencePackage": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_package_id": {
+            "pattern": "^evidence_[a-f0-9]{32}$",
+            "title": "Evidence Package Id",
+            "type": "string"
+          },
+          "identity": {
+            "additionalProperties": true,
+            "title": "Identity",
+            "type": "object"
+          },
+          "impact_id": {
+            "title": "Impact Id",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_package_id",
+          "scenario_id",
+          "simulation_id",
+          "impact_id",
+          "identity",
+          "records",
+          "limitations"
+        ],
+        "title": "EvidencePackage",
+        "type": "object"
+      },
+      "EvidenceRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "availability": {
+            "enum": [
+              "available",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "weather",
+              "environment",
+              "simulation",
+              "population",
+              "boundary",
+              "direction",
+              "route",
+              "facilities",
+              "limitations"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "evidence_kind": {
+            "enum": [
+              "observed_measurement",
+              "published_source",
+              "computed_exposure",
+              "hypothetical_assumptions",
+              "calculated_consequence",
+              "unknown_information"
+            ],
+            "title": "Evidence Kind",
+            "type": "string"
+          },
+          "geographic_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geographic Reference"
+          },
+          "impact_id": {
+            "title": "Impact Id",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "observation_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Timestamp"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "category",
+          "evidence_kind",
+          "scenario_id",
+          "simulation_id",
+          "impact_id",
+          "source",
+          "metric",
+          "value",
+          "unit",
+          "provenance",
+          "assumptions",
+          "limitations",
+          "availability"
+        ],
+        "title": "EvidenceRecord",
+        "type": "object"
+      },
+      "ExposureCollection": {
+        "properties": {
+          "classification_reference": {
+            "additionalProperties": true,
+            "title": "Classification Reference",
+            "type": "object"
+          },
+          "exposure_ready": {
+            "const": true,
+            "default": true,
+            "title": "Exposure Ready",
+            "type": "boolean"
+          },
+          "features": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "timestamp_utc": {
+            "title": "Timestamp Utc",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "type": {
+            "const": "FeatureCollection",
+            "default": "FeatureCollection",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "features",
+          "total",
+          "offset",
+          "limit",
+          "timestamp_utc",
+          "classification_reference",
+          "model_version",
+          "limitations"
+        ],
+        "title": "ExposureCollection",
+        "type": "object"
+      },
+      "ExposureConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "classification_policy": {
+            "const": "fixed_peak_positive_tertiles_zero_separate",
+            "default": "fixed_peak_positive_tertiles_zero_separate",
+            "title": "Classification Policy",
+            "type": "string"
+          },
+          "event_end_exclusive_utc": {
+            "default": "2025-12-28T22:00:00Z",
+            "format": "date-time",
+            "title": "Event End Exclusive Utc",
+            "type": "string"
+          },
+          "event_start_utc": {
+            "default": "2025-12-26T22:00:00Z",
+            "format": "date-time",
+            "title": "Event Start Utc",
+            "type": "string"
+          },
+          "missing_data_policy": {
+            "const": "required_missing_unavailable_optional_height_null",
+            "default": "required_missing_unavailable_optional_height_null",
+            "title": "Missing Data Policy",
+            "type": "string"
+          },
+          "model_id": {
+            "const": "wind_vegetation_exposure",
+            "default": "wind_vegetation_exposure",
+            "title": "Model Id",
+            "type": "string"
+          },
+          "model_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "road_buffer_metres": {
+            "default": 50,
+            "enum": [
+              25,
+              50,
+              100
+            ],
+            "title": "Road Buffer Metres",
+            "type": "integer"
+          },
+          "scenario_id": {
+            "default": "hannes_2025",
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scientific_limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scientific Limitations",
+            "type": "array"
+          },
+          "sensitivity_references_mps": {
+            "default": [
+              25,
+              35,
+              45
+            ],
+            "items": {
+              "type": "number"
+            },
+            "title": "Sensitivity References Mps",
+            "type": "array"
+          },
+          "source_dataset_requirements": {
+            "default": [
+              "osm_roads",
+              "tree_cover_density",
+              "fmi_weather",
+              "road_features",
+              "hannes_observations",
+              "hannes_weather_summary",
+              "preprocessing_report",
+              "baseline_network",
+              "physical_segment_mapping",
+              "network_model_report"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Dataset Requirements",
+            "type": "array"
+          },
+          "station_id": {
+            "default": "101118",
+            "title": "Station Id",
+            "type": "string"
+          },
+          "supported_buffer_metres": {
+            "default": [
+              25,
+              50,
+              100
+            ],
+            "items": {
+              "enum": [
+                25,
+                50,
+                100
+              ],
+              "type": "integer"
+            },
+            "title": "Supported Buffer Metres",
+            "type": "array"
+          },
+          "tree_cover_statistic": {
+            "const": "mean_valid_percentage",
+            "default": "mean_valid_percentage",
+            "title": "Tree Cover Statistic",
+            "type": "string"
+          },
+          "wind_reference_mps": {
+            "default": 35,
+            "exclusiveMinimum": 0.0,
+            "title": "Wind Reference Mps",
+            "type": "number"
+          }
+        },
+        "title": "ExposureConfig",
+        "type": "object"
+      },
+      "ExposureSensitivityResponse": {
+        "properties": {
+          "classification_reference": {
+            "additionalProperties": true,
+            "title": "Classification Reference",
+            "type": "object"
+          },
+          "comparisons": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Comparisons",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "run_id",
+          "comparisons",
+          "classification_reference",
+          "limitations"
+        ],
+        "title": "ExposureSensitivityResponse",
+        "type": "object"
+      },
+      "ExposureSeriesResponse": {
+        "properties": {
+          "classification_reference": {
+            "additionalProperties": true,
+            "title": "Classification Reference",
+            "type": "object"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "observations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Observations",
+            "type": "array"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "physical_segment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Physical Segment Id"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "run_id",
+          "observations",
+          "total",
+          "offset",
+          "limit",
+          "classification_reference",
+          "limitations"
+        ],
+        "title": "ExposureSeriesResponse",
+        "type": "object"
+      },
+      "ExposureStatus": {
+        "properties": {
+          "exposure_ready": {
+            "title": "Exposure Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "not_run",
+              "stale",
+              "validated"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "exposure_ready",
+          "reasons"
+        ],
+        "title": "ExposureStatus",
+        "type": "object"
+      },
+      "ExposureSummaryResponse": {
+        "properties": {
+          "classification_reference": {
+            "additionalProperties": true,
+            "title": "Classification Reference",
+            "type": "object"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/ExposureConfig"
+          },
+          "exposure_ready": {
+            "const": true,
+            "default": true,
+            "title": "Exposure Ready",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "title": "Summary",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "configuration",
+          "classification_reference",
+          "summary",
+          "limitations"
+        ],
+        "title": "ExposureSummaryResponse",
+        "type": "object"
+      },
+      "Facility": {
+        "additionalProperties": false,
+        "properties": {
+          "attribution": {
+            "minLength": 1,
+            "title": "Attribution",
+            "type": "string"
+          },
+          "availability": {
+            "default": "unknown",
+            "enum": [
+              "unknown",
+              "open",
+              "closed"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "availability_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "capacity": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity"
+          },
+          "capacity_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "designation_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "emergency_designation": {
+            "default": "unknown",
+            "enum": [
+              "unknown",
+              "official_shelter",
+              "official_warming_point"
+            ],
+            "title": "Emergency Designation",
+            "type": "string"
+          },
+          "existence_evidence": {
+            "$ref": "#/components/schemas/FactEvidence"
+          },
+          "facility_id": {
+            "pattern": "^facility_[a-f0-9]{24}$",
+            "title": "Facility Id",
+            "type": "string"
+          },
+          "latitude": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "license": {
+            "minLength": 1,
+            "title": "License",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "longitude": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude",
+            "type": "number"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "original_source_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Original Source Id",
+            "type": "string"
+          },
+          "public_information_only": {
+            "const": true,
+            "default": true,
+            "title": "Public Information Only",
+            "type": "boolean"
+          },
+          "published_category": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Published Category",
+            "type": "string"
+          },
+          "readiness": {
+            "default": "unknown",
+            "enum": [
+              "unknown",
+              "ready",
+              "not_ready"
+            ],
+            "title": "Readiness",
+            "type": "string"
+          },
+          "readiness_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_dataset_id": {
+            "pattern": "^[a-z0-9_-]+$",
+            "title": "Source Dataset Id",
+            "type": "string"
+          },
+          "source_reference_timestamp": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Reference Timestamp"
+          },
+          "source_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Source Url",
+            "type": "string"
+          },
+          "supporting_source_records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Supporting Source Records",
+            "type": "array"
+          }
+        },
+        "required": [
+          "facility_id",
+          "original_source_id",
+          "published_category",
+          "longitude",
+          "latitude",
+          "source_dataset_id",
+          "source_url",
+          "license",
+          "attribution",
+          "existence_evidence"
+        ],
+        "title": "Facility",
+        "type": "object"
+      },
+      "FacilityAssociation": {
+        "additionalProperties": false,
+        "properties": {
+          "associated_node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Associated Node Id"
+          },
+          "association_valid": {
+            "title": "Association Valid",
+            "type": "boolean"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "external_connectivity_unverified": {
+            "const": true,
+            "default": true,
+            "title": "External Connectivity Unverified",
+            "type": "boolean"
+          },
+          "facility_id": {
+            "title": "Facility Id",
+            "type": "string"
+          },
+          "maximum_distance_m": {
+            "title": "Maximum Distance M",
+            "type": "number"
+          },
+          "method": {
+            "const": "nearest_existing_node_epsg3067",
+            "default": "nearest_existing_node_epsg3067",
+            "title": "Method",
+            "type": "string"
+          },
+          "nearest_node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Node Id"
+          },
+          "physical_access_verified": {
+            "const": false,
+            "default": false,
+            "title": "Physical Access Verified",
+            "type": "boolean"
+          },
+          "potential_boundary_node": {
+            "title": "Potential Boundary Node",
+            "type": "boolean"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "within_road_geometry_envelope": {
+            "title": "Within Road Geometry Envelope",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "facility_id",
+          "associated_node_id",
+          "nearest_node_id",
+          "distance_m",
+          "maximum_distance_m",
+          "association_valid",
+          "within_road_geometry_envelope",
+          "potential_boundary_node",
+          "reason"
+        ],
+        "title": "FacilityAssociation",
+        "type": "object"
+      },
+      "FacilityDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "association": {
+            "$ref": "#/components/schemas/FacilityAssociation"
+          },
+          "destination_status": {
+            "additionalProperties": true,
+            "title": "Destination Status",
+            "type": "object"
+          },
+          "facility": {
+            "$ref": "#/components/schemas/Facility"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "facility",
+          "association",
+          "destination_status",
+          "limitations"
+        ],
+        "title": "FacilityDetail",
+        "type": "object"
+      },
+      "FacilityLayer": {
+        "additionalProperties": false,
+        "properties": {
+          "data_available": {
+            "title": "Data Available",
+            "type": "boolean"
+          },
+          "features": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "type": {
+            "const": "FeatureCollection",
+            "default": "FeatureCollection",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "features",
+          "data_available",
+          "limitations"
+        ],
+        "title": "FacilityLayer",
+        "type": "object"
+      },
+      "FacilityList": {
+        "additionalProperties": false,
+        "properties": {
+          "data_available": {
+            "title": "Data Available",
+            "type": "boolean"
+          },
+          "facilities": {
+            "items": {
+              "$ref": "#/components/schemas/Facility"
+            },
+            "title": "Facilities",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "facilities",
+          "total",
+          "data_available",
+          "limitations"
+        ],
+        "title": "FacilityList",
+        "type": "object"
+      },
+      "FactEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "default": "public_source",
+            "enum": [
+              "public_source",
+              "official_public_authority"
+            ],
+            "title": "Authority",
+            "type": "string"
+          },
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "observation_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation At"
+          },
+          "source_record_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source Record Id",
+            "type": "string"
+          },
+          "source_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Source Url",
+            "type": "string"
+          },
+          "statement": {
+            "maxLength": 2000,
+            "minLength": 10,
+            "title": "Statement",
+            "type": "string"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "source_url",
+          "source_record_id",
+          "checked_at",
+          "statement"
+        ],
+        "title": "FactEvidence",
+        "type": "object"
+      },
+      "FeatureCollection": {
+        "properties": {
+          "analysis_context": {
+            "title": "Analysis Context",
+            "type": "string"
+          },
+          "availability_is_observed": {
+            "const": false,
+            "default": false,
+            "title": "Availability Is Observed",
+            "type": "boolean"
+          },
+          "features": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "type": {
+            "const": "FeatureCollection",
+            "default": "FeatureCollection",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "features",
+          "analysis_context"
+        ],
+        "title": "FeatureCollection",
+        "type": "object"
+      },
+      "GalileoStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "authentication_method": {
+            "title": "Authentication Method",
+            "type": "null"
+          },
+          "backend_cryptographic_verification": {
+            "const": false,
+            "default": false,
+            "title": "Backend Cryptographic Verification",
+            "type": "boolean"
+          },
+          "galileo_participation": {
+            "const": "unknown",
+            "default": "unknown",
+            "title": "Galileo Participation",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "live_ewss_delivery": {
+            "const": false,
+            "default": false,
+            "title": "Live Ewss Delivery",
+            "type": "boolean"
+          },
+          "observation_timestamp": {
+            "title": "Observation Timestamp",
+            "type": "null"
+          },
+          "osnma_status": {
+            "const": "unavailable",
+            "default": "unavailable",
+            "title": "Osnma Status",
+            "type": "string"
+          },
+          "provenance": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Provenance",
+            "type": "array"
+          },
+          "receiver_evidence_available": {
+            "const": false,
+            "default": false,
+            "title": "Receiver Evidence Available",
+            "type": "boolean"
+          },
+          "supported_positioning_inputs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Positioning Inputs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "supported_positioning_inputs",
+          "provenance",
+          "limitations"
+        ],
+        "title": "GalileoStatus",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "service": {
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "healthy",
+            "default": "healthy",
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "version",
+          "environment"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "ImpactLayer": {
+        "properties": {
+          "features": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "impact_id": {
+            "title": "Impact Id",
+            "type": "string"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "type": {
+            "const": "FeatureCollection",
+            "default": "FeatureCollection",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "impact_id",
+          "features",
+          "total",
+          "offset",
+          "limit",
+          "limitations"
+        ],
+        "title": "ImpactLayer",
+        "type": "object"
+      },
+      "ImpactRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "accessibility_direction": {
+            "default": "both",
+            "enum": [
+              "outbound",
+              "inbound",
+              "both"
+            ],
+            "title": "Accessibility Direction",
+            "type": "string"
+          },
+          "estimation_method": {
+            "const": "full_cell",
+            "default": "full_cell",
+            "title": "Estimation Method",
+            "type": "string"
+          },
+          "model_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "reference_node_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Reference Node Ids",
+            "type": "array"
+          },
+          "simulation_id": {
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "simulation_id"
+        ],
+        "title": "ImpactRequest",
+        "type": "object"
+      },
+      "ImpactResult": {
+        "properties": {
+          "components": {
+            "additionalProperties": true,
+            "title": "Components",
+            "type": "object"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "identity": {
+            "additionalProperties": true,
+            "title": "Identity",
+            "type": "object"
+          },
+          "impact_id": {
+            "title": "Impact Id",
+            "type": "string"
+          },
+          "output_validation": {
+            "additionalProperties": true,
+            "title": "Output Validation",
+            "type": "object"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ImpactSummary"
+          }
+        },
+        "required": [
+          "impact_id",
+          "identity",
+          "summary",
+          "components",
+          "evidence",
+          "output_validation"
+        ],
+        "title": "ImpactResult",
+        "type": "object"
+      },
+      "ImpactStatus": {
+        "properties": {
+          "impact_ready": {
+            "title": "Impact Ready",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "model_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "population_ready": {
+            "title": "Population Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "simulation_ready": {
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "impact_ready",
+          "population_ready",
+          "simulation_ready",
+          "reasons",
+          "limitations"
+        ],
+        "title": "ImpactStatus",
+        "type": "object"
+      },
+      "ImpactSummary": {
+        "properties": {
+          "active_artifact_versions": {
+            "additionalProperties": true,
+            "title": "Active Artifact Versions",
+            "type": "object"
+          },
+          "area_weighted_sensitivity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimateTotals"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "associated_cell_count": {
+            "title": "Associated Cell Count",
+            "type": "integer"
+          },
+          "full_cell": {
+            "$ref": "#/components/schemas/EstimateTotals"
+          },
+          "impact_id": {
+            "pattern": "^impact_[a-f0-9]{32}$",
+            "title": "Impact Id",
+            "type": "string"
+          },
+          "included_cell_count": {
+            "title": "Included Cell Count",
+            "type": "integer"
+          },
+          "indicators": {
+            "additionalProperties": true,
+            "title": "Indicators",
+            "type": "object"
+          },
+          "interpretation": {
+            "title": "Interpretation",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "methodology": {
+            "additionalProperties": true,
+            "title": "Methodology",
+            "type": "object"
+          },
+          "reference_nodes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Reference Nodes",
+            "type": "array"
+          },
+          "request": {
+            "$ref": "#/components/schemas/ImpactRequest"
+          },
+          "scenario_assumptions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Scenario Assumptions",
+            "type": "array"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          },
+          "source_provenance": {
+            "additionalProperties": true,
+            "title": "Source Provenance",
+            "type": "object"
+          },
+          "unassociated_cell_count": {
+            "title": "Unassociated Cell Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "impact_id",
+          "simulation_id",
+          "scenario_id",
+          "request",
+          "interpretation",
+          "active_artifact_versions",
+          "included_cell_count",
+          "associated_cell_count",
+          "unassociated_cell_count",
+          "full_cell",
+          "area_weighted_sensitivity",
+          "methodology",
+          "reference_nodes",
+          "scenario_assumptions",
+          "indicators",
+          "source_provenance",
+          "limitations"
+        ],
+        "title": "ImpactSummary",
+        "type": "object"
+      },
+      "NetworkConfig": {
+        "properties": {
+          "boundary_band_m": {
+            "default": 100,
+            "exclusiveMinimum": 0.0,
+            "title": "Boundary Band M",
+            "type": "number"
+          },
+          "maximum_association_distance_m": {
+            "default": 250,
+            "exclusiveMinimum": 0.0,
+            "title": "Maximum Association Distance M",
+            "type": "number"
+          }
+        },
+        "title": "NetworkConfig",
+        "type": "object"
+      },
+      "NetworkFeature": {
+        "properties": {
+          "geometry": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geometry"
+          },
+          "properties": {
+            "additionalProperties": true,
+            "title": "Properties",
+            "type": "object"
+          },
+          "type": {
+            "const": "Feature",
+            "default": "Feature",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "geometry",
+          "properties"
+        ],
+        "title": "NetworkFeature",
+        "type": "object"
+      },
+      "NetworkFeatureCollection": {
+        "properties": {
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/NetworkFeature"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "limit": {
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "total": {
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "type": {
+            "const": "FeatureCollection",
+            "default": "FeatureCollection",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "features",
+          "total",
+          "offset",
+          "limit"
+        ],
+        "title": "NetworkFeatureCollection",
+        "type": "object"
+      },
+      "NetworkStatus": {
+        "properties": {
+          "network_ready": {
+            "title": "Network Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "not_run",
+              "stale",
+              "validated"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "network_ready",
+          "reasons"
+        ],
+        "title": "NetworkStatus",
+        "type": "object"
+      },
+      "NetworkSummary": {
+        "properties": {
+          "baseline_connectivity": {
+            "additionalProperties": true,
+            "title": "Baseline Connectivity",
+            "type": "object"
+          },
+          "boundary": {
+            "additionalProperties": true,
+            "title": "Boundary",
+            "type": "object"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/NetworkConfig"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "network_ready": {
+            "title": "Network Ready",
+            "type": "boolean"
+          },
+          "population": {
+            "additionalProperties": true,
+            "title": "Population",
+            "type": "object"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "simulation_ready": {
+            "const": false,
+            "default": false,
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "topology": {
+            "additionalProperties": true,
+            "title": "Topology",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "configuration",
+          "topology",
+          "population",
+          "boundary",
+          "baseline_connectivity",
+          "limitations",
+          "network_ready"
+        ],
+        "title": "NetworkSummary",
+        "type": "object"
+      },
+      "PhysicalAvailability": {
+        "properties": {
+          "available_physical_length_m": {
+            "title": "Available Physical Length M",
+            "type": "number"
+          },
+          "available_physical_segments": {
+            "title": "Available Physical Segments",
+            "type": "integer"
+          },
+          "total_physical_length_m": {
+            "title": "Total Physical Length M",
+            "type": "number"
+          },
+          "total_physical_segments": {
+            "title": "Total Physical Segments",
+            "type": "integer"
+          },
+          "unavailable_physical_length_m": {
+            "title": "Unavailable Physical Length M",
+            "type": "number"
+          },
+          "unavailable_physical_segments": {
+            "title": "Unavailable Physical Segments",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_physical_segments",
+          "available_physical_segments",
+          "unavailable_physical_segments",
+          "total_physical_length_m",
+          "available_physical_length_m",
+          "unavailable_physical_length_m"
+        ],
+        "title": "PhysicalAvailability",
+        "type": "object"
+      },
+      "PlanRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "impact_id": {
+            "pattern": "^impact_[a-f0-9]{32}$",
+            "title": "Impact Id",
+            "type": "string"
+          },
+          "model_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "rule_set_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Rule Set Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "impact_id"
+        ],
+        "title": "PlanRequest",
+        "type": "object"
+      },
+      "PlanResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/PreparednessPlan"
+          },
+          "review": {
+            "$ref": "#/components/schemas/ReviewState"
+          }
+        },
+        "required": [
+          "plan",
+          "review"
+        ],
+        "title": "PlanResponse",
+        "type": "object"
+      },
+      "PreparednessPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "data_gaps": {
+            "items": {
+              "$ref": "#/components/schemas/DataGap"
+            },
+            "title": "Data Gaps",
+            "type": "array"
+          },
+          "evidence_package_id": {
+            "title": "Evidence Package Id",
+            "type": "string"
+          },
+          "execution_mode": {
+            "const": "local_deterministic_rules",
+            "default": "local_deterministic_rules",
+            "title": "Execution Mode",
+            "type": "string"
+          },
+          "generation_metadata": {
+            "additionalProperties": true,
+            "title": "Generation Metadata",
+            "type": "object"
+          },
+          "human_review_status": {
+            "const": "draft",
+            "default": "draft",
+            "title": "Human Review Status",
+            "type": "string"
+          },
+          "impact_id": {
+            "title": "Impact Id",
+            "type": "string"
+          },
+          "plan_id": {
+            "pattern": "^plan_[a-f0-9]{32}$",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "preparedness_model_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Preparedness Model Version",
+            "type": "string"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "title": "Recommendations",
+            "type": "array"
+          },
+          "rule_set_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Rule Set Version",
+            "type": "string"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scientific_limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Scientific Limitations",
+            "type": "array"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          },
+          "situation_metrics": {
+            "additionalProperties": true,
+            "title": "Situation Metrics",
+            "type": "object"
+          },
+          "situation_summary": {
+            "title": "Situation Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id",
+          "scenario_id",
+          "simulation_id",
+          "impact_id",
+          "evidence_package_id",
+          "situation_summary",
+          "situation_metrics",
+          "recommendations",
+          "data_gaps",
+          "scientific_limitations",
+          "generation_metadata"
+        ],
+        "title": "PreparednessPlan",
+        "type": "object"
+      },
+      "PreparednessStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "compatible_impact_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Compatible Impact Ids",
+            "type": "array"
+          },
+          "credentials_required": {
+            "const": false,
+            "default": false,
+            "title": "Credentials Required",
+            "type": "boolean"
+          },
+          "evidence_prerequisites": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Prerequisites",
+            "type": "array"
+          },
+          "execution_mode": {
+            "const": "local_deterministic_rules",
+            "default": "local_deterministic_rules",
+            "title": "Execution Mode",
+            "type": "string"
+          },
+          "external_inference_required": {
+            "const": false,
+            "default": false,
+            "title": "External Inference Required",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "model_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "preparedness_ready": {
+            "title": "Preparedness Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "rule_set_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Rule Set Version",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "preparedness_ready",
+          "compatible_impact_ids",
+          "evidence_prerequisites",
+          "reasons",
+          "limitations"
+        ],
+        "title": "PreparednessStatus",
+        "type": "object"
+      },
+      "Recommendation": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "human_verification_required": {
+            "const": true,
+            "default": true,
+            "title": "Human Verification Required",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "medium",
+              "informational"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "recommendation_id": {
+            "title": "Recommendation Id",
+            "type": "string"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "rule_version": {
+            "title": "Rule Version",
+            "type": "string"
+          },
+          "suggested_authority_type": {
+            "title": "Suggested Authority Type",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "recommendation_id",
+          "rule_id",
+          "rule_version",
+          "category",
+          "priority",
+          "title",
+          "description",
+          "rationale",
+          "evidence_ids",
+          "assumptions",
+          "limitations",
+          "suggested_authority_type"
+        ],
+        "title": "Recommendation",
+        "type": "object"
+      },
+      "ReviewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledge_exercise_only": {
+            "default": false,
+            "title": "Acknowledge Exercise Only",
+            "type": "boolean"
+          },
+          "expected_revision": {
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "reviewed",
+              "approved_for_exercise",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "expected_revision"
+        ],
+        "title": "ReviewRequest",
+        "type": "object"
+      },
+      "ReviewState": {
+        "additionalProperties": false,
+        "properties": {
+          "authentication": {
+            "const": "absent_demo_only",
+            "default": "absent_demo_only",
+            "title": "Authentication",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "operational_authorisation": {
+            "const": false,
+            "default": false,
+            "title": "Operational Authorisation",
+            "type": "boolean"
+          },
+          "plan_id": {
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "revision": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "status": {
+            "default": "draft",
+            "enum": [
+              "draft",
+              "reviewed",
+              "approved_for_exercise",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id"
+        ],
+        "title": "ReviewState",
+        "type": "object"
+      },
+      "RoadAvailabilityChange": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "const": "unavailable",
+            "title": "Availability",
+            "type": "string"
+          },
+          "hypothetical": {
+            "const": true,
+            "title": "Hypothetical",
+            "type": "boolean"
+          },
+          "physical_segment_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "title": "Physical Segment Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "physical_segment_id",
+          "availability",
+          "hypothetical",
+          "reason"
+        ],
+        "title": "RoadAvailabilityChange",
+        "type": "object"
+      },
+      "RouteComparison": {
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/RouteOutcome"
+          },
+          "baseline_route_lost_within_model": {
+            "title": "Baseline Route Lost Within Model",
+            "type": "boolean"
+          },
+          "destination": {
+            "title": "Destination",
+            "type": "string"
+          },
+          "distance_difference_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Difference M"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "string"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/RouteOutcome"
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "baseline",
+          "scenario",
+          "distance_difference_m",
+          "baseline_route_lost_within_model",
+          "limitations"
+        ],
+        "title": "RouteComparison",
+        "type": "object"
+      },
+      "RouteOutcome": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "status": {
+            "enum": [
+              "reachable_within_model",
+              "unreachable_within_model"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "available",
+          "status",
+          "distance_m",
+          "route"
+        ],
+        "title": "RouteOutcome",
+        "type": "object"
+      },
+      "RouteRequest": {
+        "properties": {
+          "destination": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Destination",
+            "type": "string"
+          },
+          "origin": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Origin",
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "title": "RouteRequest",
+        "type": "object"
+      },
+      "RouteSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Destination",
+            "type": "string"
+          },
+          "origin": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Origin",
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "title": "RouteSelection",
+        "type": "object"
+      },
+      "SafeHavenRouteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "default": "outbound",
+            "enum": [
+              "outbound",
+              "inbound"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "facility_id": {
+            "pattern": "^facility_[a-f0-9]{24}$",
+            "title": "Facility Id",
+            "type": "string"
+          },
+          "origin_node_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Origin Node Id",
+            "type": "string"
+          },
+          "purpose": {
+            "default": "authority_assessment",
+            "enum": [
+              "authority_assessment",
+              "conditional_emergency_destination"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "routing_mode": {
+            "const": "existing_road_network_permissions_unverified",
+            "default": "existing_road_network_permissions_unverified",
+            "title": "Routing Mode",
+            "type": "string"
+          },
+          "simulation_id": {
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "simulation_id",
+          "origin_node_id",
+          "facility_id"
+        ],
+        "title": "SafeHavenRouteRequest",
+        "type": "object"
+      },
+      "SafeHavenRouteResult": {
+        "additionalProperties": false,
+        "properties": {
+          "association": {
+            "$ref": "#/components/schemas/FacilityAssociation"
+          },
+          "assumptions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "boundary_uncertainty": {
+            "additionalProperties": true,
+            "title": "Boundary Uncertainty",
+            "type": "object"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparison"
+          },
+          "destination_status": {
+            "additionalProperties": true,
+            "title": "Destination Status",
+            "type": "object"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "facility": {
+            "$ref": "#/components/schemas/Facility"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "origin_association": {
+            "additionalProperties": true,
+            "title": "Origin Association",
+            "type": "object"
+          },
+          "origin_node_id": {
+            "title": "Origin Node Id",
+            "type": "string"
+          },
+          "routing_mode": {
+            "const": "existing_road_network_permissions_unverified",
+            "default": "existing_road_network_permissions_unverified",
+            "title": "Routing Mode",
+            "type": "string"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "modelled_route_available",
+              "unreachable_within_model",
+              "network_association_unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "simulation_id",
+          "facility",
+          "destination_status",
+          "association",
+          "origin_node_id",
+          "origin_association",
+          "direction",
+          "comparison",
+          "assumptions",
+          "boundary_uncertainty",
+          "status",
+          "message",
+          "limitations"
+        ],
+        "title": "SafeHavenRouteResult",
+        "type": "object"
+      },
+      "SafeHavenStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "acquisition_status": {
+            "title": "Acquisition Status",
+            "type": "string"
+          },
+          "actual_ewss_delivery_available": {
+            "const": false,
+            "default": false,
+            "title": "Actual Ewss Delivery Available",
+            "type": "boolean"
+          },
+          "facility_associations_ready": {
+            "title": "Facility Associations Ready",
+            "type": "boolean"
+          },
+          "facility_data_available": {
+            "title": "Facility Data Available",
+            "type": "boolean"
+          },
+          "facility_schema_ready": {
+            "title": "Facility Schema Ready",
+            "type": "boolean"
+          },
+          "galileo_receiver_evidence_available": {
+            "const": false,
+            "default": false,
+            "title": "Galileo Receiver Evidence Available",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "osnma_verification_available": {
+            "const": false,
+            "default": false,
+            "title": "Osnma Verification Available",
+            "type": "boolean"
+          },
+          "phase10_fully_ready": {
+            "title": "Phase10 Fully Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "routing_mode": {
+            "const": "existing_road_network_permissions_unverified",
+            "default": "existing_road_network_permissions_unverified",
+            "title": "Routing Mode",
+            "type": "string"
+          },
+          "routing_ready": {
+            "title": "Routing Ready",
+            "type": "boolean"
+          },
+          "scenario_accessibility_ready": {
+            "title": "Scenario Accessibility Ready",
+            "type": "boolean"
+          },
+          "verified_emergency_destinations_available": {
+            "title": "Verified Emergency Destinations Available",
+            "type": "boolean"
+          },
+          "warning_exercise_preview_ready": {
+            "title": "Warning Exercise Preview Ready",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "facility_schema_ready",
+          "facility_data_available",
+          "facility_associations_ready",
+          "scenario_accessibility_ready",
+          "routing_ready",
+          "verified_emergency_destinations_available",
+          "warning_exercise_preview_ready",
+          "phase10_fully_ready",
+          "acquisition_status",
+          "reasons",
+          "limitations"
+        ],
+        "title": "SafeHavenStatus",
+        "type": "object"
+      },
+      "SatelliteAcquisitions": {
+        "additionalProperties": false,
+        "properties": {
+          "acquisitions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Acquisitions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "acquisitions",
+          "total",
+          "limitations"
+        ],
+        "title": "SatelliteAcquisitions",
+        "type": "object"
+      },
+      "SatelliteLayer": {
+        "additionalProperties": false,
+        "properties": {
+          "coordinate_convention": {
+            "const": "EPSG:4326 longitude,latitude",
+            "default": "EPSG:4326 longitude,latitude",
+            "title": "Coordinate Convention",
+            "type": "string"
+          },
+          "features": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Features",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "type": {
+            "const": "FeatureCollection",
+            "default": "FeatureCollection",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "features",
+          "total",
+          "offset",
+          "limit",
+          "limitations"
+        ],
+        "title": "SatelliteLayer",
+        "type": "object"
+      },
+      "SatelliteStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "acquisitions_available": {
+            "title": "Acquisitions Available",
+            "type": "boolean"
+          },
+          "analysis_ready": {
+            "title": "Analysis Ready",
+            "type": "boolean"
+          },
+          "exploratory_only": {
+            "const": true,
+            "default": true,
+            "title": "Exploratory Only",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "operational_capability": {
+            "const": "analysis_only",
+            "title": "Operational Capability",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "software_implemented": {
+            "title": "Software Implemented",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "software_implemented",
+          "acquisitions_available",
+          "analysis_ready",
+          "operational_capability",
+          "reasons",
+          "run_id",
+          "limitations"
+        ],
+        "title": "SatelliteStatus",
+        "type": "object"
+      },
+      "SatelliteSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "acquisition_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Acquisition Ids",
+            "type": "array"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "display_ranges": {
+            "additionalProperties": true,
+            "title": "Display Ranges",
+            "type": "object"
+          },
+          "exploratory_only": {
+            "const": true,
+            "default": true,
+            "title": "Exploratory Only",
+            "type": "boolean"
+          },
+          "label": {
+            "const": "Sentinel-1 Observed Radar Change",
+            "title": "Label",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "previews": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Previews",
+            "type": "array"
+          },
+          "roads": {
+            "additionalProperties": true,
+            "title": "Roads",
+            "type": "object"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "statistics": {
+            "additionalProperties": true,
+            "title": "Statistics",
+            "type": "object"
+          },
+          "target_grid": {
+            "additionalProperties": true,
+            "title": "Target Grid",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "scenario_id",
+          "label",
+          "acquisition_ids",
+          "target_grid",
+          "coverage",
+          "statistics",
+          "roads",
+          "previews",
+          "display_ranges",
+          "limitations"
+        ],
+        "title": "SatelliteSummary",
+        "type": "object"
+      },
+      "ScenarioCatalog": {
+        "properties": {
+          "explicit_assumptions_required": {
+            "default": true,
+            "title": "Explicit Assumptions Required",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "scenarios": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Scenarios",
+            "type": "array"
+          },
+          "supported_scenario_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Scenario Types",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenarios",
+          "supported_scenario_types",
+          "limitations"
+        ],
+        "title": "ScenarioCatalog",
+        "type": "object"
+      },
+      "SimulationLayers": {
+        "properties": {
+          "baseline_roads": {
+            "$ref": "#/components/schemas/FeatureCollection"
+          },
+          "baseline_route": {
+            "$ref": "#/components/schemas/FeatureCollection"
+          },
+          "component_nodes": {
+            "$ref": "#/components/schemas/FeatureCollection"
+          },
+          "geographic_crs": {
+            "const": "EPSG:4326",
+            "default": "EPSG:4326",
+            "title": "Geographic Crs",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "scenario_roads": {
+            "$ref": "#/components/schemas/FeatureCollection"
+          },
+          "scenario_route": {
+            "$ref": "#/components/schemas/FeatureCollection"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "simulation_id",
+          "baseline_roads",
+          "scenario_roads",
+          "component_nodes",
+          "baseline_route",
+          "scenario_route",
+          "limitations"
+        ],
+        "title": "SimulationLayers",
+        "type": "object"
+      },
+      "SimulationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "maxLength": 1500,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "hypothetical_disruptions": {
+            "items": {
+              "$ref": "#/components/schemas/RoadAvailabilityChange"
+            },
+            "maxItems": 1000,
+            "title": "Hypothetical Disruptions",
+            "type": "array"
+          },
+          "model_configuration_version": {
+            "const": "1.0.0",
+            "title": "Model Configuration Version",
+            "type": "string"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteSelection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenario_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scenario_type": {
+            "enum": [
+              "baseline",
+              "storm_rehearsal",
+              "infrastructure_outage_exercise"
+            ],
+            "title": "Scenario Type",
+            "type": "string"
+          },
+          "weather_timestamp": {
+            "format": "date-time",
+            "title": "Weather Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "scenario_type",
+          "weather_timestamp",
+          "model_configuration_version",
+          "description"
+        ],
+        "title": "SimulationRequest",
+        "type": "object"
+      },
+      "SimulationResult": {
+        "properties": {
+          "applied_hypothetical_changes": {
+            "items": {
+              "$ref": "#/components/schemas/AppliedChange"
+            },
+            "title": "Applied Hypothetical Changes",
+            "type": "array"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/ConnectivitySnapshot"
+          },
+          "boundary_uncertainty": {
+            "additionalProperties": true,
+            "title": "Boundary Uncertainty",
+            "type": "object"
+          },
+          "component_comparison": {
+            "additionalProperties": true,
+            "title": "Component Comparison",
+            "type": "object"
+          },
+          "evidence_separation": {
+            "additionalProperties": true,
+            "title": "Evidence Separation",
+            "type": "object"
+          },
+          "exposure_context": {
+            "additionalProperties": true,
+            "title": "Exposure Context",
+            "type": "object"
+          },
+          "identity": {
+            "additionalProperties": true,
+            "title": "Identity",
+            "type": "object"
+          },
+          "interpretation": {
+            "const": "defensive_rehearsal_not_observed_historical_damage",
+            "default": "defensive_rehearsal_not_observed_historical_damage",
+            "title": "Interpretation",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "output_validation": {
+            "additionalProperties": true,
+            "title": "Output Validation",
+            "type": "object"
+          },
+          "reachability_comparison": {
+            "additionalProperties": true,
+            "title": "Reachability Comparison",
+            "type": "object"
+          },
+          "request": {
+            "$ref": "#/components/schemas/SimulationRequest"
+          },
+          "result_category": {
+            "enum": [
+              "derived_baseline_analysis",
+              "simulated"
+            ],
+            "title": "Result Category",
+            "type": "string"
+          },
+          "route_comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/ConnectivitySnapshot"
+          },
+          "simulation_id": {
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          },
+          "source_records": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SourceRecord"
+            },
+            "title": "Source Records",
+            "type": "object"
+          }
+        },
+        "required": [
+          "simulation_id",
+          "request",
+          "result_category",
+          "identity",
+          "source_records",
+          "model_versions",
+          "baseline",
+          "scenario",
+          "component_comparison",
+          "reachability_comparison",
+          "applied_hypothetical_changes",
+          "route_comparison",
+          "boundary_uncertainty",
+          "exposure_context",
+          "evidence_separation",
+          "output_validation",
+          "limitations"
+        ],
+        "title": "SimulationResult",
+        "type": "object"
+      },
+      "SimulationStatus": {
+        "properties": {
+          "capability": {
+            "const": "defensive_rehearsal_only",
+            "default": "defensive_rehearsal_only",
+            "title": "Capability",
+            "type": "string"
+          },
+          "exposure_ready": {
+            "title": "Exposure Ready",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "model_configuration_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Model Configuration Version",
+            "type": "string"
+          },
+          "network_ready": {
+            "title": "Network Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "simulation_ready": {
+            "title": "Simulation Ready",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "network_ready",
+          "exposure_ready",
+          "simulation_ready",
+          "reasons",
+          "limitations"
+        ],
+        "title": "SimulationStatus",
+        "type": "object"
+      },
+      "SimulationSummary": {
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/ConnectivityTotals"
+          },
+          "boundary_uncertainty": {
+            "additionalProperties": true,
+            "title": "Boundary Uncertainty",
+            "type": "object"
+          },
+          "exposure_context": {
+            "additionalProperties": true,
+            "title": "Exposure Context",
+            "type": "object"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "reachability_change": {
+            "additionalProperties": true,
+            "title": "Reachability Change",
+            "type": "object"
+          },
+          "request": {
+            "$ref": "#/components/schemas/SimulationRequest"
+          },
+          "result_category": {
+            "enum": [
+              "derived_baseline_analysis",
+              "simulated"
+            ],
+            "title": "Result Category",
+            "type": "string"
+          },
+          "route_comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/ConnectivityTotals"
+          },
+          "simulation_id": {
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "simulation_id",
+          "request",
+          "result_category",
+          "model_versions",
+          "baseline",
+          "scenario",
+          "reachability_change",
+          "route_comparison",
+          "exposure_context",
+          "boundary_uncertainty",
+          "limitations"
+        ],
+        "title": "SimulationSummary",
+        "type": "object"
+      },
+      "SourceRecord": {
+        "properties": {
+          "data_category": {
+            "const": "real",
+            "title": "Data Category",
+            "type": "string"
+          },
+          "generation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generation Id"
+          },
+          "local_path": {
+            "title": "Local Path",
+            "type": "string"
+          },
+          "sha256_checksum": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256 Checksum",
+            "type": "string"
+          }
+        },
+        "required": [
+          "local_path",
+          "sha256_checksum",
+          "data_category"
+        ],
+        "title": "SourceRecord",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Crisis preparedness backend. Health checks report API liveness only.",
+    "title": "CutOff Rehearse",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/datasets": {
+      "get": {
+        "operationId": "list_datasets_api_v1_datasets_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Datasets",
+        "tags": [
+          "datasets"
+        ]
+      }
+    },
+    "/api/v1/datasets/status": {
+      "get": {
+        "operationId": "dataset_status_api_v1_datasets_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Dataset Status",
+        "tags": [
+          "datasets"
+        ]
+      }
+    },
+    "/api/v1/datasets/{dataset_id}": {
+      "get": {
+        "operationId": "get_dataset_api_v1_datasets__dataset_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataset_id",
+            "required": true,
+            "schema": {
+              "title": "Dataset Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Dataset",
+        "tags": [
+          "datasets"
+        ]
+      }
+    },
+    "/api/v1/exposure/layers": {
+      "get": {
+        "operationId": "layers_api_v1_exposure_layers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "timestamp",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Timestamp"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposureCollection"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Layers",
+        "tags": [
+          "exposure"
+        ]
+      }
+    },
+    "/api/v1/exposure/sensitivity": {
+      "get": {
+        "operationId": "sensitivity_api_v1_exposure_sensitivity_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposureSensitivityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Sensitivity",
+        "tags": [
+          "exposure"
+        ]
+      }
+    },
+    "/api/v1/exposure/status": {
+      "get": {
+        "operationId": "status_api_v1_exposure_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposureStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "exposure"
+        ]
+      }
+    },
+    "/api/v1/exposure/summary": {
+      "get": {
+        "operationId": "summary_api_v1_exposure_summary_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "timestamp",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Timestamp"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposureSummaryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "exposure"
+        ]
+      }
+    },
+    "/api/v1/exposure/timeseries": {
+      "get": {
+        "operationId": "timeseries_api_v1_exposure_timeseries_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "physical_segment_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Physical Segment Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposureSeriesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Timeseries",
+        "tags": [
+          "exposure"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/impact": {
+      "post": {
+        "operationId": "create_api_v1_impact_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImpactRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Calculate estimated population accessibility under saved scenario assumptions, not historical isolation",
+        "tags": [
+          "population impact"
+        ]
+      }
+    },
+    "/api/v1/impact/status": {
+      "get": {
+        "operationId": "status_api_v1_impact_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "population impact"
+        ]
+      }
+    },
+    "/api/v1/impact/{impact_id}": {
+      "get": {
+        "operationId": "result_api_v1_impact__impact_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "impact_id",
+            "required": true,
+            "schema": {
+              "pattern": "^impact_[a-f0-9]{32}$",
+              "title": "Impact Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Result",
+        "tags": [
+          "population impact"
+        ]
+      }
+    },
+    "/api/v1/impact/{impact_id}/layers": {
+      "get": {
+        "operationId": "layers_api_v1_impact__impact_id__layers_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "impact_id",
+            "required": true,
+            "schema": {
+              "pattern": "^impact_[a-f0-9]{32}$",
+              "title": "Impact Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactLayer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Layers",
+        "tags": [
+          "population impact"
+        ]
+      }
+    },
+    "/api/v1/impact/{impact_id}/summary": {
+      "get": {
+        "operationId": "summary_api_v1_impact__impact_id__summary_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "impact_id",
+            "required": true,
+            "schema": {
+              "pattern": "^impact_[a-f0-9]{32}$",
+              "title": "Impact Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "population impact"
+        ]
+      }
+    },
+    "/api/v1/network/edges": {
+      "get": {
+        "operationId": "edges_api_v1_network_edges_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkFeatureCollection"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Edges",
+        "tags": [
+          "network"
+        ]
+      }
+    },
+    "/api/v1/network/nodes": {
+      "get": {
+        "operationId": "nodes_api_v1_network_nodes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkFeatureCollection"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Nodes",
+        "tags": [
+          "network"
+        ]
+      }
+    },
+    "/api/v1/network/population-associations": {
+      "get": {
+        "operationId": "associations_api_v1_network_population_associations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkFeatureCollection"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Associations",
+        "tags": [
+          "network"
+        ]
+      }
+    },
+    "/api/v1/network/route": {
+      "post": {
+        "operationId": "route_api_v1_network_route_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkFeature"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Route",
+        "tags": [
+          "network"
+        ]
+      }
+    },
+    "/api/v1/network/status": {
+      "get": {
+        "operationId": "status_api_v1_network_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "network"
+        ]
+      }
+    },
+    "/api/v1/network/summary": {
+      "get": {
+        "operationId": "summary_api_v1_network_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "network"
+        ]
+      }
+    },
+    "/api/v1/preparedness/plans": {
+      "post": {
+        "operationId": "create_api_v1_preparedness_plans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate local deterministic advisory recommendations; draft only, no operational commands",
+        "tags": [
+          "local preparedness advisory"
+        ]
+      }
+    },
+    "/api/v1/preparedness/plans/{plan_id}": {
+      "get": {
+        "operationId": "plan_api_v1_preparedness_plans__plan_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "pattern": "^plan_[a-f0-9]{32}$",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Plan",
+        "tags": [
+          "local preparedness advisory"
+        ]
+      }
+    },
+    "/api/v1/preparedness/plans/{plan_id}/evidence": {
+      "get": {
+        "operationId": "evidence_api_v1_preparedness_plans__plan_id__evidence_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "pattern": "^plan_[a-f0-9]{32}$",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidencePackage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Evidence",
+        "tags": [
+          "local preparedness advisory"
+        ]
+      }
+    },
+    "/api/v1/preparedness/plans/{plan_id}/review": {
+      "post": {
+        "operationId": "review_api_v1_preparedness_plans__plan_id__review_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "pattern": "^plan_[a-f0-9]{32}$",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Explicit unauthenticated demo review; exercise approval never authorises real operations",
+        "tags": [
+          "local preparedness advisory"
+        ]
+      }
+    },
+    "/api/v1/preparedness/status": {
+      "get": {
+        "operationId": "status_api_v1_preparedness_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreparednessStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "local preparedness advisory"
+        ]
+      }
+    },
+    "/api/v1/preprocessing/report": {
+      "get": {
+        "operationId": "report_api_v1_preprocessing_report_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Report",
+        "tags": [
+          "preprocessing"
+        ]
+      }
+    },
+    "/api/v1/preprocessing/status": {
+      "get": {
+        "operationId": "status_api_v1_preprocessing_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "preprocessing"
+        ]
+      }
+    },
+    "/api/v1/safehaven/accessibility": {
+      "post": {
+        "operationId": "accessibility_api_v1_safehaven_accessibility_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SafeHavenRouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafeHavenRouteResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Authority-facing baseline/scenario accessibility to a public facility; no shelter suitability claim",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/safehaven/alerts/preview": {
+      "post": {
+        "operationId": "alert_api_v1_safehaven_alerts_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Local CAP-style exercise JSON only; no authority approval, satellite receipt or transmission",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/safehaven/facilities": {
+      "get": {
+        "operationId": "facilities_api_v1_safehaven_facilities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacilityList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Facilities",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/safehaven/facilities/{facility_id}": {
+      "get": {
+        "operationId": "facility_api_v1_safehaven_facilities__facility_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "facility_id",
+            "required": true,
+            "schema": {
+              "pattern": "^facility_[a-f0-9]{24}$",
+              "title": "Facility Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacilityDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Facility",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/safehaven/galileo/status": {
+      "get": {
+        "operationId": "galileo_api_v1_safehaven_galileo_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalileoStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Galileo",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/safehaven/layers": {
+      "get": {
+        "operationId": "layers_api_v1_safehaven_layers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacilityLayer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Layers",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/safehaven/route": {
+      "post": {
+        "operationId": "route_api_v1_safehaven_route_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SafeHavenRouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafeHavenRouteResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Conditional existing-network route comparison, not guaranteed safe civilian guidance",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/safehaven/status": {
+      "get": {
+        "operationId": "status_api_v1_safehaven_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafeHavenStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "SafeHaven conditional authority assessment"
+        ]
+      }
+    },
+    "/api/v1/satellite/acquisitions": {
+      "get": {
+        "operationId": "scene_list_api_v1_satellite_acquisitions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatelliteAcquisitions"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Scene List",
+        "tags": [
+          "Sentinel-1 exploratory observations"
+        ]
+      }
+    },
+    "/api/v1/satellite/layers": {
+      "get": {
+        "operationId": "layers_api_v1_satellite_layers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 5000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatelliteLayer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Layers",
+        "tags": [
+          "Sentinel-1 exploratory observations"
+        ]
+      }
+    },
+    "/api/v1/satellite/previews/{name}": {
+      "get": {
+        "operationId": "preview_api_v1_satellite_previews__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^(before_vv|after_vv|before_vh|after_vh|delta_vv|delta_vh|valid_overlap)\\.png$",
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview",
+        "tags": [
+          "Sentinel-1 exploratory observations"
+        ]
+      }
+    },
+    "/api/v1/satellite/status": {
+      "get": {
+        "operationId": "status_api_v1_satellite_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatelliteStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "Sentinel-1 exploratory observations"
+        ]
+      }
+    },
+    "/api/v1/satellite/summary": {
+      "get": {
+        "operationId": "summary_api_v1_satellite_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatelliteSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "Sentinel-1 exploratory observations"
+        ]
+      }
+    },
+    "/api/v1/scenarios": {
+      "get": {
+        "operationId": "scenarios_api_v1_scenarios_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioCatalog"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List configured real study scenarios and supported defensive exercise modes",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations": {
+      "post": {
+        "operationId": "create_api_v1_simulations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Persist an explicit defensive rehearsal; never infer disruptions from exposure",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/status": {
+      "get": {
+        "operationId": "status_api_v1_simulations_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Report defensive rehearsal input readiness, not operational safety",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{simulation_id}": {
+      "get": {
+        "operationId": "get_simulation_api_v1_simulations__simulation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "simulation_id",
+            "required": true,
+            "schema": {
+              "maxLength": 36,
+              "pattern": "^sim_[a-f0-9]{32}$",
+              "title": "Simulation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Simulation",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{simulation_id}/layers": {
+      "get": {
+        "operationId": "layers_api_v1_simulations__simulation_id__layers_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "simulation_id",
+            "required": true,
+            "schema": {
+              "maxLength": 36,
+              "pattern": "^sim_[a-f0-9]{32}$",
+              "title": "Simulation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "layer",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "baseline_roads",
+                    "scenario_roads",
+                    "component_nodes",
+                    "baseline_route",
+                    "scenario_route"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Layer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SimulationLayers"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FeatureCollection"
+                    }
+                  ],
+                  "title": "Response Layers Api V1 Simulations  Simulation Id  Layers Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Layers",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{simulation_id}/route": {
+      "post": {
+        "operationId": "route_api_v1_simulations__simulation_id__route_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "simulation_id",
+            "required": true,
+            "schema": {
+              "maxLength": 36,
+              "pattern": "^sim_[a-f0-9]{32}$",
+              "title": "Simulation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteComparison"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare an explicitly selected route using the saved rehearsal source snapshot",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/{simulation_id}/summary": {
+      "get": {
+        "operationId": "summary_api_v1_simulations__simulation_id__summary_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "simulation_id",
+            "required": true,
+            "schema": {
+              "maxLength": 36,
+              "pattern": "^sim_[a-f0-9]{32}$",
+              "title": "Simulation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "operationId": "status_api_v1_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Separate software, data, demo and unavailable operational capabilities",
+        "tags": [
+          "application integration"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  }
+}
