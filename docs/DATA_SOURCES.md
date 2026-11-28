@@ -624,3 +624,132 @@ The complete suite passes **263 tests** (236 existing + 27 Phase 8), covering co
 Created: `backend/app/schemas/impact.py`, `backend/app/impact/population_impact.py`, `backend/app/services/impact_service.py`, `backend/app/geospatial/impact_previews.py`, `backend/app/api/routes/impact.py`, `backend/tests/test_impact.py`, `scripts/build_population_impact.py`, `docs/POPULATION_IMPACT_MODEL.md`. Updated: `AGENTS.md`, `README.md`, API router, this file and the simulation frontend-handover documentation. No prior code modules/artifact bytes, frontend files, dependency installations, downloads, commits or pushes are changed.
 
 `impact_ready=true` and dedicated `simulation_ready=true` mean numerical defensive-exercise capability only. Existing earlier dataset/network/exposure readiness semantics remain compatible. Phase 8 is complete for the available real baseline. A nonzero real-data impact demonstration requires an explicitly supplied disruptive simulation and is intentionally not fabricated. Recommended next step: separately approve Phase 9 evidence-grounded preparedness support, keeping Python responsible for every calculation and retaining all population, association, reference and boundary uncertainty. Stop after Phase 8.
+
+## Phase 9: local deterministic preparedness operator
+
+Implementation is on branch **backend**. The mandatory readiness suite passed **263 tests** and all **37 registered local-file checksums** verified before implementation. Phase 8 cell evidence, conservation and saved simulation/source linkage were verified; no missing upstream function was silently replaced.
+
+The operator performs local Python evidence aggregation and rules A–J with controlled description/rationale templates. **No generative AI, external/local LLM inference, API key, model download, new dependency or external data request** is used. Existing impact/simulation readers, safe paths, source checksums and atomic JSON persistence are reused. No real dataset registry entry or previously validated source file is rewritten. The new aggregate package references existing geography and preserves observed/published/computed/hypothetical/unknown distinctions without duplicating full cell geometry, the registry or raw weather data.
+
+Actual executed baseline:
+
+- Scenario: `hannes_2025`
+- Simulation: `sim_0133cb3a45abb44392656faae9b3e14f`
+- Impact: `impact_99900a227a6ae80f507770c06e032dbc`
+- Evidence package: `evidence_625749f68c4ca7b1c3e868f4185b94a6`
+- Plan: `plan_9dcafd40bd16d2b7e01c8db62db164b1`
+- Execution mode: `local_deterministic_rules`, model/rule-set `1.0.0`
+- Review: **draft**, revision **0**. No real-data review action or approval was performed automatically.
+
+All 355 underlying Phase 8 cell evidence records are checked and aggregated into **nine records**: population, simulation, boundary, direction, route, environment, weather, facilities and limitations. Estimated included population remains **3035.0606924612075**, associated **2912.451371051371**, unassociated **122.60932140983641** in **35 cells**, with **zero newly lost modelled accessibility**. This is structural directed connectivity without reference anchors, not verified emergency-service access or real-world safety. The selected weather remains actual historical FMI observation, not forecast; ordinary direction and unknown gust direction stay distinct. The package retains 68 fixed-reference relative upper-class physical references and 116 unavailable-height references without using exposure to infer closures.
+
+Actual recommendations, presented by exercise-review priority:
+
+| Rule | Priority | Actual advisory finding |
+|---|---|---|
+| C | Medium | Verify local access, road coverage and association assumptions for 35 unassociated cells / estimated 122.61 people; no isolation/vulnerability claim. |
+| D | Medium | Verify external routes and consider broader context; 42 potential boundary-adjacent nodes are unverified connections. |
+| H | Medium | Obtain current verified emergency facility availability/readiness information; none is invented. |
+| A | Informational | Continue monitoring/preparedness review; zero additional calculated structural-connectivity loss does not establish safety. |
+| G | Informational | Consider environmental observations/review for 68 relative upper-class references; not failure probabilities or targeting advice. |
+| I | Informational | Retain missing weather/height, mixed-year and contextual-station limitations. |
+| J | Informational | GHSL/proximity methodology advisory; no individual demographic or medical inference. |
+
+No high-priority accessibility-loss or route-loss recommendation is generated for the baseline. No route origin/destination was requested in the saved simulation, so route evidence is explicitly unavailable and rule F is not evaluated. Missing snow, unknown gust direction, partial forest-height evidence, facility readiness and boundary/population assumptions remain visible. There is no approved disruptive real-data exercise; disruptive rules are tested only with isolated synthetic fixtures. No nonzero impact, historical road closure, emergency resource quantity or urgent evacuation/deployment outcome is manufactured.
+
+Outputs:
+
+```text
+data/results/preparedness/plan_9dcafd40bd16d2b7e01c8db62db164b1/
+  plan.json
+  evidence.json
+  validation.json
+  rules.json
+  artifacts.json
+data/results/preparedness_api_examples.json
+data/results/preparedness_verification.json
+docs/PREPAREDNESS_OPERATOR.md
+docs/PHASE9_REPORT.md
+```
+
+The real plan has no `review.json` because no human review action was requested. Immutable plan generation and separate review state follow documented transitions/revision checks. Exercise approval requires explicit acknowledgement, authorises no actual emergency action and has no production authentication. Review metadata collects no reviewer name and is separate from source evidence; its local checksum chain is consistency checking, not an authenticated signature.
+
+API handover: `GET /api/v1/preparedness/status`, `POST /api/v1/preparedness/plans`, `GET /api/v1/preparedness/plans/{plan_id}`, `/evidence`, and `POST .../{plan_id}/review`. Actual create/read/status/evidence requests returned HTTP 200; full executed examples are saved above. Requests accept only an existing impact and supported model/rule-set versions, never arbitrary metrics/keys/personal reviewer fields. Unknown IDs return 404, malformed requests 422, invalid review transitions/revisions or incompatible code 409, inconsistent/missing essential evidence 503. No absolute paths or runtime secrets are exposed. Frontend displays immutable plan content, evidence-linked recommendation cards, limitations/local-mode indicator and the separate effective `review.status`. No frontend changes are made.
+
+The final complete suite passes **298 tests** (263 preserved + 35 new). Actual baseline generation and identical reruns succeeded with outbound socket connections blocked and inference credentials absent. All recommendation evidence references resolve; template recomputation rejects unsupported numbers/facility/resource claims, altered priorities/limitations, identity mismatch and automatic approval. Atomic failure/corruption, deterministic byte/mtime preservation, explicit review transitions and concurrent revision handling are tested. All 37 registered local files still verify and the real-source registry remains byte-identical. No commits or pushes are made.
+
+`preparedness_ready=true` describes implemented local advisory capability only. Local processing does **not** establish GDPR compliance, universal anonymity, unrestricted infrastructure-publication safety or operational authorisation. Production privacy/security/authentication, verified facilities, field validation and authorised human emergency decisions remain outside this phase. [PREPAREDNESS_OPERATOR.md](PREPAREDNESS_OPERATOR.md) documents architecture, rules, priorities, templates, privacy/review semantics and API contracts. [PHASE9_REPORT.md](PHASE9_REPORT.md) includes every actual recommendation, rationale, stable rule/evidence ID, situation summary, executed API example and verification result. Phase 10 evidence/API handover prerequisites are implemented; its scope and approval are still required. Stop after Phase 9.
+
+## Phase 10: approved public facilities, SafeHaven and truthful Galileo capabilities
+
+Branch **backend** was verified before edits; uncommitted Phase 9 work and existing APIs/artifacts were preserved. The readiness gate passed **298 tests** and all **37 original registered local-file SHA-256 checksums**. No acquired facility catalog or supported receiver logs were initially present. The actual imported OSM graph's original mode/filter is unverified; SafeHaven explicitly reports `existing_road_network_permissions_unverified`, not verified walking or vehicle permissions.
+
+### Exact source and acquisition approval
+
+The user explicitly approved the proposed **LIPAS / University of Jyväskylä** query, within 1.5 km of the existing development centre, maximum 2 MB. Public read-only metadata was inspected first. [LIPAS API documentation](https://api.lipas.fi/v1/swagger-ui/index.html) and [provider terms](https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/avoimet-rajapinnat-ja-ladattavat-lipas-aineistot) establish public GET access without authentication and **CC BY 4.0**; attribution is “LIPAS / University of Jyväskylä, CC BY 4.0.” The provider did not advertise exact response size. No API credentials are required.
+
+```text
+https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name,type.name,type.typeCode,lastModified,owner,location.coordinates.wgs84&lang=en&pageSize=100&page=1
+```
+
+Actual acquisition: **21,560 bytes**, **82 records**, one HTTP-200 page. Raw response SHA-256: `cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460`. Original response and URL/retrieval-time/checksum sidecar are immutable under `data/raw/facilities/lipas/`. The queried point is the existing public study centre, not citizen location data. No restricted/private residential shelter data was requested. Pirkkala ArcGIS metadata was also inspected; its blank source-rights metadata/inconsistent layer access meant no dataset was acquired there.
+
+Available published attributes are names, source IDs, type/code, owner, modification strings and WGS84 coordinates. No official emergency designation, current opening, readiness, shelter capacity or available space is established. Source modification strings lack timezone offsets and remain verbatim provenance; no timezone/reference instant is invented.
+
+Selection retains **10 Municipality-owned indoor records** with published Gym/Gymnastics hall/Competition ice arena types. The 72 excluded outdoor/route/other-ownership records are logged; a route's published start-point coordinate is not silently turned into a building. Different source identities at the same point remain distinct. The immutable normalized catalog and selection report are under the versioned source-generation directory, dynamically recorded in registry provenance.
+
+### Actual association and routing
+
+At the configured **250 m** engineering threshold, **8 facilities associate** within the existing metric road-geometry envelope and **2 remain unmatched**. Every source facility and coordinate is preserved. Association uses the existing nearest-node utility in EPSG:3067, records distance/method/candidate boundary membership and retains `physical_access_verified=false`. An unmatched public listing is not discarded or moved. GeoJSON uses original EPSG:4326 point coordinates. No access/entrance road or extended routing graph is generated; a micrometre envelope tolerance only handles transformation noise.
+
+All ten facilities are verified public-source listings with **unknown emergency designation, current opening, readiness and capacity**. There are **zero verified emergency destinations**. Schema checks require explicit evidence for known facts, official authority evidence for designation and timestamped validity for current status. Expired/future status is not treated as current. Ordinary public buildings are not automatically shelters or warming points.
+
+Actual authority-assessment route:
+
+- Existing baseline simulation: `sim_0133cb3a45abb44392656faae9b3e14f`.
+- Analytical origin node: `107669506` (not a citizen coordinate).
+- Public source facility: **Soljan lastentalo**, `facility_06d6d0c8ef6681716e29a507`, LIPAS ID **605474**, published type **Gymnastics hall**.
+- Outbound baseline/scenario distance: **1289.649499556 m / 1289.649499556 m**, difference **0 m**.
+- Inbound baseline/scenario distance: **1298.497677182 m / 1298.497677182 m**.
+
+Different inbound/outbound distances preserve actual directed restrictions. Routes use existing selected keyed edge lengths/geometries and immutable baseline/scenario copies. No travel time, verified walking route, current physical passability or safety is inferred. `conditional_emergency_destination` requests return 409 because required current emergency evidence is absent; `authority_assessment` remains available. Unmatched/unreachable model results remain explicitly unavailable without claiming real-world impossibility. The existing 42 heuristic boundary candidates and limited-extract uncertainty are retained. There is no approved disruptive real-data exercise; such behavior is tested only with isolated fixtures.
+
+### Galileo and local warning preview
+
+No genuine receiver/device evidence or supported parser is present. Galileo participation is **unknown**, OSNMA evidence **unavailable**, independent backend verification **false**, authentication method/timestamp **null**. No fake GNSS/satellite measurements, cryptographic results or complete-position/jamming-immunity claims are made. [EUSPA OSNMA](https://www.euspa.europa.eu/galileo-osnma) describes navigation-message authentication and compatible receiver requirements; capability reporting here is not an implementation of that receiver stack.
+
+Actual local warning preview: `preview_9e8d68f38a79b215b268125670504e09`, generated from the matching existing Phase 9 plan `plan_9dcafd40bd16d2b7e01c8db62db164b1` and baseline simulation. It is **CAP-style JSON subset, Exercise, Private, preview-only, not transmitted, not received from satellite, not official**. Severity/urgency/certainty are Unknown; area is null and no official authority/approval or affected community is fabricated. Historical weather time is context, not an invented alert transmission timestamp. No evacuation order, transport client, full CAP validation or EWSS compatibility/delivery is implemented. [EUSPA EWSS](https://www.euspa.europa.eu/galileo-ewss) is a separate satellite service, not this local preview.
+
+### Outputs, API handover and verification
+
+Current facility generation: `279a6d479f28c7845bd72c66`. Source and derived paths/checksums are dynamically resolved in the registry and verification report:
+
+```text
+data/raw/facilities/lipas/pirkkala_1500m_page_1.json
+data/raw/facilities/lipas/pirkkala_1500m_page_1.source.json
+data/processed/facilities/sources/<source_generation>/
+  facilities.json
+  selection.json
+data/processed/facilities/hannes_2025/279a6d479f28c7845bd72c66/
+  facilities.json
+  associations.json
+  facilities.geojson
+  report.json
+data/results/safehaven/
+  public_facility_associations.png
+  api_examples.json
+  verification.json
+  alerts/preview_9e8d68f38a79b215b268125670504e09/
+    preview.json
+    artifacts.json
+```
+
+Seven new real public-source/derived registry records are added: original response, retrieval metadata, normalized source, facility catalog, associations, GeoJSON and report. All **44 registered local files** verify (37 original + 7 new). Every prior registry record/file is unchanged. Real facility processing/normalization reruns preserve registry/output bytes and timestamps. Staged complete generations and atomic single-writer registration reuse existing conventions; no database is added. Source identities, missing fields, licensing, provenance and validation remain explicit.
+
+APIs: `GET /api/v1/safehaven/{status,facilities,layers,galileo/status}`, `GET /api/v1/safehaven/facilities/{facility_id}`, `POST /api/v1/safehaven/{accessibility,route,alerts/preview}`. All eight valid real integration examples returned HTTP 200 and are saved in `api_examples.json`; OpenAPI exposes actual typed contracts. Frontend can display public source type, unknown designation/readiness/capacity, accepted/unmatched association, route comparison/geometry and unverified positioning/preview flags without fictional shelter markers. No frontend files are changed.
+
+The final complete suite passes **323 tests** (298 preserved + 25 new). Tests cover schema/evidence/date/coordinate/capacity validation, conservative duplicates, association thresholds/unmatched coverage, directed/parallel routes, hypothetical loss and baseline immutability, missing sources/API errors, unsupported mode/coordinate handling, unknown Galileo/OSNMA, strict preview flags, offline real route/preview execution, deterministic processing and integrity. Actual local runtime routing/preview tests block outbound socket connections; no citizen coordinate input/history, raw location logging, inference or new telemetry is added. The real public-facility association map was visually inspected. Local processing does not establish GDPR compliance.
+
+Created SafeHaven schema/model/services/routes/tests, acquisition/import commands, engineering preview helper and [SAFEHAVEN_MODEL.md](SAFEHAVEN_MODEL.md), [GALILEO_INTEGRATION.md](GALILEO_INTEGRATION.md), [PHASE10_REPORT.md](PHASE10_REPORT.md). Updated branch instructions, README, router, manifest and this document while preserving uncommitted Phase 9 work. No dependencies, frontend changes, commits, merges or pushes.
+
+Separate readiness: facility schema/data/associations and authority-facing scenario accessibility/routing **true**; local warning preview **true**; verified emergency destinations **false**; receiver evidence/independent OSNMA/actual EWSS delivery **false**; **overall Phase 10 readiness false**. Remaining minimum work requires scoped approval and current official emergency-destination evidence, genuine documented receiver/hardware data and separately authorised delivery/operational infrastructure if desired. No full readiness is claimed solely because endpoints exist. Stop after Phase 10; do not proceed to Phase 11 automatically.
