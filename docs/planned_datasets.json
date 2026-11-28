@@ -1,0 +1,146 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "osm_roads",
+      "name": "OSM driving road graph",
+      "provider": "OpenStreetMap contributors",
+      "description": "Driving connectivity, future graph simulation and accessibility analysis",
+      "source_url": "https://osmnx.readthedocs.io/",
+      "acquisition_method": "Reuse local experiment; otherwise small cached OSMnx request",
+      "file_format": "graphml",
+      "data_category": "real",
+      "status": "pending",
+      "required": true,
+      "limitations": [
+        "Current OSM snapshot is not necessarily identical to the December 2025 road network."
+      ]
+    },
+    {
+      "dataset_id": "fmi_weather",
+      "name": "FMI historical station observations",
+      "provider": "Finnish Meteorological Institute",
+      "description": "Wind gust, speed, direction, temperature and snow depth when actually available; preferred station Tampere-Pirkkala airport",
+      "source_url": "https://opendata.fmi.fi/wfs",
+      "acquisition_method": "Verified WFS stored query or documented local CSV import",
+      "file_format": "csv",
+      "data_category": "real",
+      "status": "pending",
+      "required": true,
+      "limitations": [
+        "Station/parameter availability must be verified historically; observations are not forecasts.",
+        "November 2026 sample is excluded from the Hannes replay."
+      ]
+    },
+    {
+      "dataset_id": "tree_cover_density",
+      "name": "Copernicus Tree Cover Density",
+      "provider": "Copernicus Land Monitoring Service",
+      "description": "Forest exposure around infrastructure; prefer a verified pre-storm reference year",
+      "source_url": "https://land.copernicus.eu/",
+      "acquisition_method": "Manual product selection then limited GeoTIFF download or COG window",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "pending",
+      "required": true,
+      "limitations": [
+        "Reference year, version, units, CRS, resolution and product license are unknown until product selection."
+      ]
+    },
+    {
+      "dataset_id": "ghsl_population",
+      "name": "Copernicus GHS-POP residential population",
+      "provider": "European Commission Joint Research Centre",
+      "description": "Future population isolation analysis; target 100 m product with suitable reference year",
+      "source_url": "https://human-settlement.emergency.copernicus.eu/downloadWizard.php",
+      "acquisition_method": "Manual product/tile selection; geographically limited read",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "pending",
+      "required": true,
+      "limitations": [
+        "Estimated residential population, not live individual locations.",
+        "Reference year/version and actual resolution remain unknown until a product is selected; some epochs are projections."
+      ]
+    },
+    {
+      "dataset_id": "luke_forest",
+      "name": "Luke forest characteristics",
+      "provider": "Natural Resources Institute Finland (Luke)",
+      "description": "Optional stand mean height or other validated forest characteristics",
+      "source_url": "https://kartta.luke.fi/index-en.html",
+      "acquisition_method": "Manual theme/tile selection from Luke or Paituli",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "pending",
+      "limitations": [
+        "Select product and verify its units and special pixel flags before use; do not assume height pixels are metres."
+      ]
+    },
+    {
+      "dataset_id": "osm_facilities",
+      "name": "OSM public facilities",
+      "provider": "OpenStreetMap contributors",
+      "description": "Optional public facility locations for later accessibility analysis",
+      "source_url": "https://osmnx.readthedocs.io/",
+      "data_category": "real",
+      "status": "pending",
+      "limitations": [
+        "Completeness, facility function, opening hours and historical validity are unverified."
+      ]
+    },
+    {
+      "dataset_id": "electricity_infrastructure",
+      "name": "Simplified electricity infrastructure",
+      "description": "Optional real simplified electricity infrastructure; source not yet selected",
+      "data_category": "real",
+      "status": "pending",
+      "limitations": [
+        "Real source not yet selected; no claim of operational topology or outage status.",
+        "Synthetic application alternatives are prohibited."
+      ]
+    },
+    {
+      "dataset_id": "digiroad",
+      "name": "Digiroad",
+      "provider": "Finnish Transport Infrastructure Agency",
+      "description": "Optional alternative or complementary road source",
+      "data_category": "real",
+      "status": "pending",
+      "limitations": [
+        "Specific release, access link and license have not been verified."
+      ]
+    },
+    {
+      "dataset_id": "sentinel_1",
+      "name": "Sentinel-1",
+      "provider": "Copernicus",
+      "description": "Optional Earth observation evidence; acquisition purpose and scenes need specification",
+      "data_category": "real",
+      "status": "pending",
+      "limitations": [
+        "No scenes or event-change interpretation verified."
+      ]
+    },
+    {
+      "dataset_id": "sentinel_2",
+      "name": "Sentinel-2",
+      "provider": "Copernicus",
+      "description": "Optional optical Earth observation context",
+      "data_category": "real",
+      "status": "pending",
+      "limitations": [
+        "Cloud cover, snow, daylight, acquisition dates and usable scenes are unverified."
+      ]
+    },
+    {
+      "dataset_id": "historical_outages",
+      "name": "Historical outage reports",
+      "description": "Optional independent evidence for later comparison",
+      "data_category": "real",
+      "status": "pending",
+      "limitations": [
+        "No provider, reports, timestamps, locations or reuse license have been verified."
+      ]
+    }
+  ]
+}
