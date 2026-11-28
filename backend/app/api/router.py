@@ -22,3 +22,9 @@ router.include_router(simulations_router)
 
 from backend.app.api.routes.impact import router as impact_router
 router.include_router(impact_router)
+
+from backend.app.api.routes.preparedness import router as preparedness_router
+router.include_router(preparedness_router)
+
+from backend.app.api.routes.safehaven import router as safehaven_router
+router.include_router(safehaven_router)
