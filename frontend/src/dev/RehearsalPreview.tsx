@@ -18,7 +18,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
 }) {
   const [source, setSource] = useState<GeographicPage | null>(null), [error, setError] = useState('');
   const [power, setPower] = useState<GeographicPage | null>(null);
-  const [ids, setIds] = useState<string[]>([]), [emphasis, setEmphasis] = useState(true), [atmosphere, setAtmosphere] = useState(false);
+  const [ids, setIds] = useState<string[]>([]), [emphasis, setEmphasis] = useState(true), [atmosphere, setAtmosphere] = useState(true);
   const [progress, setProgress] = useState(0), [playing, setPlaying] = useState(false);
   const stage = progress < .15 ? 0 : progress < .45 ? 1 : progress < .8 ? 2 : 3;
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
   }, [playing]);
   useEffect(() => { if (progress === 1) setPlaying(false); }, [progress]);
   const layers = useMemo(() => source ? visualTestLayers(source, stage >= 2, ids) : null, [source, stage >= 2, ids]);
-  const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, power, atmosphere: atmosphere && stage >= 1, paused: !playing } : null, [source, layers, municipality.id, emphasis, power, atmosphere, stage >= 1, playing]);
+  const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, power, atmosphere, paused: false } : null, [source, layers, municipality.id, emphasis, power, atmosphere]);
   useEffect(() => { if (scene) onScene(scene); }, [scene, onScene]);
   const notices = useMemo(() => areaNotices(scene?.exposure ?? null, scene?.roads ?? null, true), [scene]);
   return <section className="rehearsal-preview" aria-label="Municipality rehearsal preview">
@@ -60,6 +60,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
       <label className="analysis-field">Road restrictions to rehearse<select multiple size={4} value={ids} onChange={event => { setPlaying(false); setIds(Array.from(event.target.selectedOptions, option => option.value)); }}>{source?.features.map(feature => <option key={String(feature.id)} value={String(feature.properties.physical_segment_id)}>{String(feature.properties.name)}</option>)}</select></label>
       <label className="analysis-ack"><input type="checkbox" checked={emphasis} onChange={event => setEmphasis(event.target.checked)} />Show scenario emphasis</label>
       <label className="analysis-ack"><input type="checkbox" checked={atmosphere} onChange={event => setAtmosphere(event.target.checked)} />Include assumed snow and gust atmosphere</label>
+      <p className="muted-note">The atmosphere layer stays animated while enabled. Playback controls the road-disruption sequence; snow and gusts are exercise assumptions.</p>
       {stage === 3 && <div className="evidence-note"><p>This preview illustrates the selected restrictions. It does not calculate power outages, road-network accessibility or affected population. Those results require the corresponding backend study and validated inputs.</p></div>}
       <button className="area-link" disabled={!source} onClick={() => { if (source) onFrame(roadSampleBounds(source)); }}>Focus exercise roads →</button>
       <div className="section-label section-divider">POWER INFRASTRUCTURE CONTEXT</div>

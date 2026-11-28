@@ -65,7 +65,7 @@ export default function App() {
   const previewScene = preview?.cityId === previewCity?.id ? preview : null;
   const receivePreview = useCallback((scene: PreviewScene) => setPreview(scene), []);
   const framePreview = useCallback((bounds: [number, number, number, number]) => globe.current?.flyToArea(bounds), []);
-  const exerciseAtmosphere = useMemo(() => previewScene?.atmosphere ? { bounds: roadSampleBounds(previewScene.source), paused: previewScene.paused } : null, [previewScene]);
+  const exerciseAtmosphere = useMemo(() => previewScene?.atmosphere && previewCity ? { bounds: previewCity.bounds, paused: previewScene.paused } : null, [previewScene, previewCity]);
   const backend = useBackendEvidence(municipality, refresh);
   const availability = backend.availability;
   const [exerciseMap, setExerciseMap] = useState<{ scope: string; page: GeographicPage | null } | null>(null);
