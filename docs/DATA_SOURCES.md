@@ -564,3 +564,63 @@ Available read-only endpoints: `GET /api/v1/exposure/{status,summary,layers,time
 The complete backend suite passed **201 tests** (149 existing + 52 Phase 6). Coverage includes formula/bounds, invalid/missing inputs, zero versus unavailable, height-independent scoring, actual timestamp selection, physical uniqueness/mappings, ties/constant/all-zero distributions, fixed temporal classes, sensitivity, length conservation, provenance, API behavior, integrity and no-write reproducibility. All **37 registered local files** match SHA-256; **43 registry entries** retain real-source metadata or honest pending plans. Independent verification confirms every earlier registry record and local file remains unchanged, all four previews are inspected, and the identical rerun preserves manifest/report/output/preview bytes and timestamps. See `data/results/exposure_model_verification.json`.
 
 `preprocessing_ready=true`, `network_ready=true`, `exposure_ready=true`, `simulation_ready=false`. The [model specification](EXPOSURE_MODEL.md) documents the formula, engineering assumptions, fixed classes and limitations. Recommended next phase: explicitly approve transparent hypothetical physical-road disruption assumptions and before/after comparisons, separating simulated conditions from observations and accounting for network boundaries. Exposure classes must not be treated as calibrated failure probabilities. Stop after Phase 6 pending approval.
+
+## Phase 8: population accessibility under saved scenario assumptions
+
+The mandatory Phase 7 readiness gate passed **236 tests** before implementation. All **37 registered local files** match their SHA-256 checksums. The existing current-engine saved baseline `sim_0133cb3a45abb44392656faae9b3e14f` reconstructs its 183 original nodes and 368 directed edges from recorded sources without mutation, with one weak/strong component, 209 physical references and 33,306 reachable ordered distinct-node pairs. Scenario/simulation IDs, physical mappings, partitions, routing and defensive readiness are operational; no Phase 7 repair was needed.
+
+Current real-data population impact: `impact_99900a227a6ae80f507770c06e032dbc`. Inputs are resolved through the registry and saved simulation provenance, not hardcoded output versions. Population associations must match the saved network generation and recorded GHSL source hash. Saved connectivity is recomputed and compared before joining cells. Raw, preprocessing, network, exposure, simulation and population-source bytes remain unchanged; the registry remains byte-identical.
+
+| Primary full-cell category | Cells | Estimated population |
+|---|---:|---:|
+| Modelled accessibility retained | 320 | 2912.451371051371 |
+| Population unassociated | 35 | 122.60932140983641 |
+| Newly lost modelled accessibility | 0 | 0 |
+| Baseline accessibility unavailable | 0 | 0 |
+| Boundary-uncertain impact | 0 | 0 |
+| Other unavailable | 0 | 0 |
+| Total included | 355 | 3035.0606924612075 |
+
+Both associated/unassociated and exclusive-category conservation differences are **zero**, within absolute tolerance **1e-9 estimated people**. Original fractional counts and 355 stable native cell IDs/geometries are preserved. Zero-population cells remain counted. The separate area-weighted sensitivity total remains **2757.9847194246795**, with its own conserved category table; weighting assumes uniform within-cell distribution. Summary category percentages explicitly use the included population denominator of the relevant table, with null percentages for a zero total.
+
+This actual integration uses the existing no-disruption baseline and **no analytical reference nodes**. It therefore measures structural directed connectivity, not emergency-service access. No saved disruptive real-data exercise was present; none was manufactured to produce nonzero population impacts. Nonzero hypothetical fragmentation, directed-access loss, missing-node accounting, anchor behavior and boundary handling are covered by isolated synthetic fixtures only. A future explicit disruptive simulation can be analyzed through the same API without changing the method.
+
+The existing 250 m proximity associations are engineering assumptions and never verify real access. Optional explicit reference nodes are analytical anchors, not hospitals, shelters or rescue bases. Outbound and inbound directions are separate; `both` requires each direction independently. With anchors, complete loss of all reachable anchors in a requested direction is a newly lost result; partial anchor loss and nearest-reference route-distance changes are separate indicators. Without anchors, any reduction in directed reachable road-node sets is structural loss. Weak connectivity or largest-component membership does not establish emergency assistance.
+
+Boundary-uncertain newly lost results have potential boundary candidates in their scenario weak component. Every cell/component still retains external uncertainty even when no candidate exists. The 42 candidates are heuristic, not verified external connections. Categories describe hypothetical model consequences, not actual historically isolated residents or observed damage. No facility, demographic vulnerability, household, medical, resource, staffing or AI inference is implemented.
+
+### Outputs and frontend/evidence contract
+
+```text
+data/results/impact/impact_99900a227a6ae80f507770c06e032dbc/
+  request.json
+  result.json
+  summary.json
+  population_impact.geojson
+  components.json
+  evidence.json
+  population_impact_map.png
+  artifacts.json
+data/results/population_impact_verification.json
+```
+
+GeoJSON reuses original population polygons in EPSG:4326 and retains source IDs/year, native identity/inclusion/area-weighted counts, association details, baseline/scenario weak/strong component IDs, directional indicators, category reasons, uncertainty and evidence IDs. Original roads, scenario availability, study boundary and potential boundary nodes appear in the visually inspected real-data preview. No invented settlement/community boundaries or unavailable roads are shown. Component population totals are verified within separate weak/strong partitions; never add the two partitions together.
+
+Evidence provides stable per-cell/component/summary identifiers, simulation/impact IDs, Python-calculated quantities, geographic/node references, real-source checksums, explicit scenario assumptions, missing-association reasons and limitations. The future AI operator is not implemented. The [population impact specification](POPULATION_IMPACT_MODEL.md) documents the complete calculation and handover.
+
+Version fingerprints include normalized request/reference nodes/direction, model/helper code, saved simulation identity/result/manifest hashes and active population artifact identity/provenance. Staged outputs are validated before atomic directory publication. Identical requests preserve bytes/timestamps; failures publish no partial impact. Retrieval verifies all local artifact checksums. Like Phase 7, hypothetical/baseline impact results use per-generation checksum manifests rather than entering the real-source registry as observed impacts. All **43 existing registry records** and **37 registered local-file checksums** remain unchanged.
+
+APIs preserve earlier contracts and add `GET /api/v1/impact/status`, `POST /api/v1/impact`, `GET /api/v1/impact/{impact_id}`, `/summary`, `/layers`. Creation accepts only an existing simulation ID, `full_cell` estimation, optional analytical anchor IDs, direction and model version. Layer pagination defaults to 500, maximum 5000. Unknown well-formed IDs return 404; invalid requests/anchors/IDs 422; incompatible simulation engine 409; missing/corrupt/inconsistent sources or outputs 503. No absolute paths, arbitrary population payloads, data acquisition or new preprocessing/simulation runs occur through impact creation.
+
+Reproduce with:
+
+```sh
+conda run -n cutoff python -m scripts.build_population_impact sim_0133cb3a45abb44392656faae9b3e14f
+conda run -n cutoff python -m pytest backend/tests -v
+```
+
+The complete suite passes **263 tests** (236 existing + 27 Phase 8), covering conservation, fractional/zero/missing population, stable IDs, no double counting, associated/unassociated/missing-node handling, baseline equivalence, directional anchors, structural fragmentation, boundary uncertainty, area weighting, distances, provenance, actual GeoJSON, deterministic persistence, corruption/atomic-failure handling, API validation and source/graph immutability. Independent verification is recorded in `data/results/population_impact_verification.json`.
+
+Created: `backend/app/schemas/impact.py`, `backend/app/impact/population_impact.py`, `backend/app/services/impact_service.py`, `backend/app/geospatial/impact_previews.py`, `backend/app/api/routes/impact.py`, `backend/tests/test_impact.py`, `scripts/build_population_impact.py`, `docs/POPULATION_IMPACT_MODEL.md`. Updated: `AGENTS.md`, `README.md`, API router, this file and the simulation frontend-handover documentation. No prior code modules/artifact bytes, frontend files, dependency installations, downloads, commits or pushes are changed.
+
+`impact_ready=true` and dedicated `simulation_ready=true` mean numerical defensive-exercise capability only. Existing earlier dataset/network/exposure readiness semantics remain compatible. Phase 8 is complete for the available real baseline. A nonzero real-data impact demonstration requires an explicitly supplied disruptive simulation and is intentionally not fabricated. Recommended next step: separately approve Phase 9 evidence-grounded preparedness support, keeping Python responsible for every calculation and retaining all population, association, reference and boundary uncertainty. Stop after Phase 8.
