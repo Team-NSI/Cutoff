@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     scenario_dir: Path = Path("data/scenarios")
     results_dir: Path = Path("data/results")
     dataset_manifest_path: Path = Path("data/manifest.json")
+    preprocessing_config_path: Path = Path("data/scenarios/hannes_2025_preprocessing.config.json")
     default_study_region: str = "Pirkanmaa"
     initial_development_area: str = "Pirkkala"
     metric_crs: str = "EPSG:3067"
@@ -41,7 +42,7 @@ class Settings(BaseSettings):
         root = self.project_root.expanduser()
         self.project_root = (PROJECT_ROOT / root).resolve()
         for name in ("raw_data_dir", "processed_data_dir", "scenario_dir",
-                     "results_dir", "dataset_manifest_path"):
+                     "results_dir", "dataset_manifest_path", "preprocessing_config_path"):
             path = getattr(self, name).expanduser()
             setattr(self, name, (self.project_root / path).resolve())
         return self
