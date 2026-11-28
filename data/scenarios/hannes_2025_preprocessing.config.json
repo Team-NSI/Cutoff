@@ -1,0 +1,16 @@
+{
+  "scenario_id": "hannes_2025",
+  "metric_crs": "EPSG:3067",
+  "geojson_crs": "EPSG:4326",
+  "road_buffer_metres": 50,
+  "sensitivity_buffers_metres": [25, 50, 100],
+  "acquisition_margin_metres": 500,
+  "acquisition_extent_path": "data/scenarios/hannes_2025_raster_extent.config.json",
+  "output_dir": "data/processed/preprocessing",
+  "preview_dir": "data/results/previews/preprocessing",
+  "report_path": "data/results/preprocessing_report.json",
+  "zonal_pixel_policy": "pixel_centre",
+  "population_inclusion_policy": "full_cells_with_positive_area_intersection",
+  "compare_uniform_area_weighting": true,
+  "missing_data_policy": "null_no_imputation_no_zero_fill"
+}
