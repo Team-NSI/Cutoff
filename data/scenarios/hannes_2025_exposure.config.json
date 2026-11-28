@@ -1,0 +1,45 @@
+{
+  "model_id": "wind_vegetation_exposure",
+  "model_version": "1.0.0",
+  "scenario_id": "hannes_2025",
+  "station_id": "101118",
+  "event_start_utc": "2025-12-26T22:00:00Z",
+  "event_end_exclusive_utc": "2025-12-28T22:00:00Z",
+  "road_buffer_metres": 50,
+  "supported_buffer_metres": [
+    25,
+    50,
+    100
+  ],
+  "wind_reference_mps": 35.0,
+  "sensitivity_references_mps": [
+    25.0,
+    35.0,
+    45.0
+  ],
+  "tree_cover_statistic": "mean_valid_percentage",
+  "missing_data_policy": "required_missing_unavailable_optional_height_null",
+  "classification_policy": "fixed_peak_positive_tertiles_zero_separate",
+  "source_dataset_requirements": [
+    "osm_roads",
+    "tree_cover_density",
+    "fmi_weather",
+    "road_features",
+    "hannes_observations",
+    "hannes_weather_summary",
+    "preprocessing_report",
+    "baseline_network",
+    "physical_segment_mapping",
+    "network_model_report"
+  ],
+  "scientific_limitations": [
+    "Relative wind–vegetation exposure index, not a calibrated failure/tree-fall probability, closure or total storm hazard.",
+    "One contextual FMI station does not measure spatial road-level wind; historical observations are not forecasts.",
+    "Gust direction is unknown; ordinary wind direction is supporting context only.",
+    "TCD 2018, Luke 2023, OSM 2026 and weather 2025 combine different reference years.",
+    "Buffers and wind normalization references are configurable engineering assumptions, not validated failure thresholds.",
+    "Height is optional supporting evidence; missing height is never imputed or included in the primary score.",
+    "No observed road closures have been acquired for calibration. Geometry-derived physical references are not surveyed assets.",
+    "Small network extent, native pixel-centre samples and overlapping buffers limit interpretation; no affected population is calculated."
+  ]
+}
