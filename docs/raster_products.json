@@ -1,0 +1,53 @@
+{
+  "tree_cover_density": {
+    "dataset_id": "tree_cover_density",
+    "name": "Copernicus HRL Tree Cover Density 2018, 10 m, E50N43",
+    "version": "v020 (advertised tile identifier)",
+    "reference_year": 2018,
+    "provider": "Copernicus Land Monitoring Service / EEA; access copy hosted by FMI",
+    "source_url": "https://copernicus.data.lit.fmi.fi/land/eu_forestcover/fi/TCD_2018_010m_E50N43_03035_v020.tif",
+    "documentation_urls": [
+      "https://copernicus.data.lit.fmi.fi/land/index.html",
+      "https://land.copernicus.eu/en/technical-library/hrl-forest-2018/@@download/file",
+      "https://land.copernicus.eu/en/data-policy"
+    ],
+    "units": "%", "quantity": "Vertical projection of tree crowns onto the ground, percent per native cell",
+    "crs": "EPSG:3035", "resolution": 10,
+    "excluded_values": [254, 255], "minimum": 0, "maximum": 100,
+    "license": "Copernicus full, free and open data policy; source attribution and modification notice required",
+    "attribution": "Contains modified Copernicus Land Monitoring Service information 2018 / European Environment Agency; access copy: FMI",
+    "limitations": ["2018 baseline predates the 2025 storm by seven years; intervening tree-cover changes are not observed here.", "Native pixel values are estimates of crown cover, not tree height or storm damage.", "The FMI access copy has file-level NoData metadata in addition to the product's special codes."]
+  },
+  "ghsl_population": {
+    "dataset_id": "ghsl_population",
+    "name": "GHS-POP R2023A, epoch 2020, 100 m, V1_0, tile R2_C20",
+    "version": "R2023A V1_0",
+    "reference_year": 2020,
+    "provider": "European Commission, Joint Research Centre (JRC)",
+    "source_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R2_C20.zip",
+    "documentation_urls": [
+      "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+      "https://human-settlement.emergency.copernicus.eu/data/ghs_pop2023.json",
+      "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/copyright.txt"
+    ],
+    "units": "people/cell", "quantity": "Modelled residential population count per native 100 m cell; 2020 estimate, not a projection",
+    "crs": "ESRI:54009", "resolution": 100, "excluded_values": [-200], "minimum": 0,
+    "license": "CC-BY-4.0",
+    "attribution": "Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission JRC; doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE; geographically subsetted",
+    "limitations": ["Estimated residential population, not exact census counts, live locations or vulnerable-resident records.", "The 2020 epoch is a modelled estimate; 2025/2030 are projections and were not substituted.", "The 2020 baseline does not observe demographic changes through December 2025.", "Keep the native equal-area cell counts; no reprojection, density conversion or population impact calculation is performed."]
+  },
+  "luke_forest": {
+    "dataset_id": "luke_forest",
+    "name": "Luke MS-NFI Raster Maps 2023, stand mean height (keskipituus)",
+    "version": "MS-NFI 2023; keskipituus_vmi1x_1923.tif",
+    "reference_year": 2023,
+    "provider": "Natural Resources Institute Finland (Luke)",
+    "source_url": "https://www.nic.funet.fi/index/geodata/luke/vmi/2023/keskipituus_vmi1x_1923.tif",
+    "documentation_urls": ["https://kartta.luke.fi/README-2023.txt", "https://kartta.luke.fi/inspireatom/MVMI-2023.xml"],
+    "units": "dm", "quantity": "Modelled stand mean height; one stored unit is 1 decimetre (0.1 metre)",
+    "crs": "EPSG:3067", "resolution": 16, "excluded_values": [32766, 32767], "minimum": 0,
+    "license": "CC-BY-4.0",
+    "attribution": "©Natural Resources Institute Finland, 2023; The Multi-source National Forest Inventory Raster Maps of 2023; geographically subsetted",
+    "limitations": ["Stand-level modelled height is not individual tree height or an observed tree-fall distance.", "32766 denotes unavailable estimates; 32767 denotes excluded land/outside Finland, not zero height.", "Source README describes mixed underlying observation years; 2023 is the product reference year.", "Later exposure models must support missing height input without fabricating values."]
+  }
+}
