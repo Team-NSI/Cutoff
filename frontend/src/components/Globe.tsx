@@ -119,6 +119,13 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
           useBrowserRecommendedResolution: true,
         });
         viewer.current = v;
+        v.creditDisplay.addStaticCredit(new Credit('Municipality names and geographic bounds: Statistics Finland (2026), <a href="https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use" target="_blank" rel="noreferrer">CC BY 4.0</a>. Navigation extents only, not analytical coverage.', false));
+        const sourcesLink = v.creditDisplay.container.querySelector<HTMLElement>('.cesium-credit-expand-link');
+        if (sourcesLink) {
+          sourcesLink.textContent = 'Sources';
+          sourcesLink.setAttribute('aria-label', 'Map sources and attribution');
+          sourcesLink.title = 'Map sources and licences';
+        }
         v.resolutionScale = Math.min(1, 1.5 / window.devicePixelRatio);
         v.scene.globe.maximumScreenSpaceError = 2.5;
         v.scene.globe.tileCacheSize = 80;

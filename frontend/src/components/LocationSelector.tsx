@@ -22,7 +22,7 @@ export default function LocationSelector({ selected, scenarios, onSelect }: { se
   return <div className="location-selector">
     <button ref={trigger} className="region-button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><Search size={14} /><span>{selected?.name ?? 'Choose municipality'}</span><ChevronDown size={12} /></button>
     {open && <section className="location-menu panel" id={id} aria-label="Choose a city or municipality">
-      <div className="panel-heading"><h2>Explore Finland</h2><button className="icon-button" aria-label="Close location selector" onClick={() => setOpen(false)}><X size={16} /></button></div>
+      <div className="panel-heading"><h2>Choose municipality</h2><button className="icon-button" aria-label="Close location selector" onClick={() => setOpen(false)}><X size={16} /></button></div>
       <label className="location-search">City or municipality<input autoFocus type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search Finnish or Swedish name" /></label>
       <button className="location-option" onClick={() => choose(null)}>Finland overview</button>
       <div className="location-results" role="group" aria-label="Municipalities">
@@ -31,7 +31,6 @@ export default function LocationSelector({ selected, scenarios, onSelect }: { se
         {state === 'unavailable' && <p className="muted-note" role="status">The municipality list is unavailable. You can still explore the globe.</p>}
         {state === 'ready' && !results.length && <p className="muted-note" role="status">No matching municipality.</p>}
       </div>
-      <p className="panel-footnote">Navigation: Statistics Finland 2026 · <a href="https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use" target="_blank" rel="noreferrer">CC BY 4.0</a>. Choosing a place does not imply analytical coverage.</p>
     </section>}
   </div>;
 }
