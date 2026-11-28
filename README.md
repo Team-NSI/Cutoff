@@ -3,7 +3,7 @@
 Backend foundation for a space-enabled crisis preparedness and infrastructure resilience platform for the 12th CASSINI Hackathon.
 
 ## Current status
-Phase 6 adds an explainable wind–vegetation exposure index, fixed relative classifications, actual event time-series results and engineering sensitivity comparisons. It uses real historical FMI gusts and Copernicus tree-cover statistics across all 209 physical road references; optional Luke height remains supporting evidence with missing values null. Earlier preprocessing, the original keyed road topology, baseline routing and population associations are preserved. Outputs and geographical previews have source/config/code/output provenance. The index is not a failure probability or evidence of closures/damage. No disruptions, affected-population calculations or AI are implemented; `simulation_ready` remains false. Frontend development belongs to other team members. Application datasets are strictly real; synthetic fixtures exist only in isolated unit tests and are never labelled real.
+Phase 8 adds population accessibility estimates for saved Phase 7 defensive rehearsals, using real GHSL 2020 cells and existing node associations. Results conserve full-cell and separate area-weighted estimates, distinguish inbound/outbound access, preserve boundary uncertainty and provide versioned evidence/GeoJSON. With no reference nodes, comparisons describe structural directed connectivity only. Analytical anchors are not verified facilities. The current real no-disruption integration produces zero newly lost accessibility. Earlier preprocessing, network, exposure and simulation APIs remain compatible; no frontend files are changed. The dedicated simulation/impact status endpoints report readiness for model exercises, never operational safety or observed historical isolation.
 
 No separate project description, detailed architecture document, or implementation roadmap was present. This README and AGENTS.md document the supplied scope; missing detailed requirements have not been invented.
 
@@ -186,3 +186,27 @@ Read-only APIs:
 Feature/time-series pagination supports `offset` and `limit` (default 500, maximum 5000). Timestamp selection uses stored event observations only: malformed/naive timestamps return 422, unavailable/off-grid/outside-event timestamps 404. Unknown physical IDs return 404 and stale/missing artifacts 503. HTTP never builds, acquires or preprocesses data. `exposure_ready` is true only after successful output validation; `simulation_ready` remains false.
 
 See [EXPOSURE_MODEL.md](docs/EXPOSURE_MODEL.md) for the mathematical specification, fixed class policy, supporting-height semantics, reproducible commands, API contracts and scientific limitations, and [DATA_SOURCES.md](docs/DATA_SOURCES.md) for measured results and exact output paths. Stop after Phase 6 pending further approval.
+
+
+## Phase 8 population accessibility
+
+First verify Phase 7 operational readiness and existing saved simulation IDs. Use an existing simulation; do not derive unavailable roads automatically from exposure.
+
+```sh
+conda run -n cutoff python -m scripts.build_population_impact <existing-simulation-id>
+conda run -n cutoff python -m pytest backend/tests -v
+```
+
+The request accepts `simulation_id`, primary `estimation_method="full_cell"`, optional `reference_node_ids`, `accessibility_direction` (`outbound`, `inbound`, `both`) and `model_version="1.0.0"`. It accepts no user-supplied population counts. Full-cell estimates are primary; existing area-weighted estimates are a uniform-within-cell sensitivity. Each native cell remains in exactly one primary category; conservation uses an absolute tolerance of 1e-9 estimated people.
+
+Without analytical anchors, results compare directed reachable road-node sets, not emergency-service access. With explicit anchors, outbound travel and inbound access are evaluated separately. Anchors are ordinary analytical road nodes, not invented hospitals or shelters. All results retain unverified physical access and external connectivity. Boundary-uncertain modelled losses are separate from other modelled losses; neither proves historical isolation.
+
+- `GET /api/v1/impact/status`
+- `POST /api/v1/impact`
+- `GET /api/v1/impact/{impact_id}`
+- `GET /api/v1/impact/{impact_id}/summary`
+- `GET /api/v1/impact/{impact_id}/layers` (EPSG:4326; `offset=0`, `limit=500`, maximum 5000)
+
+Outputs live under `data/results/impact/<impact_id>/`: validated request/result/summary, original-cell GeoJSON, separate weak/strong component views, structured evidence, a real-data preview and a checksum manifest. Identical requests reuse immutable outputs. Hypothetical impact artifacts follow Phase 7 local manifests and never enter the real-source registry as observed impacts. Numerical calculations remain in Python; no AI or demographic/resource inference is implemented.
+
+See [POPULATION_IMPACT_MODEL.md](docs/POPULATION_IMPACT_MODEL.md) for definitions, category precedence, conservation, boundary assumptions, error codes and Phase 9 evidence handover; [SIMULATION_MODEL.md](docs/SIMULATION_MODEL.md) for the Phase 7 contract; and [DATA_SOURCES.md](docs/DATA_SOURCES.md) for actual verification/results. Stop after Phase 8 pending further approval.
