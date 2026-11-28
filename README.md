@@ -3,7 +3,7 @@
 Backend foundation for a space-enabled crisis preparedness and infrastructure resilience platform for the 12th CASSINI Hackathon.
 
 ## Current status
-Phase 4A adds real Copernicus Tree Cover Density (2018, 10 m), GHS-POP modelled residential population (2020, 100 m), and optional Luke stand mean height (2023, 16 m). All three native-grid subsets are acquired, registered and structurally/domain validated for the original study area plus actual roads and a documented 500 m acquisition margin. Tree cover/population have full valid study-cell coverage; Luke height is missing/excluded for about 86% of study cells. Existing road/weather acquisition, FastAPI settings, versioning, CORS, logging and health endpoints remain working. Health reports API liveness only. No hazard scoring, simulation, population-impact calculation, or AI is implemented; `simulation_ready` remains false. Frontend development belongs to other team members. Application datasets are strictly real; synthetic fixtures exist only in isolated unit tests and are never labelled real.
+Phase 5 adds a validated metric baseline network, directed distance routing, physical-segment mapping, topology/boundary diagnostics and population-to-node associations to the Phase 4B real-data preprocessing. It preserves 183 original nodes, all 368 keyed directed edges and 209 physical references. At the initial 250 m engineering threshold, 320 of 355 included GHSL cells associate by proximity; access remains unverified. Preprocessing retains tree-cover statistics and optional forest heights with null missing values. Outputs, reports and geographical previews have versioned source/config/code/output provenance. No hazard/exposure scores, closures, isolated-population calculations, simulation or AI are implemented; `simulation_ready` remains false. Frontend development belongs to other team members. Application datasets are strictly real; synthetic fixtures exist only in isolated unit tests and are never labelled real.
 
 No separate project description, detailed architecture document, or implementation roadmap was present. This README and AGENTS.md document the supplied scope; missing detailed requirements have not been invented.
 
@@ -31,11 +31,13 @@ conda run --no-capture-output -n cutoff python -m uvicorn backend.app.main:app -
 - Datasets: http://127.0.0.1:8000/api/v1/datasets
 - Dataset availability: http://127.0.0.1:8000/api/v1/datasets/status
 - Dataset metadata: http://127.0.0.1:8000/api/v1/datasets/osm_roads (unknown IDs return 404)
+- Preprocessing status: http://127.0.0.1:8000/api/v1/preprocessing/status
+- Actual preprocessing report: http://127.0.0.1:8000/api/v1/preprocessing/report
 
 Stop with Ctrl+C. Health responses contain `status`, `service`, `version`, and `environment`.
 
 ## Configuration
-Defaults work without a `.env` file. For local overrides, copy `.env.example` to `.env` at the repository root. All supported variables are listed in that template and use the `CUTOFF_` prefix. Process environment variables override the file. CORS origins use a JSON array and default to explicit localhost/loopback origins on ports 3000 and 5173. Credentials are disabled and allowed methods currently cover the GET-only API.
+Defaults work without a `.env` file. For local overrides, copy `.env.example` to `.env` at the repository root. All supported variables are listed in that template and use the `CUTOFF_` prefix. Process environment variables override the file. CORS origins use a JSON array and default to explicit localhost/loopback origins on ports 3000 and 5173. Credentials are disabled; allowed methods are GET and POST for baseline routing.
 
 Settings resolve paths independently of the working directory. A relative project root is anchored to the source repository; relative dataset paths are anchored to the configured project root. Absolute paths are also supported. Settings do not create directories or download files. The default `.env` location remains the source repository root even when the data project root is overridden.
 
@@ -56,7 +58,15 @@ Settings are cached per process; restart after changes. `CUTOFF_HOST` and `CUTOF
 - `backend/app/geospatial/raster_io.py`: bounded cached range reads, CRS-aware native-grid extraction, product semantics and masked statistics.
 - `backend/app/services/raster_acquisition.py`: shared real-raster acquisition, registration and engineering previews.
 - `docs/raster_products.json`: exact verified default product URLs, years, versions, units, licenses and special values.
-- `backend/app/simulation/`, `impact/`, `routing/`, `ai/`, `utils/`: reserved packages; responsibilities are described in AGENTS.md.
+- `backend/app/geospatial/{road_preprocessing,forest_features,population_preprocessing,weather_preprocessing}.py`: real-data feature preparation and descriptive statistics.
+- `backend/app/services/preprocessing_service.py`: verified-input orchestration, complete versioned generations, atomic registry publication, reproducible reruns and lightweight status.
+- `backend/app/schemas/preprocessing.py`: documented preprocessing assumptions and safe output configuration.
+- `data/scenarios/hannes_2025_preprocessing.config.json`: default 50 m buffer, all three sensitivity widths, population/missing-data rules and output directories.
+- `backend/app/simulation/network_{model,validation}.py`: baseline graph, topology, mapping, components and boundary diagnostics.
+- `backend/app/routing/baseline.py`: directed distance routing and nearest-node lookup.
+- `backend/app/impact/population_association.py`: cell associations, threshold sensitivities and population conservation.
+- `backend/app/services/network_service.py`, `schemas/network.py`, `api/routes/network.py`: offline publication, freshness and read-only baseline APIs.
+- `backend/app/ai/`, `utils/`: reserved packages; responsibilities are described in AGENTS.md.
 - `backend/tests/`: isolated configuration and HTTP tests without external services.
 - `data/raw/`: original data folders for FMI, Copernicus, GHSL, Luke, roads, power, and facilities.
 - `data/processed/`, `data/scenarios/`, `data/results/`: derived data, scenario inputs, and outputs.
@@ -107,4 +117,46 @@ Actual results: 183 road nodes, 368 directed edges, one weakly connected compone
 See [DATA_SOURCES.md](docs/DATA_SOURCES.md) for exact selected raster names/URLs, actual metadata/checksums, licensing, original-response provenance, reproducible commands and manual fallback instructions. Local raster imports use `--import-raster path/to/authentic_native_grid_subset.tif`; deliberately selected alternatives require complete verified `--product-metadata path/to/product.json`. Preview PNGs are under `data/results/previews/`; detailed measured metadata is in `data/results/raster_metadata_summary.json`. Original regional archives and unchanged provider byte ranges are preserved under raw storage; extracted GeoTIFFs are explicitly derived. Missing/special values never become zero. No global raster products were downloaded. Detailed project/scientific design documents are still unavailable.
 
 ## Proposed next phase (requires approval)
-Establish scientifically justified CRS-aware preprocessing, alignment and missing-data rules for the real inputs, including conservation of native population counts and sparse forest-height support. Hazard scoring and simulation require a later explicit approval. Phase 4A acquisition is complete; stop here until the next phase is approved.
+Review the Phase 5 baseline and exposure input contract, then explicitly authorize a scientifically documented exposure-index phase with sensitivity analysis. Hazard scoring and hypothetical simulation require later approval. Stop after Phase 5.
+
+## Offline preprocessing
+
+```sh
+conda run -n cutoff python -m scripts.preprocess_data
+# Explicit sensitivity choice for the main road layer; all three buffer layers remain available.
+conda run -n cutoff python -m scripts.preprocess_data --buffer 25
+conda run -n cutoff python -m scripts.preprocess_data --buffer 100
+```
+
+Defaults are in `data/scenarios/hannes_2025_preprocessing.config.json`; its location is configurable with `CUTOFF_PREPROCESSING_CONFIG_PATH`. The study area and 500 m acquisition margin remain unchanged. Buffer widths are engineering assumptions, not failure thresholds. Source checksums are verified before and after processing. Native forest pixel centres determine buffer inclusion. Only valid Luke values are converted from dm to m; missing/excluded values remain null and distinct.
+
+Population geometry is projected, while original native cell IDs/rows/columns and fractional people-per-cell estimates remain unchanged. Default selection uses full cells with positive study-area intersection; a separate area-weighted comparison explicitly assumes uniform within-cell population. Neither total is an isolated/affected population result. Weather stays separate from roads; circular statistics handle ordinary wind direction and gust direction remains unknown.
+
+Outputs are published under `data/processed/preprocessing/hannes_2025/<run_id>/{roads,population,weather}/` rather than overwriting acquired subsets. Road GeoPackage layers contain `nodes`, `directed_edges`, `physical_segments`, and `road_buffers`. Source/configuration/code fingerprints identify each complete generation. Identical valid reruns reuse existing output bytes; incomplete generations never become validated registry entries. Previews are under `data/results/previews/preprocessing/<run_id>/`. The latest report is `data/results/preprocessing_report.json`, with exact paths and checksums. Read-only API requests never trigger preprocessing and report stale/missing outputs instead of declaring them ready.
+
+See [DATA_SOURCES.md](docs/DATA_SOURCES.md) for Phase 4B policies, actual results, known limitations and the current output tree.
+
+## Phase 5 baseline network
+
+```sh
+conda run -n cutoff python -m scripts.build_network_model
+```
+
+This offline command resolves the active preprocessing generation through the registry, verifies source/output checksums and provenance, preserves the original keyed OSM MultiDiGraph, and publishes a separate metric baseline. No provider requests or new dependencies are needed. Configuration is in `data/scenarios/hannes_2025_network.config.json` (initial nearest-node threshold 250 m, boundary diagnostic band 100 m). These are engineering assumptions. The initial association threshold was chosen after inspecting the measured median 83.65 m and 90th percentile 249.34 m; the report also compares 100/250/500 m.
+
+Outputs are versioned under `data/processed/network/hannes_2025/<run_id>/`: `baseline.graphml`, `physical_segment_mapping.json`, `population_associations.gpkg`, `population_associations.geojson`, `baseline_components.json` and `run_report.json`. The current report is `data/results/network_model_report.json`; four actual-data previews are under `data/results/previews/network/<run_id>/`. Identical valid reruns verify artifacts and preserve their bytes, manifest and timestamps. Single-writer publication registers only complete validated generations.
+
+The actual baseline has 183 nodes, 368 keyed directed edges and 209 physical references, with one weak and one strong component. Routing uses metric geometry length, selects the correct parallel edge and returns its actual geometry. Population remains a fractional native-cell estimate, counted once per included cell. At 250 m, 320 cells associate and 35 remain unassociated; proximity does not verify access. External alternatives outside this small extract are missing, and boundary-adjacent nodes are only heuristic candidates.
+
+Read existing artifacts through:
+
+- `GET /api/v1/network/status`
+- `GET /api/v1/network/summary`
+- `GET /api/v1/network/nodes`
+- `GET /api/v1/network/edges`
+- `GET /api/v1/network/population-associations`
+- `POST /api/v1/network/route` with `{"origin":"<existing node ID>","destination":"<existing node ID>"}`
+
+Feature collections use EPSG:4326 and accept `offset` (default 0) and `limit` (default 500, maximum 5000). Route distance is in metres; no travel time is inferred. Unknown nodes return 404, unreachable directed destinations 409, malformed requests 422 and unavailable/stale artifacts 503. Same-node routes have distance zero, no edges and null geometry. Requests never build or acquire datasets. CORS permits GET and POST for configured origins, with no credentials. Status uses registry hashes plus file metadata for freshness; offline builds/integration checks rehash bytes.
+
+The [exposure-model contract](docs/EXPOSURE_MODEL.md) specifies future inputs and missing-data behavior without implementing scoring. Height remains optional and missing values remain null. No verified facilities, road closures, hazard scores, disruptions or affected/isolated population are provided. `simulation_ready` is false. Stop after Phase 5; further model development requires explicit approval.
