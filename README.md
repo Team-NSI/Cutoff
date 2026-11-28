@@ -3,9 +3,17 @@
 Backend foundation for a space-enabled crisis preparedness and infrastructure resilience platform for the 12th CASSINI Hackathon.
 
 ## Current status
-Phase 10 adds SafeHaven public-facility evidence, proximity associations and conditional baseline/scenario road routing. The explicitly approved LIPAS source yields ten selected municipal indoor facilities, eight associated and two retained unmatched. No facility has verified emergency designation, current opening/readiness or capacity. Galileo participation is unknown, OSNMA verification unavailable, and warning support is local exercise-preview JSON only, never satellite delivery. Earlier Phase 9 local deterministic advice and all earlier APIs/artifacts are preserved. Backend only, on backend; no frontend modifications or inference services. Overall Phase 10 readiness remains false where real evidence/hardware is absent.
+Final Phase 12 validation passed: **356 tests, 63 checksums, 104 actual offline loopback HTTP requests**. Start with the [demo runbook](docs/DEMO_RUNBOOK.md), [verified project facts](docs/FINAL_PROJECT_FACTS.md) and [final report](docs/PHASE12_REPORT.md). Backend baseline demo is ready; disruptive exercise, external emergency/Galileo/OSNMA/EWSS evidence and frontend rendering remain explicitly outstanding. Scope is frozen.
+
+Phase 13A now provides genuine Sentinel-1 Observed Radar Change for the approved 17→29 December pair: 356 passing tests, 63 verified registered files, two successful Process requests and an independent read-only satellite API. See [the actual Phase 13A report](docs/PHASE13A_REPORT.md) and [satellite frontend handover](docs/SENTINEL1_OBSERVATIONS.md). This is exploratory retrospective evidence; no damage/closure attribution or exposure-model change.
+
+Earlier Phase 11 established baseline backend integration and frontend handover on `backend` with 327 passing tests, 44 verified local-file checksums and 30 actual loopback HTTP workflow checks; the Phase 13A counts above describe the current state. `GET /api/v1/status` separates software, data, demo and operational capabilities. Start with [FRONTEND_INTEGRATION.md](docs/FRONTEND_INTEGRATION.md), the [API inventory](docs/API_INVENTORY.md) and [Phase 11 report](docs/PHASE11_REPORT.md). Frontend port 5173 is supported by existing CORS defaults. Frontend rendering remains unverified.
+
+Public facilities remain unverified as emergency destinations; readiness/capacity are unknown. Galileo receiver evidence, independent OSNMA verification and actual EWSS delivery remain unavailable. Warning previews are local Exercise JSON. No approved disruptive real-data exercise exists; baseline API readiness does not establish operational readiness.
 
 No separate project description, detailed architecture document, or implementation roadmap was present. This README and AGENTS.md document the supplied scope; missing detailed requirements have not been invented.
+
+The targeted [Phase 10B audit](docs/PHASE10B_REPORT.md) preserves this baseline readiness and all APIs. No receiver evidence or suitable approved official destination dataset was supplied; no external capability was promoted. See the [receiver evidence handover](docs/GNSS_EVIDENCE_HANDOVER.md) for practical next inputs.
 
 ## Existing environment
 Use the existing `cutoff` Conda environment with Python 3.12:
@@ -24,6 +32,7 @@ conda run --no-capture-output -n cutoff python -m uvicorn backend.app.main:app -
 ```
 
 - Health: http://127.0.0.1:8000/health
+- Capability status: http://127.0.0.1:8000/api/v1/status
 - Versioned health: http://127.0.0.1:8000/api/v1/health
 - Swagger: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
@@ -116,7 +125,7 @@ Actual results: 183 road nodes, 368 directed edges, one weakly connected compone
 
 See [DATA_SOURCES.md](docs/DATA_SOURCES.md) for exact selected raster names/URLs, actual metadata/checksums, licensing, original-response provenance, reproducible commands and manual fallback instructions. Local raster imports use `--import-raster path/to/authentic_native_grid_subset.tif`; deliberately selected alternatives require complete verified `--product-metadata path/to/product.json`. Preview PNGs are under `data/results/previews/`; detailed measured metadata is in `data/results/raster_metadata_summary.json`. Original regional archives and unchanged provider byte ranges are preserved under raw storage; extracted GeoTIFFs are explicitly derived. Missing/special values never become zero. No global raster products were downloaded. Detailed project/scientific design documents are still unavailable.
 
-## Proposed next phase (requires approval)
+## Historical scaffold plan (superseded; no new phase authorised)
 Review the Phase 6 exposure results and limitations, then explicitly authorize a specification for hypothetical physical-road disruption assumptions and baseline comparisons. Exposure classes are not calibrated failure probabilities. Stop after Phase 6.
 
 ## Offline preprocessing
