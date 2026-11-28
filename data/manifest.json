@@ -5686,6 +5686,1455 @@
       "representation": "derived",
       "required": false,
       "file_mtime_ns": 1795864529651225366
+    },
+    {
+      "dataset_id": "sentinel1_before_radar",
+      "name": "Sentinel-1A before UTM34 processed subset radar",
+      "provider": "Copernicus Data Space Ecosystem / Sentinel Hub",
+      "description": null,
+      "source_url": "https://sh.dataspace.copernicus.eu/process/v1",
+      "acquisition_method": "Explicit approved Process request, no retry",
+      "local_path": "data/raw/copernicus/sentinel1/utm34_pair_v1/before/scene.tif",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T12:25:32.331191Z",
+      "observation_start": "2025-12-17T04:41:58Z",
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:32634",
+      "spatial_resolution": "~10.88 m output spacing; nominal IW resolution 20 by 22 m",
+      "units": {
+        "VV": "gamma0 terrain linear power",
+        "VH": "gamma0 terrain linear power",
+        "dataMask": "unitless"
+      },
+      "file_size_bytes": 281151,
+      "sha256_checksum": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+      "license": "Copernicus Sentinel Data Legal Notice; https://dataspace.copernicus.eu/terms-and-conditions",
+      "attribution": "Contains modified Copernicus Sentinel data (2025), processed by CDSE Sentinel Hub",
+      "validation_errors": [],
+      "limitations": [
+        "Exploratory observation, not damage or road-closure evidence."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:25:32.339393Z",
+        "kind": "sentinel1_acquisition",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "band_identity_basis": "approved evalscript output ordering; raster structural validation",
+          "bands": [
+            "VV",
+            "VH",
+            "dataMask"
+          ],
+          "bounds": [
+            639846.350023443,
+            6816354.07581467,
+            642021.3448302263,
+            6818529.070618043
+          ],
+          "count": 3,
+          "crs": "EPSG:32634",
+          "dtypes": [
+            "float32",
+            "float32",
+            "float32"
+          ],
+          "height": 200,
+          "invalid_pixels": 6352,
+          "measurement_nonfinite_pixels": 5820,
+          "nodata": null,
+          "pixel_spacing_m": [
+            10.874974033916368,
+            10.874974016863852
+          ],
+          "study_area_pixels": 26522,
+          "study_area_valid_fraction": 0.9874066812457583,
+          "transform": [
+            10.874974033916368,
+            0.0,
+            639846.350023443,
+            0.0,
+            -10.874974016863852,
+            6818529.070618043,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "units": [
+            "LINEAR_POWER",
+            "LINEAR_POWER",
+            "DN"
+          ],
+          "valid_positive_finite_pixels": 33648,
+          "valid_study_area_pixels": 26188,
+          "width": 200
+        }
+      },
+      "provenance": {
+        "source_product_id": "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+        "sidecar": "data/raw/copernicus/sentinel1/utm34_pair_v1/before/metadata.json",
+        "request_sha256": "010ccd3cb946b7459b15db14e6b0164d6b47e0286afd4df75b70ac282f9d35c6"
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795868732329961732
+    },
+    {
+      "dataset_id": "sentinel1_before_metadata",
+      "name": "Sentinel-1A before UTM34 processed subset metadata",
+      "provider": "Copernicus Data Space Ecosystem / Sentinel Hub",
+      "description": null,
+      "source_url": "https://sh.dataspace.copernicus.eu/process/v1",
+      "acquisition_method": "Explicit approved Process request, no retry",
+      "local_path": "data/raw/copernicus/sentinel1/utm34_pair_v1/before/metadata.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T12:25:32.331191Z",
+      "observation_start": "2025-12-17T04:41:58Z",
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 51013,
+      "sha256_checksum": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+      "license": "Copernicus Sentinel Data Legal Notice; https://dataspace.copernicus.eu/terms-and-conditions",
+      "attribution": "Contains modified Copernicus Sentinel data (2025), processed by CDSE Sentinel Hub",
+      "validation_errors": [],
+      "limitations": [
+        "Exploratory observation, not damage or road-closure evidence."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:25:32.340117Z",
+        "kind": "sentinel1_acquisition",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "band_identity_basis": "approved evalscript output ordering; raster structural validation",
+          "bands": [
+            "VV",
+            "VH",
+            "dataMask"
+          ],
+          "bounds": [
+            639846.350023443,
+            6816354.07581467,
+            642021.3448302263,
+            6818529.070618043
+          ],
+          "count": 3,
+          "crs": "EPSG:32634",
+          "dtypes": [
+            "float32",
+            "float32",
+            "float32"
+          ],
+          "height": 200,
+          "invalid_pixels": 6352,
+          "measurement_nonfinite_pixels": 5820,
+          "nodata": null,
+          "pixel_spacing_m": [
+            10.874974033916368,
+            10.874974016863852
+          ],
+          "study_area_pixels": 26522,
+          "study_area_valid_fraction": 0.9874066812457583,
+          "transform": [
+            10.874974033916368,
+            0.0,
+            639846.350023443,
+            0.0,
+            -10.874974016863852,
+            6818529.070618043,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "units": [
+            "LINEAR_POWER",
+            "LINEAR_POWER",
+            "DN"
+          ],
+          "valid_positive_finite_pixels": 33648,
+          "valid_study_area_pixels": 26188,
+          "width": 200
+        }
+      },
+      "provenance": {
+        "source_product_id": "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+        "sidecar": "data/raw/copernicus/sentinel1/utm34_pair_v1/before/metadata.json",
+        "request_sha256": "010ccd3cb946b7459b15db14e6b0164d6b47e0286afd4df75b70ac282f9d35c6"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795868732333310802
+    },
+    {
+      "dataset_id": "sentinel1_before_response",
+      "name": "Sentinel-1A before UTM34 processed subset response",
+      "provider": "Copernicus Data Space Ecosystem / Sentinel Hub",
+      "description": null,
+      "source_url": "https://sh.dataspace.copernicus.eu/process/v1",
+      "acquisition_method": "Explicit approved Process request, no retry",
+      "local_path": "data/raw/copernicus/sentinel1/utm34_pair_v1/before/response.bin",
+      "file_format": "application/x-tar",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T12:25:32.331191Z",
+      "observation_start": "2025-12-17T04:41:58Z",
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 283136,
+      "sha256_checksum": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+      "license": "Copernicus Sentinel Data Legal Notice; https://dataspace.copernicus.eu/terms-and-conditions",
+      "attribution": "Contains modified Copernicus Sentinel data (2025), processed by CDSE Sentinel Hub",
+      "validation_errors": [],
+      "limitations": [
+        "Exploratory observation, not damage or road-closure evidence."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:25:32.340597Z",
+        "kind": "sentinel1_acquisition",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "band_identity_basis": "approved evalscript output ordering; raster structural validation",
+          "bands": [
+            "VV",
+            "VH",
+            "dataMask"
+          ],
+          "bounds": [
+            639846.350023443,
+            6816354.07581467,
+            642021.3448302263,
+            6818529.070618043
+          ],
+          "count": 3,
+          "crs": "EPSG:32634",
+          "dtypes": [
+            "float32",
+            "float32",
+            "float32"
+          ],
+          "height": 200,
+          "invalid_pixels": 6352,
+          "measurement_nonfinite_pixels": 5820,
+          "nodata": null,
+          "pixel_spacing_m": [
+            10.874974033916368,
+            10.874974016863852
+          ],
+          "study_area_pixels": 26522,
+          "study_area_valid_fraction": 0.9874066812457583,
+          "transform": [
+            10.874974033916368,
+            0.0,
+            639846.350023443,
+            0.0,
+            -10.874974016863852,
+            6818529.070618043,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "units": [
+            "LINEAR_POWER",
+            "LINEAR_POWER",
+            "DN"
+          ],
+          "valid_positive_finite_pixels": 33648,
+          "valid_study_area_pixels": 26188,
+          "width": 200
+        }
+      },
+      "provenance": {
+        "source_product_id": "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+        "sidecar": "data/raw/copernicus/sentinel1/utm34_pair_v1/before/metadata.json",
+        "request_sha256": "010ccd3cb946b7459b15db14e6b0164d6b47e0286afd4df75b70ac282f9d35c6"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795868732260179651
+    },
+    {
+      "dataset_id": "sentinel1_after_radar",
+      "name": "Sentinel-1A after UTM34 processed subset radar",
+      "provider": "Copernicus Data Space Ecosystem / Sentinel Hub",
+      "description": null,
+      "source_url": "https://sh.dataspace.copernicus.eu/process/v1",
+      "acquisition_method": "Explicit approved Process request, no retry",
+      "local_path": "data/raw/copernicus/sentinel1/utm34_pair_v1/after/scene.tif",
+      "file_format": "geotiff",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T12:25:33.277610Z",
+      "observation_start": "2025-12-29T04:41:56Z",
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:32634",
+      "spatial_resolution": "~10.88 m output spacing; nominal IW resolution 20 by 22 m",
+      "units": {
+        "VV": "gamma0 terrain linear power",
+        "VH": "gamma0 terrain linear power",
+        "dataMask": "unitless"
+      },
+      "file_size_bytes": 280072,
+      "sha256_checksum": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+      "license": "Copernicus Sentinel Data Legal Notice; https://dataspace.copernicus.eu/terms-and-conditions",
+      "attribution": "Contains modified Copernicus Sentinel data (2025), processed by CDSE Sentinel Hub",
+      "validation_errors": [],
+      "limitations": [
+        "Exploratory observation, not damage or road-closure evidence."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:25:33.288532Z",
+        "kind": "sentinel1_acquisition",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "band_identity_basis": "approved evalscript output ordering; raster structural validation",
+          "bands": [
+            "VV",
+            "VH",
+            "dataMask"
+          ],
+          "bounds": [
+            639846.350023443,
+            6816354.07581467,
+            642021.3448302263,
+            6818529.070618043
+          ],
+          "count": 3,
+          "crs": "EPSG:32634",
+          "dtypes": [
+            "float32",
+            "float32",
+            "float32"
+          ],
+          "height": 200,
+          "invalid_pixels": 6726,
+          "measurement_nonfinite_pixels": 5820,
+          "nodata": null,
+          "pixel_spacing_m": [
+            10.874974033916368,
+            10.874974016863852
+          ],
+          "study_area_pixels": 26522,
+          "study_area_valid_fraction": 0.9787346353970289,
+          "transform": [
+            10.874974033916368,
+            0.0,
+            639846.350023443,
+            0.0,
+            -10.874974016863852,
+            6818529.070618043,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "units": [
+            "LINEAR_POWER",
+            "LINEAR_POWER",
+            "DN"
+          ],
+          "valid_positive_finite_pixels": 33274,
+          "valid_study_area_pixels": 25958,
+          "width": 200
+        }
+      },
+      "provenance": {
+        "source_product_id": "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE",
+        "sidecar": "data/raw/copernicus/sentinel1/utm34_pair_v1/after/metadata.json",
+        "request_sha256": "69358c19a641033bb25bc5d1397293fee64b0db1be75a5e49db9bd1e76ac11f4"
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795868733276446244
+    },
+    {
+      "dataset_id": "sentinel1_after_metadata",
+      "name": "Sentinel-1A after UTM34 processed subset metadata",
+      "provider": "Copernicus Data Space Ecosystem / Sentinel Hub",
+      "description": null,
+      "source_url": "https://sh.dataspace.copernicus.eu/process/v1",
+      "acquisition_method": "Explicit approved Process request, no retry",
+      "local_path": "data/raw/copernicus/sentinel1/utm34_pair_v1/after/metadata.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T12:25:33.277610Z",
+      "observation_start": "2025-12-29T04:41:56Z",
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 51023,
+      "sha256_checksum": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+      "license": "Copernicus Sentinel Data Legal Notice; https://dataspace.copernicus.eu/terms-and-conditions",
+      "attribution": "Contains modified Copernicus Sentinel data (2025), processed by CDSE Sentinel Hub",
+      "validation_errors": [],
+      "limitations": [
+        "Exploratory observation, not damage or road-closure evidence."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:25:33.289309Z",
+        "kind": "sentinel1_acquisition",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "band_identity_basis": "approved evalscript output ordering; raster structural validation",
+          "bands": [
+            "VV",
+            "VH",
+            "dataMask"
+          ],
+          "bounds": [
+            639846.350023443,
+            6816354.07581467,
+            642021.3448302263,
+            6818529.070618043
+          ],
+          "count": 3,
+          "crs": "EPSG:32634",
+          "dtypes": [
+            "float32",
+            "float32",
+            "float32"
+          ],
+          "height": 200,
+          "invalid_pixels": 6726,
+          "measurement_nonfinite_pixels": 5820,
+          "nodata": null,
+          "pixel_spacing_m": [
+            10.874974033916368,
+            10.874974016863852
+          ],
+          "study_area_pixels": 26522,
+          "study_area_valid_fraction": 0.9787346353970289,
+          "transform": [
+            10.874974033916368,
+            0.0,
+            639846.350023443,
+            0.0,
+            -10.874974016863852,
+            6818529.070618043,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "units": [
+            "LINEAR_POWER",
+            "LINEAR_POWER",
+            "DN"
+          ],
+          "valid_positive_finite_pixels": 33274,
+          "valid_study_area_pixels": 25958,
+          "width": 200
+        }
+      },
+      "provenance": {
+        "source_product_id": "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE",
+        "sidecar": "data/raw/copernicus/sentinel1/utm34_pair_v1/after/metadata.json",
+        "request_sha256": "69358c19a641033bb25bc5d1397293fee64b0db1be75a5e49db9bd1e76ac11f4"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795868733281067516
+    },
+    {
+      "dataset_id": "sentinel1_after_response",
+      "name": "Sentinel-1A after UTM34 processed subset response",
+      "provider": "Copernicus Data Space Ecosystem / Sentinel Hub",
+      "description": null,
+      "source_url": "https://sh.dataspace.copernicus.eu/process/v1",
+      "acquisition_method": "Explicit approved Process request, no retry",
+      "local_path": "data/raw/copernicus/sentinel1/utm34_pair_v1/after/response.bin",
+      "file_format": "application/x-tar",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T12:25:33.277610Z",
+      "observation_start": "2025-12-29T04:41:56Z",
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 282112,
+      "sha256_checksum": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+      "license": "Copernicus Sentinel Data Legal Notice; https://dataspace.copernicus.eu/terms-and-conditions",
+      "attribution": "Contains modified Copernicus Sentinel data (2025), processed by CDSE Sentinel Hub",
+      "validation_errors": [],
+      "limitations": [
+        "Exploratory observation, not damage or road-closure evidence."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:25:33.289919Z",
+        "kind": "sentinel1_acquisition",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "band_identity_basis": "approved evalscript output ordering; raster structural validation",
+          "bands": [
+            "VV",
+            "VH",
+            "dataMask"
+          ],
+          "bounds": [
+            639846.350023443,
+            6816354.07581467,
+            642021.3448302263,
+            6818529.070618043
+          ],
+          "count": 3,
+          "crs": "EPSG:32634",
+          "dtypes": [
+            "float32",
+            "float32",
+            "float32"
+          ],
+          "height": 200,
+          "invalid_pixels": 6726,
+          "measurement_nonfinite_pixels": 5820,
+          "nodata": null,
+          "pixel_spacing_m": [
+            10.874974033916368,
+            10.874974016863852
+          ],
+          "study_area_pixels": 26522,
+          "study_area_valid_fraction": 0.9787346353970289,
+          "transform": [
+            10.874974033916368,
+            0.0,
+            639846.350023443,
+            0.0,
+            -10.874974016863852,
+            6818529.070618043,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "units": [
+            "LINEAR_POWER",
+            "LINEAR_POWER",
+            "DN"
+          ],
+          "valid_positive_finite_pixels": 33274,
+          "valid_study_area_pixels": 25958,
+          "width": 200
+        }
+      },
+      "provenance": {
+        "source_product_id": "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE",
+        "sidecar": "data/raw/copernicus/sentinel1/utm34_pair_v1/after/metadata.json",
+        "request_sha256": "69358c19a641033bb25bc5d1397293fee64b0db1be75a5e49db9bd1e76ac11f4"
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795868733226805953
+    },
+    {
+      "dataset_id": "sentinel1_analysis_report",
+      "name": "Sentinel-1 exploratory summary.json",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/sentinel1/1d512d8d7ef4a13c62c741f1/summary.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 16790,
+      "sha256_checksum": "62c82eba0eb4da4349df5951e352e3e5abf844c92b570c1c91081f3ac2a1abda",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.556254Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869104548720191
+    },
+    {
+      "dataset_id": "sentinel1_change",
+      "name": "Sentinel-1 exploratory change.tif",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/sentinel1/1d512d8d7ef4a13c62c741f1/change.tif",
+      "file_format": "tif",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:3067",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 304910,
+      "sha256_checksum": "c4d9fe632f8b610608808169acf2c31b81f2fe404caecb5c8f22cecb7fd4189a",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.556776Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869103468427817
+    },
+    {
+      "dataset_id": "sentinel1_road_observations",
+      "name": "Sentinel-1 exploratory road_observations.geojson",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/sentinel1/1d512d8d7ef4a13c62c741f1/road_observations.geojson",
+      "file_format": "geojson",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:4326",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 1024228,
+      "sha256_checksum": "87f9bbda3e4e2bc2d15ca824704e19001da29ff0ed37c19144ef83dcad813a6f",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.557947Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869103681461812
+    },
+    {
+      "dataset_id": "sentinel1_overlap",
+      "name": "Sentinel-1 exploratory overlap.tif",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/sentinel1/1d512d8d7ef4a13c62c741f1/overlap.tif",
+      "file_format": "tif",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:3067",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 4028,
+      "sha256_checksum": "95b0e1d5cb28943cf2cec3d6a9942a21bb581ebba018400f1241fb26a00fc90e",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.558885Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869103470304351
+    },
+    {
+      "dataset_id": "sentinel1_before_aligned",
+      "name": "Sentinel-1 exploratory before_aligned.tif",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/sentinel1/1d512d8d7ef4a13c62c741f1/before_aligned.tif",
+      "file_format": "tif",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:3067",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 257220,
+      "sha256_checksum": "069ed2a2ad190347f31c04c05d09e5450164847b8da5ec357c9a418a12ced0ce",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.559274Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869103449531228
+    },
+    {
+      "dataset_id": "sentinel1_after_aligned",
+      "name": "Sentinel-1 exploratory after_aligned.tif",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/sentinel1/1d512d8d7ef4a13c62c741f1/after_aligned.tif",
+      "file_format": "tif",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:3067",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 255396,
+      "sha256_checksum": "8c50cf8a1fb5790e18ff98e76a6d53bbf298c0bc67cd68cbb6a22a657d032f74",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.559830Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869103462846590
+    },
+    {
+      "dataset_id": "sentinel1_before_vh",
+      "name": "Sentinel-1 exploratory before_vh.png",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/results/sentinel1/1d512d8d7ef4a13c62c741f1/before_vh.png",
+      "file_format": "png",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 306448,
+      "sha256_checksum": "3c9887720e1a5b5a7663d9c391d43d4abb0f379465ad2562f3a5227bf1164ff5",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.560441Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869104158820551
+    },
+    {
+      "dataset_id": "sentinel1_delta_vh",
+      "name": "Sentinel-1 exploratory delta_vh.png",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/results/sentinel1/1d512d8d7ef4a13c62c741f1/delta_vh.png",
+      "file_format": "png",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 172041,
+      "sha256_checksum": "3dcd510c88a353199ae83a171fd029d04d7187574880565ae1e1dc459971c13d",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.561063Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869104398764019
+    },
+    {
+      "dataset_id": "sentinel1_after_vv",
+      "name": "Sentinel-1 exploratory after_vv.png",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/results/sentinel1/1d512d8d7ef4a13c62c741f1/after_vv.png",
+      "file_format": "png",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 106513,
+      "sha256_checksum": "cad1cbc4712ebf59b5b9ee4f617d391227c7614b399d1d6e79761566c872e147",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.561499Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869103917979961
+    },
+    {
+      "dataset_id": "sentinel1_after_vh",
+      "name": "Sentinel-1 exploratory after_vh.png",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/results/sentinel1/1d512d8d7ef4a13c62c741f1/after_vh.png",
+      "file_format": "png",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 319408,
+      "sha256_checksum": "6326a56977ba7d5e5e4bc51f82753ddc8e6cce3de5229a21e9f7c5ee24e95f31",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.561988Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869104293072080
+    },
+    {
+      "dataset_id": "sentinel1_valid_overlap",
+      "name": "Sentinel-1 exploratory valid_overlap.png",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/results/sentinel1/1d512d8d7ef4a13c62c741f1/valid_overlap.png",
+      "file_format": "png",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 48013,
+      "sha256_checksum": "ae1e3b645fb6a76109364cc75cc771ee1638f4b93fd0b4d560c044becd154a80",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.562508Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869104501907343
+    },
+    {
+      "dataset_id": "sentinel1_before_vv",
+      "name": "Sentinel-1 exploratory before_vv.png",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/results/sentinel1/1d512d8d7ef4a13c62c741f1/before_vv.png",
+      "file_format": "png",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 104884,
+      "sha256_checksum": "80f4573bb16e199a38fc252c186603dbaa150e03e3d421f16113860be66e6e5d",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.562858Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869103820890404
+    },
+    {
+      "dataset_id": "sentinel1_delta_vv",
+      "name": "Sentinel-1 exploratory delta_vv.png",
+      "provider": "CutOff Rehearse derived from Copernicus Sentinel data",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/results/sentinel1/1d512d8d7ef4a13c62c741f1/delta_vv.png",
+      "file_format": "png",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": null,
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 172182,
+      "sha256_checksum": "2a9c758be51a0564a40a81a23439c0e47699c0e9538cf1c22b3ea107c0951753",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "attribution": "Contains modified Copernicus Sentinel data (2025)",
+      "validation_errors": [],
+      "limitations": [
+        "Sentinel-1 Observed Radar Change: exploratory observations, not confirmed storm damage or historical road closures.",
+        "17 to 29 December 2025 changes cannot be attributed uniquely to Storm Hannes; matching geometry does not establish causation.",
+        "Snow, moisture, freeze-thaw, vegetation, surface properties, incidence geometry and speckle can change radar intensity.",
+        "GRD intensity is not SLC interferometric coherence or evidence of individual fallen trees or damaged roads.",
+        "10 m analytical spacing and ~10.875 m retrieval spacing are not native resolution; nominal IW resolution is about 20 by 22 m.",
+        "Post-event imagery is retrospective evidence only; it is excluded from exposure and pre-event preparedness inputs.",
+        "No verified historical road-closure dataset exists. Existing wind–vegetation exposure is an uncalibrated relative indicator."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T12:31:44.563284Z",
+        "kind": "sentinel1_exploratory_analysis",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "run_id": "1d512d8d7ef4a13c62c741f1"
+        }
+      },
+      "provenance": {
+        "run_id": "1d512d8d7ef4a13c62c741f1",
+        "source_checksums": {
+          "sentinel1_before_radar": "888cc8bb705d6b3d808e7d496066d9d20069fa29cd57a99fa22f45e2a2d3d4a9",
+          "sentinel1_before_metadata": "f83314576d34a9f47d0e759f79e46c0a9be9383833ef158a17c7cb9fca8a1f05",
+          "sentinel1_before_response": "4db0bc936105cd8aa29b079916220e600678a1fa76eb56f0dbb0f5a1d848b88d",
+          "sentinel1_after_radar": "9d4a5a56a8ed24c0e2bbc8a9a13eab363f5993ac212cde9a51cfb1ffe1edd37c",
+          "sentinel1_after_metadata": "5acb0222306104fa252f0c45c16b933a29ae2f4b65eb8e0629f1c6f19a7790e1",
+          "sentinel1_after_response": "704aa4d95d3f585c5fe9ac1a0b1afe5211e22e2746cbd364b8f6cc5fa9fe6a2e",
+          "road_features": "acc07ff5551bf50ec6911628a4ba53cf3dee93ff4505aea0caeb0249ada92152",
+          "physical_segment_mapping": "04c7aaedb86948ec3b9aac8faa2ae8c1d7b4353a1d1a2813f089eed66911b860",
+          "road_exposure": "d7329e65b8bf341ea830a9cb23c70f4e0f36db0495510b53a532dc954188dad0"
+        },
+        "acquisition_ids": [
+          "S1A_IW_GRDH_1SDV_20251217T044158_20251217T044223_062350_07CF10_7874_COG.SAFE",
+          "S1A_IW_GRDH_1SDV_20251229T044156_20251229T044221_062525_07D5DB_0D84_COG.SAFE"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795869104025284935
     }
   ]
 }
