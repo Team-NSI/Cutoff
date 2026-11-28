@@ -108,6 +108,23 @@ def validate(settings=None):
 
 
 def main():
-    result=validate();print(json.dumps(result,indent=2,allow_nan=False))
+    result=validate()
+    settings=Settings(_env_file=None)
+    service=DatasetService(settings)
+    if service.get('galileo_analysis_report') is not None:
+        from backend.app.services.galileo_analysis_service import report as galileo_report
+        from backend.app.geospatial.galileo_navigation import archive_navigation,parse_rinex,analyse
+        from datetime import datetime
+        galileo=galileo_report(settings);epochs=0
+        for dataset in galileo['datasets']:
+            raw,_,_=archive_navigation(service.resolve_path(dataset['archive_path']))
+            records=parse_rinex(raw);saved=galileo['analyses'][dataset['dataset_id']]
+            assert len(records)==dataset['record_count']
+            recomputed=analyse(records,datetime.fromisoformat(saved['start_utc'].replace('Z','+00:00')),
+                datetime.fromisoformat(saved['end_utc'].replace('Z','+00:00')),saved['observer'],saved['elevation_mask_deg'],saved['step_seconds'])
+            close(saved,recomputed);epochs+=len(saved['epochs'])
+        result.update(galileo_run_id=galileo['run_id'],galileo_recomputed_epochs=epochs,
+                      galileo_independent_full_orbit_validation=False)
+    print(json.dumps(result,indent=2,allow_nan=False))
 
 if __name__=='__main__':main()
