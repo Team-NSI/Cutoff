@@ -219,7 +219,7 @@ export default function App() {
       <footer className="map-footer"><span><i /> {location} <span className="divider">/</span> {imagery ? 'IMAGERY' : 'ELLIPSOID'}</span><button onClick={() => setHelp(true)}><Keyboard size={14} /> Map guide</button><span>NSI / CASSINI</span></footer>
     </div>}
 
-    {phase === 'flight' && <div className="flight-label"><span className="eyebrow">A CLOSER PERSPECTIVE</span><span>Earth / Europe / Finland</span><button onClick={() => enter(true)}>Finish flight <ChevronRight size={14} /></button></div>}
+    {phase === 'flight' && <div className="flight-label"><span>Earth / Europe / Finland</span></div>}
     {renderError && <div role="alert" className="render-error"><Globe2 size={24} /><h2>Earth could not be displayed</h2><p>{renderError}</p><button className="primary" onClick={() => window.location.reload()}>Reload</button>{!workspace && <button className="text-button" onClick={() => enter(true)}>Open evidence workspace</button>}</div>}
     {notice && <div className="toast" role="status">{notice}<button className="icon-button" onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
     {filmOpen && <StormVideoDialog onClose={() => setFilmOpen(false)} returnFocusRef={filmTrigger} />}
