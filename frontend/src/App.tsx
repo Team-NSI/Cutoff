@@ -11,7 +11,7 @@ import { stationLocation, treePercentage, type GeographicPage, type OverlayId, t
 import type { OverlayControls, OverlaySelection } from './geospatial/OverlayManager';
 import { useBackendEvidence } from './api/useBackendEvidence';
 import type { Municipality, Scenario } from './api/analysis';
-import { configuredIonToken } from './geospatial/mapProviders';
+import { activeIonToken } from './geospatial/mapProviders';
 import { higherExposurePage } from './api/vulnerability';
 import LocationSelector from './components/LocationSelector';
 import ScenarioOverview, { type InformationPerspective } from './components/ScenarioOverview';
@@ -79,7 +79,7 @@ export default function App() {
   const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
   const [notice, setNotice] = useState('');
   const guideRef = useRef<HTMLElement>(null);
-  const ionEnabled = Boolean(configuredIonToken(import.meta.env));
+  const ionEnabled = Boolean(activeIonToken());
   const workspace = phase !== 'intro';
   const dataset = availability?.datasets.find(d => d.dataset_id === selected);
   const realDatasets = availability?.datasets.filter(d => d.data_category === 'real') ?? [];

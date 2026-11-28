@@ -6,7 +6,7 @@ import {
 } from 'cesium';
 import { useState } from 'react';
 import { BasemapManager } from '../geospatial/BasemapManager';
-import { configuredIonToken, PUBLIC_TERRAIN_URL } from '../geospatial/mapProviders';
+import { activeIonToken, PUBLIC_TERRAIN_URL } from '../geospatial/mapProviders';
 import { WeatherRasterManager, type WeatherRaster, type WeatherRasterStatus } from '../geospatial/WeatherRasterManager';
 import { AtmosphereIllustration, atmosphereStyle, type ExerciseAtmosphere } from '../geospatial/AtmosphereIllustration';
 import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
@@ -115,7 +115,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const init = async () => {
       try {
         // Open-source-only mode makes no ion requests. Keep provider credits and an engine text credit.
-        if (!configuredIonToken(import.meta.env)) CreditDisplay.cesiumCredit = new Credit('<a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noreferrer">CesiumJS</a>', true);
+        if (!activeIonToken()) CreditDisplay.cesiumCredit = new Credit('<a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noreferrer">CesiumJS</a>', true);
         v = new Viewer(container.current!, {
           baseLayer: false, baseLayerPicker: false, geocoder: false,
           animation: false, timeline: false, homeButton: false,
@@ -183,7 +183,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         basemap.current.setMode(callbacks.current.mode, callbacks.current.imagery);
         setInitialized(true);
         callbacks.current.onReady();
-        void basemap.current.loadSatellite(configuredIonToken(import.meta.env));
+        void basemap.current.loadSatellite(activeIonToken());
         let last = performance.now();
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const tick = (now: number) => {
@@ -230,7 +230,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       id: 'study-centre', name: `${area.development_area} · configured study centre`,
       position: Cartesian3.fromDegrees(area.centre_longitude, area.centre_latitude),
       billboard: { image: '/markers/municipality-pin.svg', width: 30, height: 39, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND },
-      label: { text: area.development_area.toUpperCase(), font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -22), disableDepthTestDistance: Infinity },
+      label: { text: area.development_area.toUpperCase(), font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -48), disableDepthTestDistance: Infinity },
       show: !props.intro && v.camera.positionCartographic.height < 3500000,
     });
     v.scene.requestRender();
@@ -248,7 +248,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         id: 'municipality-centre', name: `${m.name} · municipality navigation marker`,
         position: Cartesian3.fromDegrees((w + e) / 2, (s + n) / 2),
         billboard: { image: '/markers/municipality-pin.svg', width: 34, height: 44, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND },
-        label: { text: `${m.name.toUpperCase()} · MUNICIPALITY`, font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -25), disableDepthTestDistance: Infinity },
+        label: { text: `${m.name.toUpperCase()} · MUNICIPALITY`, font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -54), disableDepthTestDistance: Infinity },
         show: !props.intro && v.camera.positionCartographic.height < 3500000,
       });
     }
@@ -288,7 +288,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       v.terrainProvider = new EllipsoidTerrainProvider();
       v.scene.requestRender();
     } else {
-      const providerRequest = configuredIonToken(import.meta.env) ? createWorldTerrainAsync() : ArcGISTiledElevationTerrainProvider.fromUrl(PUBLIC_TERRAIN_URL);
+      const providerRequest = activeIonToken() ? createWorldTerrainAsync() : ArcGISTiledElevationTerrainProvider.fromUrl(PUBLIC_TERRAIN_URL);
       void providerRequest.then(provider => {
         if (cancelled || v.isDestroyed()) return;
         v.terrainProvider = provider;
