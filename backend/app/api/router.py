@@ -19,3 +19,6 @@ router.include_router(exposure_router)
 
 from backend.app.api.routes.simulations import router as simulations_router
 router.include_router(simulations_router)
+
+from backend.app.api.routes.impact import router as impact_router
+router.include_router(impact_router)
