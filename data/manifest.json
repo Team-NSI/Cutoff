@@ -5131,6 +5131,561 @@
       "representation": "derived",
       "required": false,
       "file_mtime_ns": 1795858223569001593
+    },
+    {
+      "dataset_id": "lipas_facility_raw",
+      "name": "Lipas facility raw",
+      "provider": "LIPAS / University of Jyväskylä",
+      "description": "Public sports facility listings; no emergency designation/readiness/capacity inferred.",
+      "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+      "acquisition_method": "User-approved bounded LIPAS GET; local conservative normalization",
+      "local_path": "data/raw/facilities/lipas/pirkkala_1500m_page_1.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T11:08:44.960368Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 21560,
+      "sha256_checksum": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+      "license": "CC BY 4.0",
+      "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+      "validation_errors": [],
+      "limitations": [
+        "Published public facility existence/type/location only; no emergency role or current availability.",
+        "Published lastModified lacks an offset and is preserved verbatim rather than assigned a timezone."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T11:11:22.257499Z",
+        "kind": "public_facility_source",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "raw_records": 82,
+          "selected_records": 10,
+          "source_checksum_verified": true
+        }
+      },
+      "provenance": {
+        "raw_sha256": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+        "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+        "source_reference_date": null,
+        "selection_report": "data/processed/facilities/sources/6be0c1fb15e2ed2c322ee911/selection.json",
+        "selection_generation": "6be0c1fb15e2ed2c322ee911",
+        "approval": "Explicit user approval in Phase 10 for 1.5 km query, maximum 2 MB",
+        "missing_fields": [
+          "official_emergency_designation",
+          "current_opening",
+          "readiness",
+          "capacity",
+          "lastModified_timezone"
+        ]
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795864124960650953
+    },
+    {
+      "dataset_id": "lipas_facility_request_metadata",
+      "name": "Lipas facility request metadata",
+      "provider": "LIPAS / University of Jyväskylä",
+      "description": "Public sports facility listings; no emergency designation/readiness/capacity inferred.",
+      "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+      "acquisition_method": "User-approved bounded LIPAS GET; local conservative normalization",
+      "local_path": "data/raw/facilities/lipas/pirkkala_1500m_page_1.source.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T11:08:44.960368Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 608,
+      "sha256_checksum": "54579dc3f65d1b487a2737515cc348a8e185d17b6c1154985d5ec8c8bd53335c",
+      "license": "CC BY 4.0",
+      "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+      "validation_errors": [],
+      "limitations": [
+        "Published public facility existence/type/location only; no emergency role or current availability.",
+        "Published lastModified lacks an offset and is preserved verbatim rather than assigned a timezone."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T11:11:22.257499Z",
+        "kind": "public_facility_source",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "raw_records": 82,
+          "selected_records": 10,
+          "source_checksum_verified": true
+        }
+      },
+      "provenance": {
+        "raw_sha256": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+        "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+        "source_reference_date": null,
+        "selection_report": "data/processed/facilities/sources/6be0c1fb15e2ed2c322ee911/selection.json",
+        "selection_generation": "6be0c1fb15e2ed2c322ee911",
+        "approval": "Explicit user approval in Phase 10 for 1.5 km query, maximum 2 MB",
+        "missing_fields": [
+          "official_emergency_designation",
+          "current_opening",
+          "readiness",
+          "capacity",
+          "lastModified_timezone"
+        ]
+      },
+      "representation": "source",
+      "required": false,
+      "file_mtime_ns": 1795864124961071245
+    },
+    {
+      "dataset_id": "safehaven_facility_source",
+      "name": "Safehaven facility source",
+      "provider": "LIPAS / University of Jyväskylä",
+      "description": "Public sports facility listings; no emergency designation/readiness/capacity inferred.",
+      "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+      "acquisition_method": "User-approved bounded LIPAS GET; local conservative normalization",
+      "local_path": "data/processed/facilities/sources/9de96b18b17bd199fe13ac99/facilities.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T11:08:44.960368Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:4326",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 32635,
+      "sha256_checksum": "fcfb604758201cb050ca72e2090b982bcca1c6044b7bdb2a9eab44335122c26e",
+      "license": "CC BY 4.0",
+      "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+      "validation_errors": [],
+      "limitations": [
+        "Published public facility existence/type/location only; no emergency role or current availability.",
+        "Published lastModified lacks an offset and is preserved verbatim rather than assigned a timezone."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T11:12:45.769565Z",
+        "kind": "public_facility_source",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "raw_records": 82,
+          "selected_records": 10,
+          "source_checksum_verified": true
+        }
+      },
+      "provenance": {
+        "raw_sha256": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+        "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+        "source_reference_date": null,
+        "selection_report": "data/processed/facilities/sources/9de96b18b17bd199fe13ac99/selection.json",
+        "selection_generation": "9de96b18b17bd199fe13ac99",
+        "approval": "Explicit user approval in Phase 10 for 1.5 km query, maximum 2 MB",
+        "missing_fields": [
+          "official_emergency_designation",
+          "current_opening",
+          "readiness",
+          "capacity",
+          "lastModified_timezone"
+        ]
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795864365768548400
+    },
+    {
+      "dataset_id": "safehaven_facilities",
+      "name": "Safehaven facilities",
+      "provider": "CutOff Rehearse public source derivation",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/facilities/hannes_2025/279a6d479f28c7845bd72c66/facilities.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T11:15:29.651685Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 32635,
+      "sha256_checksum": "fcfb604758201cb050ca72e2090b982bcca1c6044b7bdb2a9eab44335122c26e",
+      "license": "CC BY 4.0",
+      "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+      "validation_errors": [],
+      "limitations": [
+        "Public facility existence/type does not establish emergency designation, opening, readiness, capacity or available space.",
+        "Nearest-node proximity does not verify physical entrance, pedestrian access, vehicle access or usable connecting paths.",
+        "The imported source graph travel filter is unknown; routes use existing directed road topology, not verified walking routes or travel permissions.",
+        "Modelled route availability under exercise assumptions is not guaranteed safe passage or operational evacuation guidance; no travel times are inferred.",
+        "External connections beyond the small network are unverified. No modelled route does not prove real-world inaccessibility.",
+        "Galileo participation requires genuine supported receiver evidence. Coordinates/browser geolocation alone establish neither Galileo nor OSNMA authentication.",
+        "No backend OSNMA cryptographic verification or satellite warning delivery is implemented. Exercise previews are not official alerts.",
+        "Local processing does not by itself establish GDPR compliance; no citizen coordinate history or new location telemetry is collected."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T11:15:29.651685Z",
+        "kind": "public_facility_association",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "valid": true,
+          "unique_source_ids": true,
+          "coordinates_valid": true,
+          "unmatched_preserved": true,
+          "no_emergency_readiness_inferred": true,
+          "metric_associations": true
+        }
+      },
+      "provenance": {
+        "run_id": "279a6d479f28c7845bd72c66",
+        "identity": {
+          "model_version": "1.0.0",
+          "code": {
+            "backend/app/schemas/safehaven.py": "caca5210d3d0f65229d02b37b69c1e6625f092fd0c28e40f3e6ada21ba4dda5c",
+            "backend/app/safehaven/facility_model.py": "ed95908de611c48bf7efdcadbf4a0590b6554741c403a505ffa90a18b7edac75",
+            "backend/app/services/safehaven_service.py": "acceed8c32088c6a45d8a64cee86c9a5c5f585834d7a7bf94ad31eb650d6ad49"
+          },
+          "source_checksum": "fcfb604758201cb050ca72e2090b982bcca1c6044b7bdb2a9eab44335122c26e",
+          "source_dataset_id": "safehaven_facility_source",
+          "network_checksum": "4463211900f7a1491a6c25231f0d69f07693b4efa38e28fce29a762b38b24eed",
+          "network_run_id": "7fa34963f82a12482d8ab912",
+          "boundary_report_checksum": "5cf265ffabf18f9f1b2e02cf7c35283eb8e9cf2ba2ef8691e012853b023c39d5",
+          "maximum_distance_m": 250
+        },
+        "source_metadata": {
+          "dataset_id": "safehaven_facility_source",
+          "license": "CC BY 4.0",
+          "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+          "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+          "provenance": {
+            "raw_sha256": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+            "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+            "source_reference_date": null,
+            "selection_report": "data/processed/facilities/sources/9de96b18b17bd199fe13ac99/selection.json",
+            "selection_generation": "9de96b18b17bd199fe13ac99",
+            "approval": "Explicit user approval in Phase 10 for 1.5 km query, maximum 2 MB",
+            "missing_fields": [
+              "official_emergency_designation",
+              "current_opening",
+              "readiness",
+              "capacity",
+              "lastModified_timezone"
+            ]
+          }
+        }
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795864529648778353
+    },
+    {
+      "dataset_id": "safehaven_facility_associations",
+      "name": "Safehaven facility associations",
+      "provider": "CutOff Rehearse public source derivation",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/facilities/hannes_2025/279a6d479f28c7845bd72c66/associations.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T11:15:29.651685Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 5739,
+      "sha256_checksum": "3d6fe2c5929b34577e7e7723805ec2076dffcc5281d2ff5af097e9ffc7195133",
+      "license": "CC BY 4.0",
+      "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+      "validation_errors": [],
+      "limitations": [
+        "Public facility existence/type does not establish emergency designation, opening, readiness, capacity or available space.",
+        "Nearest-node proximity does not verify physical entrance, pedestrian access, vehicle access or usable connecting paths.",
+        "The imported source graph travel filter is unknown; routes use existing directed road topology, not verified walking routes or travel permissions.",
+        "Modelled route availability under exercise assumptions is not guaranteed safe passage or operational evacuation guidance; no travel times are inferred.",
+        "External connections beyond the small network are unverified. No modelled route does not prove real-world inaccessibility.",
+        "Galileo participation requires genuine supported receiver evidence. Coordinates/browser geolocation alone establish neither Galileo nor OSNMA authentication.",
+        "No backend OSNMA cryptographic verification or satellite warning delivery is implemented. Exercise previews are not official alerts.",
+        "Local processing does not by itself establish GDPR compliance; no citizen coordinate history or new location telemetry is collected."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T11:15:29.651685Z",
+        "kind": "public_facility_association",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "valid": true,
+          "unique_source_ids": true,
+          "coordinates_valid": true,
+          "unmatched_preserved": true,
+          "no_emergency_readiness_inferred": true,
+          "metric_associations": true
+        }
+      },
+      "provenance": {
+        "run_id": "279a6d479f28c7845bd72c66",
+        "identity": {
+          "model_version": "1.0.0",
+          "code": {
+            "backend/app/schemas/safehaven.py": "caca5210d3d0f65229d02b37b69c1e6625f092fd0c28e40f3e6ada21ba4dda5c",
+            "backend/app/safehaven/facility_model.py": "ed95908de611c48bf7efdcadbf4a0590b6554741c403a505ffa90a18b7edac75",
+            "backend/app/services/safehaven_service.py": "acceed8c32088c6a45d8a64cee86c9a5c5f585834d7a7bf94ad31eb650d6ad49"
+          },
+          "source_checksum": "fcfb604758201cb050ca72e2090b982bcca1c6044b7bdb2a9eab44335122c26e",
+          "source_dataset_id": "safehaven_facility_source",
+          "network_checksum": "4463211900f7a1491a6c25231f0d69f07693b4efa38e28fce29a762b38b24eed",
+          "network_run_id": "7fa34963f82a12482d8ab912",
+          "boundary_report_checksum": "5cf265ffabf18f9f1b2e02cf7c35283eb8e9cf2ba2ef8691e012853b023c39d5",
+          "maximum_distance_m": 250
+        },
+        "source_metadata": {
+          "dataset_id": "safehaven_facility_source",
+          "license": "CC BY 4.0",
+          "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+          "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+          "provenance": {
+            "raw_sha256": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+            "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+            "source_reference_date": null,
+            "selection_report": "data/processed/facilities/sources/9de96b18b17bd199fe13ac99/selection.json",
+            "selection_generation": "9de96b18b17bd199fe13ac99",
+            "approval": "Explicit user approval in Phase 10 for 1.5 km query, maximum 2 MB",
+            "missing_fields": [
+              "official_emergency_designation",
+              "current_opening",
+              "readiness",
+              "capacity",
+              "lastModified_timezone"
+            ]
+          }
+        }
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795864529649293564
+    },
+    {
+      "dataset_id": "safehaven_facility_geojson",
+      "name": "Safehaven facility geojson",
+      "provider": "CutOff Rehearse public source derivation",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/facilities/hannes_2025/279a6d479f28c7845bd72c66/facilities.geojson",
+      "file_format": "geojson",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T11:15:29.651685Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": "EPSG:4326",
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 42946,
+      "sha256_checksum": "c303f6792a5b911ff7299f7bcaeda6d318fd9ff677b9783caac80ec51a4e8c22",
+      "license": "CC BY 4.0",
+      "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+      "validation_errors": [],
+      "limitations": [
+        "Public facility existence/type does not establish emergency designation, opening, readiness, capacity or available space.",
+        "Nearest-node proximity does not verify physical entrance, pedestrian access, vehicle access or usable connecting paths.",
+        "The imported source graph travel filter is unknown; routes use existing directed road topology, not verified walking routes or travel permissions.",
+        "Modelled route availability under exercise assumptions is not guaranteed safe passage or operational evacuation guidance; no travel times are inferred.",
+        "External connections beyond the small network are unverified. No modelled route does not prove real-world inaccessibility.",
+        "Galileo participation requires genuine supported receiver evidence. Coordinates/browser geolocation alone establish neither Galileo nor OSNMA authentication.",
+        "No backend OSNMA cryptographic verification or satellite warning delivery is implemented. Exercise previews are not official alerts.",
+        "Local processing does not by itself establish GDPR compliance; no citizen coordinate history or new location telemetry is collected."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T11:15:29.651685Z",
+        "kind": "public_facility_association",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "valid": true,
+          "unique_source_ids": true,
+          "coordinates_valid": true,
+          "unmatched_preserved": true,
+          "no_emergency_readiness_inferred": true,
+          "metric_associations": true
+        }
+      },
+      "provenance": {
+        "run_id": "279a6d479f28c7845bd72c66",
+        "identity": {
+          "model_version": "1.0.0",
+          "code": {
+            "backend/app/schemas/safehaven.py": "caca5210d3d0f65229d02b37b69c1e6625f092fd0c28e40f3e6ada21ba4dda5c",
+            "backend/app/safehaven/facility_model.py": "ed95908de611c48bf7efdcadbf4a0590b6554741c403a505ffa90a18b7edac75",
+            "backend/app/services/safehaven_service.py": "acceed8c32088c6a45d8a64cee86c9a5c5f585834d7a7bf94ad31eb650d6ad49"
+          },
+          "source_checksum": "fcfb604758201cb050ca72e2090b982bcca1c6044b7bdb2a9eab44335122c26e",
+          "source_dataset_id": "safehaven_facility_source",
+          "network_checksum": "4463211900f7a1491a6c25231f0d69f07693b4efa38e28fce29a762b38b24eed",
+          "network_run_id": "7fa34963f82a12482d8ab912",
+          "boundary_report_checksum": "5cf265ffabf18f9f1b2e02cf7c35283eb8e9cf2ba2ef8691e012853b023c39d5",
+          "maximum_distance_m": 250
+        },
+        "source_metadata": {
+          "dataset_id": "safehaven_facility_source",
+          "license": "CC BY 4.0",
+          "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+          "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+          "provenance": {
+            "raw_sha256": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+            "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+            "source_reference_date": null,
+            "selection_report": "data/processed/facilities/sources/9de96b18b17bd199fe13ac99/selection.json",
+            "selection_generation": "9de96b18b17bd199fe13ac99",
+            "approval": "Explicit user approval in Phase 10 for 1.5 km query, maximum 2 MB",
+            "missing_fields": [
+              "official_emergency_designation",
+              "current_opening",
+              "readiness",
+              "capacity",
+              "lastModified_timezone"
+            ]
+          }
+        }
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795864529650289861
+    },
+    {
+      "dataset_id": "safehaven_facility_report",
+      "name": "Safehaven facility report",
+      "provider": "CutOff Rehearse public source derivation",
+      "description": null,
+      "source_url": null,
+      "acquisition_method": null,
+      "local_path": "data/processed/facilities/hannes_2025/279a6d479f28c7845bd72c66/report.json",
+      "file_format": "json",
+      "data_category": "real",
+      "status": "validated",
+      "acquisition_timestamp": "2026-11-28T11:15:29.651685Z",
+      "observation_start": null,
+      "observation_end": null,
+      "reference_year": null,
+      "product_version": null,
+      "spatial_coverage": null,
+      "bounding_box": null,
+      "crs": null,
+      "spatial_resolution": null,
+      "units": null,
+      "file_size_bytes": 4511,
+      "sha256_checksum": "be62d1b16fd4675a088b24c3c3c60288668a56c8b50e945b35d2a3f48db4c6d8",
+      "license": "CC BY 4.0",
+      "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+      "validation_errors": [],
+      "limitations": [
+        "Public facility existence/type does not establish emergency designation, opening, readiness, capacity or available space.",
+        "Nearest-node proximity does not verify physical entrance, pedestrian access, vehicle access or usable connecting paths.",
+        "The imported source graph travel filter is unknown; routes use existing directed road topology, not verified walking routes or travel permissions.",
+        "Modelled route availability under exercise assumptions is not guaranteed safe passage or operational evacuation guidance; no travel times are inferred.",
+        "External connections beyond the small network are unverified. No modelled route does not prove real-world inaccessibility.",
+        "Galileo participation requires genuine supported receiver evidence. Coordinates/browser geolocation alone establish neither Galileo nor OSNMA authentication.",
+        "No backend OSNMA cryptographic verification or satellite warning delivery is implemented. Exercise previews are not official alerts.",
+        "Local processing does not by itself establish GDPR compliance; no citizen coordinate history or new location telemetry is collected."
+      ],
+      "validation": {
+        "valid": true,
+        "checked_at": "2026-11-28T11:15:29.651685Z",
+        "kind": "public_facility_association",
+        "errors": [],
+        "limitations": [],
+        "details": {
+          "valid": true,
+          "unique_source_ids": true,
+          "coordinates_valid": true,
+          "unmatched_preserved": true,
+          "no_emergency_readiness_inferred": true,
+          "metric_associations": true
+        }
+      },
+      "provenance": {
+        "run_id": "279a6d479f28c7845bd72c66",
+        "identity": {
+          "model_version": "1.0.0",
+          "code": {
+            "backend/app/schemas/safehaven.py": "caca5210d3d0f65229d02b37b69c1e6625f092fd0c28e40f3e6ada21ba4dda5c",
+            "backend/app/safehaven/facility_model.py": "ed95908de611c48bf7efdcadbf4a0590b6554741c403a505ffa90a18b7edac75",
+            "backend/app/services/safehaven_service.py": "acceed8c32088c6a45d8a64cee86c9a5c5f585834d7a7bf94ad31eb650d6ad49"
+          },
+          "source_checksum": "fcfb604758201cb050ca72e2090b982bcca1c6044b7bdb2a9eab44335122c26e",
+          "source_dataset_id": "safehaven_facility_source",
+          "network_checksum": "4463211900f7a1491a6c25231f0d69f07693b4efa38e28fce29a762b38b24eed",
+          "network_run_id": "7fa34963f82a12482d8ab912",
+          "boundary_report_checksum": "5cf265ffabf18f9f1b2e02cf7c35283eb8e9cf2ba2ef8691e012853b023c39d5",
+          "maximum_distance_m": 250
+        },
+        "source_metadata": {
+          "dataset_id": "safehaven_facility_source",
+          "license": "CC BY 4.0",
+          "attribution": "LIPAS / University of Jyväskylä, CC BY 4.0",
+          "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+          "provenance": {
+            "raw_sha256": "cbe0e6c313a8a2f85ec917d92bc15998aef9b7eeef55851da097238b33c8e460",
+            "source_url": "https://api.lipas.fi/v1/sports-places?closeToLon=23.645&closeToLat=61.465&closeToDistanceKm=1.5&fields=name%2Ctype.name%2Ctype.typeCode%2ClastModified%2Cowner%2Clocation.coordinates.wgs84&lang=en&pageSize=100&page=1",
+            "source_reference_date": null,
+            "selection_report": "data/processed/facilities/sources/9de96b18b17bd199fe13ac99/selection.json",
+            "selection_generation": "9de96b18b17bd199fe13ac99",
+            "approval": "Explicit user approval in Phase 10 for 1.5 km query, maximum 2 MB",
+            "missing_fields": [
+              "official_emergency_designation",
+              "current_opening",
+              "readiness",
+              "capacity",
+              "lastModified_timezone"
+            ]
+          }
+        }
+      },
+      "representation": "derived",
+      "required": false,
+      "file_mtime_ns": 1795864529651225366
     }
   ]
 }
