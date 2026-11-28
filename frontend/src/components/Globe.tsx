@@ -1,10 +1,13 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import {
-  Viewer, ImageryLayer, TileMapServiceImageryProvider, buildModuleUrl,
-  Cartesian3, Math as CMath, Color, Ion, IonImageryProvider,
-  UrlTemplateImageryProvider, createWorldTerrainAsync, EllipsoidTerrainProvider,
-  ScreenSpaceEventType, ScreenSpaceEventHandler, Cartesian2, LabelStyle,
+  Viewer, TileMapServiceImageryProvider, buildModuleUrl,
+  Cartesian3, Math as CMath, Color, createWorldTerrainAsync, EllipsoidTerrainProvider,
+  ScreenSpaceEventType, ScreenSpaceEventHandler, Cartesian2, LabelStyle, JulianDate, CreditDisplay, Credit,
 } from 'cesium';
+import { useState } from 'react';
+import { BasemapManager } from '../geospatial/BasemapManager';
+import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
+import type { VisualMode, OverlayId } from '../geospatial/visualModes';
 
 export type Destination = 'opening' | 'earth' | 'europe' | 'finland' | 'pirkkala';
 export interface GlobeHandle {
@@ -16,12 +19,17 @@ interface Props {
   intro: boolean;
   imagery: boolean;
   terrain: boolean;
+  mode: VisualMode;
+  overlays: OverlayControls;
+  overlayData: OverlayData;
   onReady: () => void;
   onError: (error: string) => void;
   onImagery: (name: string) => void;
   onTerrain: (available: boolean) => void;
   onPick: () => void;
   onLocation: (text: string) => void;
+  onOverlayPick: (selection: OverlaySelection) => void;
+  onOverlayError: (kind: OverlayId) => void;
 }
 
 const positions: Record<Destination, [number, number, number]> = {
@@ -34,6 +42,9 @@ const positions: Record<Destination, [number, number, number]> = {
 export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const container = useRef<HTMLDivElement>(null);
   const viewer = useRef<Viewer | null>(null);
+  const basemap = useRef<BasemapManager | null>(null);
+  const overlayManager = useRef<OverlayManager | null>(null);
+  const [initialized, setInitialized] = useState(false);
   const callbacks = useRef(props);
   callbacks.current = props;
   const rotating = useRef(props.intro);
@@ -77,6 +88,8 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     let v: Viewer;
     const init = async () => {
       try {
+        // Open-source-only mode makes no ion requests. Keep provider credits and an engine text credit.
+        if (!import.meta.env.VITE_CESIUM_ION_TOKEN?.trim()) CreditDisplay.cesiumCredit = new Credit('<a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noreferrer">CesiumJS</a>', true);
         v = new Viewer(container.current!, {
           baseLayer: false, baseLayerPicker: false, geocoder: false,
           animation: false, timeline: false, homeButton: false,
@@ -88,13 +101,20 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         });
         viewer.current = v;
         v.resolutionScale = Math.min(1, 1.5 / window.devicePixelRatio);
-        v.scene.globe.maximumScreenSpaceError = 3;
+        v.scene.globe.maximumScreenSpaceError = 2.5;
         v.scene.globe.tileCacheSize = 80;
         v.scene.globe.baseColor = Color.fromCssColorString('#17282d');
         v.scene.backgroundColor = Color.fromCssColorString('#06090c');
         v.scene.fog.enabled = true;
         v.scene.globe.showGroundAtmosphere = true;
-        v.scene.postProcessStages.fxaa.enabled = false;
+        v.scene.postProcessStages.fxaa.enabled = true;
+        if (v.scene.skyAtmosphere) {
+          v.scene.skyAtmosphere.perFragmentAtmosphere = navigator.hardwareConcurrency >= 8;
+          v.scene.skyAtmosphere.atmosphereLightIntensity = 40;
+        }
+        v.scene.globe.dynamicAtmosphereLighting = true;
+        v.scene.globe.dynamicAtmosphereLightingFromSun = true;
+        v.scene.globe.vertexShadowDarkness = 0.22;
         v.scene.screenSpaceCameraController.minimumZoomDistance = 200;
         v.scene.screenSpaceCameraController.maximumZoomDistance = 35000000;
         v.camera.setView({
@@ -118,6 +138,10 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         input.setInputAction((event: { position: Cartesian2 }) => {
           const picked = v.scene.pick(event.position);
           if (picked?.id?.id === 'study-centre') callbacks.current.onPick();
+          else if (picked?.id?.properties) {
+            const properties = picked.id.properties.getValue(JulianDate.now());
+            if (['forest', 'roads', 'weather'].includes(properties.overlay_kind)) callbacks.current.onOverlayPick({ kind: properties.overlay_kind, title: picked.id.name, properties });
+          }
         }, ScreenSpaceEventType.LEFT_CLICK);
         removeCamera = v.camera.changed.addEventListener(() => {
           const h = v.camera.positionCartographic.height;
@@ -131,33 +155,12 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         // Bundled imagery means a token or external tile outage never leaves an empty globe.
         const natural = await TileMapServiceImageryProvider.fromUrl(buildModuleUrl('Assets/Textures/NaturalEarthII'));
         if (disposed) return;
-        v.imageryLayers.addImageryProvider(natural).show = callbacks.current.imagery;
-        callbacks.current.onImagery('Natural Earth · bundled global imagery');
+        const fallback = v.imageryLayers.addImageryProvider(natural);
+        basemap.current = new BasemapManager(v, fallback, message => callbacks.current.onImagery(message));
+        basemap.current.setMode(callbacks.current.mode, callbacks.current.imagery);
+        setInitialized(true);
         callbacks.current.onReady();
-
-        const token = import.meta.env.VITE_CESIUM_ION_TOKEN?.trim();
-        let highResolution: ImageryLayer | undefined;
-        const useFallback = () => {
-          if (disposed || !highResolution) return;
-          v.imageryLayers.remove(highResolution, true);
-          highResolution = undefined;
-          callbacks.current.onImagery('Natural Earth · external imagery unavailable');
-          v.scene.requestRender();
-        };
-        try {
-          const provider = token
-            ? await (Ion.defaultAccessToken = token, IonImageryProvider.fromAssetId(2))
-            : new UrlTemplateImageryProvider({
-              url: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-              maximumLevel: 17,
-              credit: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community',
-            });
-          if (disposed) return;
-          highResolution = v.imageryLayers.addImageryProvider(provider);
-          highResolution.show = callbacks.current.imagery;
-          provider.errorEvent.addEventListener(useFallback);
-          callbacks.current.onImagery(token ? 'Cesium ion · world imagery' : 'Esri · world imagery');
-        } catch { callbacks.current.onImagery('Natural Earth · external imagery unavailable'); }
+        void basemap.current.loadSatellite(import.meta.env.VITE_CESIUM_ION_TOKEN?.trim());
         let last = performance.now();
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const tick = (now: number) => {
@@ -179,17 +182,29 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       disposed = true;
       cancelAnimationFrame(frame);
       input?.destroy(); removeCamera?.(); removeRenderError?.();
+      basemap.current?.destroy(); basemap.current = null;
+      overlayManager.current?.destroy(); overlayManager.current = null;
       if (viewer.current && !viewer.current.isDestroyed()) viewer.current.destroy();
       viewer.current = null;
     };
   }, []);
 
   useEffect(() => {
+    basemap.current?.setMode(props.mode, props.imagery);
+  }, [props.imagery, props.mode, initialized]);
+
+  useEffect(() => {
     const v = viewer.current;
-    if (!v) return;
-    for (let i = 0; i < v.imageryLayers.length; i++) v.imageryLayers.get(i).show = props.imagery;
-    v.scene.requestRender();
-  }, [props.imagery]);
+    if (!v || !initialized || !props.overlayData || !props.overlays) return;
+    const manager = new OverlayManager(v, callbacks.current.overlays, kind => callbacks.current.onOverlayError(kind));
+    overlayManager.current = manager;
+    void manager.load('forest', props.overlayData.forest);
+    void manager.load('roads', props.overlayData.roads);
+    void manager.load('weather', props.overlayData.weather);
+    return () => { manager.destroy(); if (overlayManager.current === manager) overlayManager.current = null; };
+  }, [props.overlayData, initialized]);
+
+  useEffect(() => { overlayManager.current?.update(props.overlays); }, [props.overlays]);
 
   useEffect(() => {
     const v = viewer.current;
@@ -207,7 +222,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       }).catch(() => { if (!cancelled) callbacks.current.onTerrain(false); });
     }
     return () => { cancelled = true; };
-  }, [props.terrain]);
+  }, [props.terrain, initialized]);
 
   return <div ref={container} className={`globe ${props.intro ? 'globe-intro' : ''}`} aria-label="Interactive 3D Earth. Drag to orbit, scroll to zoom, right-drag to tilt." />;
 });

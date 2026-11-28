@@ -22,12 +22,13 @@ Optional: copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_AP
 
 - One persistent WebGL globe, atmosphere, starfield and slow intro rotation.
 - Europe-facing opening view and skippable Europe → Finland camera flight; reduced-motion users enter directly.
-- Official Team NSI logo, preserved unchanged under `public/branding/`, shared by both header states.
+- Original Team NSI logo preserved under `public/branding/`, with transparent full-colour and silver-blue derivatives for the landing and workspace headers. See [branding notes](public/branding/README.md).
 - Geographic navigation, Pirkkala study-centre inspection, zoom, north reset and fullscreen.
-- Collapsible layer/evidence panels, imagery visibility and optional ion terrain.
-- Typed, runtime-validated adapters for existing `GET /api/v1/health` and `GET /api/v1/datasets/status` only. Requests time out after eight seconds, cancel on teardown and retry only on user refresh.
+- Collapsible layer/evidence panels with Satellite, Night, Analytical, Weather, Environmental and Terrain modes in the existing layer panel. Switching modes preserves the current camera and viewer.
+- Independent visibility and opacity for available FMI station, Copernicus road-buffer tree-cover and OSM road overlays; selecting their real geometry opens source/measurement evidence in the existing information panel.
+- Typed, runtime-validated adapters for existing health, dataset, exposure and network read endpoints. Requests time out after eight seconds, cancel on teardown and retry only on user refresh.
 - Dataset file/validation status, source links, units, CRS, reference years, observation/retrieval times, attribution and limitations. Null metadata stays unknown. Only real-category dataset metadata is shown.
-- Historical timeline shell with explicit unavailable state. Playback, pause, reset and scrubbing are disabled because no observation series is served.
+- Historical timeline shell with explicit disconnected state. Playback, pause, reset and scrubbing remain disabled: connecting the existing backend time-series endpoint is outside this visualization update.
 - Responsive layouts, keyboard focus styling, map guide, WebGL failure state, offline metadata states and external imagery fallback.
 
 ## Data boundary
@@ -36,7 +37,20 @@ The documented study centre is longitude **23.645**, latitude **61.465**, with a
 
 The weather window is **26–28 December 2025 in Europe/Helsinki**, equivalent to `[2025-12-25T22:00:00Z, 2025-12-28T22:00:00Z)`. Timestamps returned by the API display in Finland time. This is retrospective evidence, not forecasts, predictions or a simulation.
 
-This checkout contains registry metadata but no processed dataset files. Existing APIs serve metadata/status only. Geographic roads, raster overlays, environmental heatmaps, measured-value legends and observation playback require future read-only geometry, imagery and series contracts from the backend team. This frontend does not invent these endpoints, copy registry data into browser assets, reinterpret native raster CRS, or fabricate observations. Gust and mean wind remain separate; missing snow/forest-height values are never filled. AI and simulation remain unavailable.
+This checkout contains registry metadata but no processed dataset files. The merged backend includes real network/exposure contracts, but their artifacts must be present and validated on the backend machine. The frontend reads `GET /api/v1/exposure/summary`, `GET /api/v1/exposure/layers?offset=0&limit=5000` and `GET /api/v1/network/edges?offset=0&limit=5000`. These GETs never build, acquire or simulate anything. Missing/invalid responses leave controls explicitly unavailable; a failed source is not automatically retried.
+
+Weather uses the stored summary's distinct gust and mean-wind values. A marker is created only when the real, currently validated FMI dataset metadata supplies a point extent in EPSG:4326 with matching station identity. One station does not justify a heatmap or spatial interpolation. Environmental colouring uses documented `tree_cover_mean_percent`/`tree_mean` values on the backend's original road-buffer geometry, with a 0–100% legend. It is not a continuous forest raster or storm-damage layer. Null/missing values stay unavailable (grey), distinct from valid zero. Road geometry is a contemporary OSM baseline, not historical storm closures. Only EPSG:4326 longitude/latitude coordinates are accepted; projected coordinates are rejected rather than relabelled. Pages are bounded at 5,000 features / 250,000 coordinate positions and any partial page is labelled.
+
+AI and saved simulation workflows are not connected to this interface. No live feed, raster API, predicted hazard, synthetic observation, population impact or spatial weather variation is invented.
+
+## Basemap sources and rendering
+
+- **Satellite:** existing Cesium ion imagery when a public token is supplied, otherwise Esri World Imagery, with the bundled Natural Earth II fallback. Dates are not asserted as Hannes imagery.
+- **Night:** legitimate NASA/NOAA Suomi NPP VIIRS **Earth at Night 2012** composite through NASA GIBS. The layer and `GoogleMapsCompatible_Level8` matrix were checked against the official [WMTS capabilities](https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml); a provider tile returned HTTP 200. This is a historical, regional-resolution visual composite, never live lighting or evidence of power outages. World Mercator tiles stop at provider level 8; zooming closer cannot add detail. See [NASA GIBS visualization documentation](https://nasa-gibs.github.io/gibs-api-docs/available-visualizations/).
+- **Analytical:** dark/desaturated styling of the geographic basemap, using Cesium's [imagery display properties](https://cesium.com/learn/cesiumjs/ref-doc/ImageryLayer.html). Styling is not a calculated scientific index. Weather and Environmental reuse this presentation under real overlays.
+- **Terrain:** existing Cesium World Terrain integration when supported by a public ion token; loading/error/ellipsoid states are explicit. Other basemap modes can retain independently enabled terrain.
+
+Provider credits stay in Cesium's attribution control. Satellite/Terrain use sun-direction lighting; Night shows the complete historical composite independently of the current day/night boundary. Lighting is presentation, independent of observation timestamps. Atmospheric scattering, restrained antialiasing and terrain vertex lighting improve rendering without enabling costly shadow maps. Basemap changes crossfade over 420 ms (instant with reduced motion) and never change camera position. The NASA layer is requested only on first selection; at most three base imagery layers exist, including the local fallback. A provider failure is stopped and labelled rather than silently presented as successful imagery.
 
 ## Performance and checks
 
@@ -48,7 +62,7 @@ npm run preview
 
 Cesium is lazy-loaded separately from the React shell. Its static worker/assets folders are served locally under `/cesium/` in both development and production, following the [Cesium quickstart](https://cesium.com/learn/cesiumjs-learn/cesiumjs-quickstart/). Deploy `dist/` at the origin root. The Cesium engine produces a large JS chunk; Vite reports that size as a warning. There is no second renderer or globe. Rendering uses explicit render requests after intro motion, low-power WebGL preference, capped drawing resolution, relaxed tile detail and an 80-tile cache. Input handlers, flights/timers, requests and WebGL resources are cleaned up on teardown.
 
-Tests cover API response validation, unknown-value preservation, source URL safety and UTC-to-Finland conversion using isolated synthetic fixtures. They do not substitute for interactive GPU/browser profiling. Browser visual, responsive and performance verification must be completed on the demonstration laptop; automation access was blocked in this session before the page could be inspected.
+Tests cover API response validation, unknown-value preservation, source URL safety, UTC-to-Finland conversion, geometry/observation validation, station identity, basemap camera independence, bounded provider caching/failures, opacity and resource cleanup using isolated synthetic fixtures. Browser checks exercised all six mode controls, real NASA night imagery, analytical styling, Earth/Europe/Finland/Pirkkala camera destinations and one-canvas preservation. The local backend is offline and no ion token is configured, so real backend overlays and elevated terrain could not be visually verified; their unavailable/fallback states were checked instead. These checks do not constitute a sustained GPU/memory performance benchmark.
 
 ## Added files
 
