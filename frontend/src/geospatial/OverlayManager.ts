@@ -23,7 +23,7 @@ export class OverlayManager {
     this.controls = controls;
     this.reportError = reportError;
     this.visualTest = visualTest;
-    if (visualTest) this.credits.exposure = new Credit('FICTIONAL VISUAL TEST · example styling only. Real road geometry: © OpenStreetMap contributors, ODbL. No FMI/Copernicus risk assessment.', true);
+    if (visualTest) this.credits.exposure = new Credit('Rehearsal preview: simulated conditions on © OpenStreetMap geometry (ODbL).', false);
   }
 
   async load(kind: OverlayId, data: GeographicPage | OverlayData['weather']) {
@@ -47,7 +47,7 @@ export class OverlayManager {
         for (const entity of source.entities.values) {
           entity.properties?.addProperty('overlay_kind', kind);
           const properties = entity.properties?.getValue(JulianDate.now()) ?? {};
-          entity.name = kind === 'exposure' ? `${this.visualTest ? 'Fictional visual test' : 'Higher relative exposure'} · ${properties.physical_segment_id}` : kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;
+          entity.name = kind === 'exposure' ? `${this.visualTest ? 'Simulated scenario emphasis' : 'Higher relative exposure'} · ${properties.physical_segment_id}` : kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;
           if (kind === 'exposure' && entity.polyline && markers < 200) {
             const positions = entity.polyline.positions?.getValue(JulianDate.now());
             if (positions?.length) {

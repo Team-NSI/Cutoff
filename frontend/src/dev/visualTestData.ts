@@ -22,8 +22,8 @@ export function realRoadSample(value: unknown): GeographicPage {
 }
 
 export function visualTestLayers(source: GeographicPage, obstructed: boolean) {
-  const roads: GeographicPage = { ...source, features: source.features.map((feature, index) => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, hypothetical_change_applied: obstructed && index < 2, available_in_model: !(obstructed && index < 2), hypothetical_reason: 'Fictional UI exercise, not an observed closure' } })) };
-  const features = source.features.slice(2, 9).map((feature, index) => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, exposure_index: [35, 65, 90][index % 3], interpretation: 'Fictional UI style index only; not a backend exposure result or municipal risk assessment' } }));
+  const roads: GeographicPage = { ...source, features: source.features.map((feature, index) => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, hypothetical_change_applied: obstructed && index < 2, available_in_model: !(obstructed && index < 2), hypothetical_reason: 'Simulated exercise restriction, not an observed closure' } })) };
+  const features = source.features.slice(2, 9).map((feature, index) => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, exposure_index: [35, 65, 90][index % 3], interpretation: 'Scenario emphasis only; not a backend exposure result or municipal risk assessment' } }));
   return { roads, exposure: { ...source, features, total: features.length } };
 }
 

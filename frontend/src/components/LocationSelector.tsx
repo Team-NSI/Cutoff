@@ -18,6 +18,7 @@ export default function LocationSelector({ selected, scenarios, onSelect }: { se
     document.addEventListener('keydown', close); return () => document.removeEventListener('keydown', close);
   }, [open]);
   const results = searchMunicipalities(places, query);
+  const testCities = import.meta.env.DEV ? ['Helsinki', 'Espoo', 'Rovaniemi'].filter(name => `${name} test`.toLocaleLowerCase('fi').includes(query.trim().toLocaleLowerCase('fi'))) : [];
   const choose = (m: Municipality | null) => { onSelect(m); setOpen(false); setQuery(''); trigger.current?.focus(); };
   return <div className="location-selector">
     <button ref={trigger} className="region-button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><Search size={14} /><span>{selected?.name ?? 'Choose municipality'}</span><ChevronDown size={12} /></button>
@@ -26,10 +27,11 @@ export default function LocationSelector({ selected, scenarios, onSelect }: { se
       <label className="location-search">City or municipality<input autoFocus type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search Finnish or Swedish name" /></label>
       <button className="location-option" onClick={() => choose(null)}>Finland overview</button>
       <div className="location-results" role="group" aria-label="Municipalities">
+        {testCities.map(name => <button key={`test-${name}`} className="location-option test-location" onClick={() => window.location.assign(`/visual-test.html?city=${encodeURIComponent(name)}`)}>{name} test<small>Rehearsal preview · real roads, simulated conditions</small></button>)}
         {results.map(m => <button key={m.id} className="location-option" aria-pressed={selected?.id === m.id} onClick={() => choose(m)}>{m.name}{m.swedishName !== m.name && <small>{m.swedishName}</small>}<small>{municipalScenarios(m, scenarios).length ? 'Limited-area study available' : 'Geographic view'}</small></button>)}
         {state === 'loading' && <p className="muted-note" role="status">Loading municipality names…</p>}
         {state === 'unavailable' && <p className="muted-note" role="status">The municipality list is unavailable. You can still explore the globe.</p>}
-        {state === 'ready' && !results.length && <p className="muted-note" role="status">No matching municipality.</p>}
+        {state === 'ready' && !results.length && !testCities.length && <p className="muted-note" role="status">No matching municipality.</p>}
       </div>
     </section>}
   </div>;

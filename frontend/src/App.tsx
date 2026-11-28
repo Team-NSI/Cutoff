@@ -11,6 +11,7 @@ import { stationLocation, treePercentage, type GeographicPage, type OverlayId, t
 import type { OverlayControls, OverlaySelection } from './geospatial/OverlayManager';
 import { useBackendEvidence } from './api/useBackendEvidence';
 import type { Municipality, Scenario } from './api/analysis';
+import { configuredIonToken } from './geospatial/mapProviders';
 import { higherExposurePage } from './api/vulnerability';
 import LocationSelector from './components/LocationSelector';
 import ScenarioOverview, { type InformationPerspective } from './components/ScenarioOverview';
@@ -62,7 +63,7 @@ export default function App() {
   const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
   const [notice, setNotice] = useState('');
   const guideRef = useRef<HTMLElement>(null);
-  const tokenAvailable = Boolean(import.meta.env.VITE_CESIUM_ION_TOKEN?.trim());
+  const ionEnabled = Boolean(configuredIonToken(import.meta.env));
   const workspace = phase !== 'intro';
   const dataset = availability?.datasets.find(d => d.dataset_id === selected);
   const realDatasets = availability?.datasets.filter(d => d.data_category === 'real') ?? [];
@@ -159,7 +160,7 @@ export default function App() {
   }
   function changeMode(value: VisualMode) {
     setMode(value);
-    if (value === 'terrain') changeTerrain(tokenAvailable);
+    if (value === 'terrain') changeTerrain(true);
     const kind = value === 'weather' ? 'weather' : value === 'environmental' ? 'forest' : null;
     if (kind && overlayAvailability[kind].ready) setOverlays(current => ({ ...current, [kind]: { ...current[kind], visible: true } }));
   }
@@ -214,10 +215,10 @@ export default function App() {
 
       {layersOpen && <aside className="layer-panel panel" aria-label="Map layers">
         <div className="panel-heading"><h2>Layers</h2><button className="icon-button" onClick={() => setLayersOpen(false)} aria-label="Collapse layers"><ChevronLeft size={16} /></button></div>
-        <VisualLayerControls mode={mode} onMode={changeMode} terrainAvailable={tokenAvailable && !terrainError} overlays={overlays} onOverlay={changeOverlay} availability={overlayAvailability} weather={weatherEvidence} />
+        <VisualLayerControls mode={mode} onMode={changeMode} terrainAvailable={!terrainError} overlays={overlays} onOverlay={changeOverlay} availability={overlayAvailability} weather={weatherEvidence} />
         <div className="section-label">BASEMAP</div>
         <div className="basemap-row"><Satellite size={17} /><span><strong>Earth imagery</strong><small>{imageryName}</small></span><button className="icon-button" onClick={() => setImagery(!imagery)} aria-label={imagery ? 'Hide Earth imagery' : 'Show Earth imagery'} aria-pressed={imagery}>{imagery ? <Eye size={16} /> : <EyeOff size={16} />}</button></div>
-        <div className="basemap-row"><Mountain size={17} /><span><strong>World terrain</strong><small>{terrainError ? 'Provider unavailable' : tokenAvailable ? terrain ? terrainReady ? 'Cesium ion · enabled' : 'Loading elevation…' : 'Cesium ion · optional' : 'Requires a public ion token'}</small></span><button className="switch" aria-label="Toggle world terrain" role="switch" aria-checked={terrain} disabled={!tokenAvailable} onClick={() => changeTerrain(!terrain)}><span /></button></div>
+        <div className="basemap-row"><Mountain size={17} /><span><strong>World terrain</strong><small>{terrainError ? 'Provider unavailable' : terrain ? terrainReady ? `${ionEnabled ? 'Cesium ion' : 'Esri'} · enabled` : 'Loading elevation…' : `${ionEnabled ? 'Cesium ion' : 'Esri'} · optional`}</small></span><button className="switch" aria-label="Toggle world terrain" role="switch" aria-checked={terrain} onClick={() => changeTerrain(!terrain)}><span /></button></div>
         <OverlayLayerControls overlays={overlays} onOverlay={changeOverlay} availability={overlayAvailability} weather={weatherEvidence} />
         <div className="section-label section-divider">ENVIRONMENTAL DATA <span>METADATA</span></div>
         {catalog.map(item => {

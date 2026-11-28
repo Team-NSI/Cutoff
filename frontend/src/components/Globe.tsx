@@ -1,11 +1,12 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import {
   Viewer, TileMapServiceImageryProvider, buildModuleUrl,
-  Cartesian3, Math as CMath, Color, createWorldTerrainAsync, EllipsoidTerrainProvider,
+  Cartesian3, Math as CMath, Color, createWorldTerrainAsync, EllipsoidTerrainProvider, ArcGISTiledElevationTerrainProvider, HeightReference, VerticalOrigin,
   ScreenSpaceEventType, ScreenSpaceEventHandler, Cartesian2, LabelStyle, JulianDate, CreditDisplay, Credit, Rectangle,
 } from 'cesium';
 import { useState } from 'react';
 import { BasemapManager } from '../geospatial/BasemapManager';
+import { configuredIonToken, PUBLIC_TERRAIN_URL } from '../geospatial/mapProviders';
 import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
 import type { VisualMode, OverlayId } from '../geospatial/visualModes';
 import type { Municipality, Scenario } from '../api/analysis';
@@ -108,7 +109,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const init = async () => {
       try {
         // Open-source-only mode makes no ion requests. Keep provider credits and an engine text credit.
-        if (!import.meta.env.VITE_CESIUM_ION_TOKEN?.trim()) CreditDisplay.cesiumCredit = new Credit('<a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noreferrer">CesiumJS</a>', true);
+        if (!configuredIonToken(import.meta.env)) CreditDisplay.cesiumCredit = new Credit('<a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noreferrer">CesiumJS</a>', true);
         v = new Viewer(container.current!, {
           baseLayer: false, baseLayerPicker: false, geocoder: false,
           animation: false, timeline: false, homeButton: false,
@@ -175,7 +176,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         basemap.current.setMode(callbacks.current.mode, callbacks.current.imagery);
         setInitialized(true);
         callbacks.current.onReady();
-        void basemap.current.loadSatellite(import.meta.env.VITE_CESIUM_ION_TOKEN?.trim());
+        void basemap.current.loadSatellite(configuredIonToken(import.meta.env));
         let last = performance.now();
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const tick = (now: number) => {
@@ -216,7 +217,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     if (area) v.entities.add({
       id: 'study-centre', name: `${area.development_area} · configured study centre`,
       position: Cartesian3.fromDegrees(area.centre_longitude, area.centre_latitude),
-      point: { pixelSize: 8, color: Color.fromCssColorString('#b5d7e4'), outlineColor: Color.fromCssColorString('#10171d'), outlineWidth: 3, disableDepthTestDistance: Infinity },
+      billboard: { image: '/markers/municipality-pin.svg', width: 30, height: 39, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND },
       label: { text: area.development_area.toUpperCase(), font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -22), disableDepthTestDistance: Infinity },
       show: !props.intro && v.camera.positionCartographic.height < 3500000,
     });
@@ -234,7 +235,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       v.entities.add({
         id: 'municipality-centre', name: `${m.name} · municipality navigation marker`,
         position: Cartesian3.fromDegrees((w + e) / 2, (s + n) / 2),
-        point: { pixelSize: 10, color: Color.fromCssColorString('#b5d7e4'), outlineColor: Color.fromCssColorString('#10171d'), outlineWidth: 3, disableDepthTestDistance: Infinity },
+        billboard: { image: '/markers/municipality-pin.svg', width: 34, height: 44, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND },
         label: { text: `${m.name.toUpperCase()} · MUNICIPALITY`, font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -25), disableDepthTestDistance: Infinity },
         show: !props.intro && v.camera.positionCartographic.height < 3500000,
       });
@@ -265,7 +266,8 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       v.terrainProvider = new EllipsoidTerrainProvider();
       v.scene.requestRender();
     } else {
-      void createWorldTerrainAsync().then(provider => {
+      const providerRequest = configuredIonToken(import.meta.env) ? createWorldTerrainAsync() : ArcGISTiledElevationTerrainProvider.fromUrl(PUBLIC_TERRAIN_URL);
+      void providerRequest.then(provider => {
         if (cancelled || v.isDestroyed()) return;
         v.terrainProvider = provider;
         callbacks.current.onTerrain(true);
