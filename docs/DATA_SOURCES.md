@@ -1,6 +1,6 @@
 # Dataset sources and acquisition
 
-Inspected and acquired on 2026-11-28. This file reports actual local results separately from implemented acquisition tools. Phase 6 adds a derived relative wind–vegetation exposure index from real measurements; no observed damage, road closures, affected population or disruption simulation results are inferred.
+Final local validation: 28 November 2026. Current facts are consolidated in FINAL_PROJECT_FACTS.md and PHASE12_REPORT.md. The source history below distinguishes genuine observations from derived relative exposure, exploratory radar changes and explicitly hypothetical rehearsal consequences; none establishes observed damage or closures.
 
 ## Study area and historical window
 
@@ -20,9 +20,11 @@ The supplied event interval is December 27–28, 2025. The weather acquisition i
 | Tree Cover Density | Validated real native-grid subset | 2018 v020, 10 m; verified product codes; full study-area value coverage |
 | GHS-POP | Validated real native-grid subset | R2023A V1_0, epoch 2020, 100 m; modelled residential people/cell; full study-area value coverage |
 | Luke forest characteristics | Validated real native-grid subset, optional | MS-NFI 2023, 16 m, stand mean height in dm; valid estimates cover only 13.99% of study cells |
-| Facilities, electricity, Digiroad, Sentinel-1/2, historical outages | Pending, optional | No corresponding local dataset acquired |
+| LIPAS public facilities | Validated public listings and associations | 82 source records; ten selected, eight associated, two unmatched; no verified emergency designation/readiness/capacity |
+| Sentinel-1A radar pair | Acquired and validated; exploratory analysis available | 17/29 December 2025 descending orbit 153 VV/VH; 30,331 common valid pixels, independent of exposure |
+| Electricity, Digiroad, Sentinel-2, historical outages | Pending, optional | No corresponding local dataset acquired |
 
-The registry provisionally marks roads, historical weather, tree cover and population as required for the intended combined analysis. These required inputs are now locally available. This is a development availability checklist, not an agreed scientific completeness criterion. Luke and other sources are optional until scenario design establishes their necessity. Missing required entries are reported by the API. `simulation_ready` remains false: no complete simulation pipeline has been implemented. Galileo OSNMA/EWSS demonstrations are deferred and are not operational integrations.
+The registry provisionally marks roads, historical weather, tree cover and population as required for the intended combined analysis. These required inputs are now locally available. This is a development availability checklist, not an agreed scientific completeness criterion. Luke and other sources are optional until scenario design establishes their necessity. Missing required entries are reported by the API. The legacy dataset-level `simulation_ready` flag remains conservatively false; the dedicated simulation/impact/preparedness services and aggregate capability map now report the implemented defensive baseline workflow separately. Galileo OSNMA/EWSS demonstrations are deferred and are not operational integrations.
 
 The previously downloaded airport sample in the user's Downloads directory was inspected read-only. Its timestamp columns show November 27, 2026, and its columns include minimum temperature and wind speed. It is outside the Hannes period and was neither imported nor used. Files outside this repository were not edited.
 
@@ -753,3 +755,27 @@ The final complete suite passes **323 tests** (298 preserved + 25 new). Tests co
 Created SafeHaven schema/model/services/routes/tests, acquisition/import commands, engineering preview helper and [SAFEHAVEN_MODEL.md](SAFEHAVEN_MODEL.md), [GALILEO_INTEGRATION.md](GALILEO_INTEGRATION.md), [PHASE10_REPORT.md](PHASE10_REPORT.md). Updated branch instructions, README, router, manifest and this document while preserving uncommitted Phase 9 work. No dependencies, frontend changes, commits, merges or pushes.
 
 Separate readiness: facility schema/data/associations and authority-facing scenario accessibility/routing **true**; local warning preview **true**; verified emergency destinations **false**; receiver evidence/independent OSNMA/actual EWSS delivery **false**; **overall Phase 10 readiness false**. Remaining minimum work requires scoped approval and current official emergency-destination evidence, genuine documented receiver/hardware data and separately authorised delivery/operational infrastructure if desired. No full readiness is claimed solely because endpoints exist. Stop after Phase 10; do not proceed to Phase 11 automatically.
+
+
+## Phase 11 integration verification
+
+No datasets were acquired or registry records changed. All 44 registered local-file SHA-256 checksums and registry bytes were reverified; 95 captured prior immutable generated files retain hashes and modification times. The baseline scenario was exercised through 30 actual loopback HTTP requests, with zero population conservation difference and no newly lost accessibility. All 327 backend tests pass. Versioned examples and capability evidence are linked from [PHASE11_REPORT.md](PHASE11_REPORT.md).
+
+The aggregate status separates backend baseline demonstration readiness from unavailable emergency-designation, genuine receiver, independent OSNMA and actual EWSS capabilities. No approved disruptive real-data scenario was supplied. Frontend rendering remains unverified. Existing historical phase reports retain their original results; the Phase 11 report describes the current handover. Stop after Phase 11.
+
+
+## Phase 10B targeted evidence review
+
+No additional dataset was downloaded or registered. Public municipal, wellbeing-county, rescue-authority and GNSS/EWSS documentation was reviewed as reference metadata, not converted into facility/receiver observations. No genuine supplied receiver file was found and no suitable licensed current Pirkkala emergency-destination dataset was established. Existing LIPAS provenance and unknown emergency/readiness/capacity facts remain unchanged. See [SAFEHAVEN_SOURCE_REVIEW.md](SAFEHAVEN_SOURCE_REVIEW.md) for exact URLs/licence findings and [PHASE10B_REPORT.md](PHASE10B_REPORT.md) for the full 327-test, 44-checksum and actual HTTP verification. Overall Phase 10 readiness remains false.
+
+
+## Phase 13A genuine Sentinel-1 observations
+
+The explicitly approved Sentinel-1A IW descending relative-orbit-153 VV/VH pair (17 and 29 December 2025) was acquired with exactly two corrected EPSG:32634 Process requests, both HTTP 200. Exact returned product identities were checked before each acquisition was accepted. Provider-reported total **1.0172526344831567 PU**, actual TIFF bytes **561,223**, original TAR/metadata/request/diagnostic artifacts retained. Polygon clipping preserves the original approved square after densified CRS transformation. All original raw bytes remain unchanged. No other pair was retrieved.
+
+Local masked linear-power reprojection produces a common 200×200 EPSG:3067 grid; dB differences use 30,331 joint valid circular-AOI pixels (96.681754%). All 209 physical road references remain, 200 with radar samples and nine explicitly unavailable. No damage/closure inference, exposure-model change or post-event preparedness input. All **63 registered local-file checksums** verify, including the prior 44; 422 pre-existing data/result files and 50 prior registry records remain unchanged. Full suite **356 passed**; actual local HTTP verification passed 19 requests and seven PNGs were visually inspected. Sources are real Copernicus Sentinel observations; derived estimates/plots remain exploratory, not validated historical damage reconstruction. See [PHASE13A_REPORT.md](PHASE13A_REPORT.md) for exact identities, CRS bounds, hashes, masks, statistics and provenance, and [SENTINEL1_OBSERVATIONS.md](SENTINEL1_OBSERVATIONS.md) for API semantics.
+
+
+## Final Phase 12 validation
+
+No new data or Process requests. All 63 registered local-file checksums and 480 prior data/result file hashes/mtimes verify; registry bytes unchanged. Independent source-to-target Sentinel-1 recomputation and all corridor statistics match. Baseline/weather/exposure/satellite/simulation/impact/local draft/facility/route/Exercise workflows passed 104 actual loopback HTTP requests with external Python DNS/socket connections blocked and acquisition credentials disabled. Final suite 356 passed. No model/threshold change or newly approved disruptive scenario. See [PHASE12_REPORT.md](PHASE12_REPORT.md), [FINAL_PROJECT_FACTS.md](FINAL_PROJECT_FACTS.md) and [HANDOVER_INVENTORY.md](HANDOVER_INVENTORY.md) for the final state, provenance, limits and ignored reproducibility files.
