@@ -1,0 +1,29 @@
+name: cutoff
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - gdal
+  - shapely
+  - pyproj
+  - matplotlib
+  - scipy
+  - numpy
+  - rasterio
+  - pandas
+  - rasterstats
+  - networkx
+  - geopandas
+  - osmnx
+  - folium
+  - python-multipart
+  - requests
+  - pydantic-settings
+  - httpx
+  - pytest
+  - python-dotenv
+  - fastapi
+  - uvicorn
+  - pydantic
+  - ipykernel

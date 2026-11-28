@@ -1,0 +1,62 @@
+# Python caches, tests and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+# Environments and secrets
+.venv/
+venv/
+env/
+.conda/
+.env
+.env.*
+!.env.example
+# Editors and macOS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+._*
+.ipynb_checkpoints/
+# Local data and outputs; retain manifests, configuration and placeholders
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+!/data/**/manifest.json
+!/data/**/*.yml
+!/data/**/*.yaml
+!/data/**/*.toml
+!/data/**/*.ini
+!/data/**/*.cfg
+!/data/**/*.config.json
+# Downloaded/generated geospatial artifacts
+*.tif
+*.tiff
+*.vrt
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qix
+*.sbn
+*.sbx
+*.geojson
+*.nc
+*.hdf
+*.h5
+*.parquet
+*.feather
+*.osm
+*.pbf
+*.graphml
