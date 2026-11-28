@@ -2,18 +2,21 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import {
   Viewer, TileMapServiceImageryProvider, buildModuleUrl,
   Cartesian3, Math as CMath, Color, createWorldTerrainAsync, EllipsoidTerrainProvider,
-  ScreenSpaceEventType, ScreenSpaceEventHandler, Cartesian2, LabelStyle, JulianDate, CreditDisplay, Credit,
+  ScreenSpaceEventType, ScreenSpaceEventHandler, Cartesian2, LabelStyle, JulianDate, CreditDisplay, Credit, Rectangle,
 } from 'cesium';
 import { useState } from 'react';
 import { BasemapManager } from '../geospatial/BasemapManager';
 import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
 import type { VisualMode, OverlayId } from '../geospatial/visualModes';
+import type { Scenario } from '../api/analysis';
 
-export type Destination = 'opening' | 'earth' | 'europe' | 'finland' | 'pirkkala';
+export type Destination = 'opening' | 'earth' | 'europe' | 'finland';
 export interface GlobeHandle {
   flyTo: (place: Destination, instant?: boolean) => void;
   zoom: (direction: 1 | -1) => void;
   north: () => void;
+  flyToArea: (bounds: [number, number, number, number]) => void;
+  flyToStudy: (area: Scenario['study_area']) => void;
 }
 interface Props {
   intro: boolean;
@@ -22,6 +25,8 @@ interface Props {
   mode: VisualMode;
   overlays: OverlayControls;
   overlayData: OverlayData;
+  studyArea: Scenario['study_area'] | null;
+  regionLabel: string | null;
   onReady: () => void;
   onError: (error: string) => void;
   onImagery: (name: string) => void;
@@ -35,7 +40,7 @@ interface Props {
 const positions: Record<Destination, [number, number, number]> = {
   opening: [15, 52, 7800000],
   earth: [18, 24, 18500000], europe: [15, 49, 4200000],
-  finland: [25, 63, 1500000], pirkkala: [23.645, 61.465, 13500],
+  finland: [25, 64, 2300000],
 };
 
 /** Exactly one viewer owns WebGL, input handlers, imagery and camera animation. */
@@ -76,6 +81,18 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       if (!v) return;
       v.camera.setView({ orientation: { heading: 0, pitch: v.camera.pitch, roll: 0 } });
       v.scene.requestRender();
+    },
+    flyToArea(bounds) {
+      const v = viewer.current;
+      if (!v || v.isDestroyed()) return;
+      v.camera.cancelFlight();
+      v.camera.flyTo({ destination: Rectangle.fromDegrees(...bounds), duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2.4 });
+    },
+    flyToStudy(area) {
+      const v = viewer.current;
+      if (!v || v.isDestroyed()) return;
+      v.camera.cancelFlight();
+      v.camera.flyTo({ destination: Cartesian3.fromDegrees(area.centre_longitude, area.centre_latitude, Math.max(5000, area.radius_metres * 13.5)), orientation: { heading: 0, pitch: -CMath.PI_OVER_TWO, roll: 0 }, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2.4 });
     },
   }), []);
 
@@ -121,19 +138,6 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
           destination: Cartesian3.fromDegrees(...positions.opening),
           orientation: { heading: 0, pitch: -CMath.PI_OVER_TWO, roll: 0 },
         });
-        // This pin identifies the documented study centre; it is not an observation.
-        v.entities.add({
-          id: 'study-centre', name: 'Pirkkala development area',
-          position: Cartesian3.fromDegrees(23.645, 61.465),
-          point: { pixelSize: 8, color: Color.fromCssColorString('#b5d7e4'),
-            outlineColor: Color.fromCssColorString('#10171d'), outlineWidth: 3,
-            disableDepthTestDistance: Infinity },
-          label: { text: 'PIRKKALA', font: '12px sans-serif',
-            fillColor: Color.fromCssColorString('#e9f1f3'),
-            style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3,
-            pixelOffset: new Cartesian2(0, -22), disableDepthTestDistance: Infinity },
-          show: false,
-        });
         input = new ScreenSpaceEventHandler(v.scene.canvas);
         input.setInputAction((event: { position: Cartesian2 }) => {
           const picked = v.scene.pick(event.position);
@@ -147,7 +151,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
           const h = v.camera.positionCartographic.height;
           const pin = v.entities.getById('study-centre');
           if (pin) pin.show = !rotating.current && h < 3500000;
-          callbacks.current.onLocation(h > 5000000 ? 'Earth' : h > 2000000 ? 'Europe' : h > 150000 ? 'Finland' : 'Pirkkala');
+          callbacks.current.onLocation(h > 5000000 ? 'Earth' : h > 3000000 ? 'Europe' : h > 300000 ? 'Finland' : callbacks.current.regionLabel ?? 'Local view');
         });
         removeRenderError = v.scene.renderError.addEventListener(() => {
           callbacks.current.onError('The 3D renderer stopped. Reload the page, or enable hardware acceleration in your browser.');
@@ -192,6 +196,22 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   useEffect(() => {
     basemap.current?.setMode(props.mode, props.imagery);
   }, [props.imagery, props.mode, initialized]);
+
+  useEffect(() => {
+    const v = viewer.current;
+    if (!v || !initialized) return;
+    v.entities.removeById('study-centre');
+    const area = props.studyArea;
+    if (area) v.entities.add({
+      id: 'study-centre', name: `${area.development_area} · configured study centre`,
+      position: Cartesian3.fromDegrees(area.centre_longitude, area.centre_latitude),
+      point: { pixelSize: 8, color: Color.fromCssColorString('#b5d7e4'), outlineColor: Color.fromCssColorString('#10171d'), outlineWidth: 3, disableDepthTestDistance: Infinity },
+      label: { text: area.development_area.toUpperCase(), font: '12px sans-serif', fillColor: Color.fromCssColorString('#e9f1f3'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.BLACK, outlineWidth: 3, pixelOffset: new Cartesian2(0, -22), disableDepthTestDistance: Infinity },
+      show: !props.intro && v.camera.positionCartographic.height < 3500000,
+    });
+    v.scene.requestRender();
+    return () => { if (!v.isDestroyed()) { v.entities.removeById('study-centre'); v.scene.requestRender(); } };
+  }, [props.studyArea, initialized, props.intro]);
 
   useEffect(() => {
     const v = viewer.current;

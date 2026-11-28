@@ -159,6 +159,41 @@ button,a{
   color:#91a2ad
 }
 .visual-mode-note{margin:8px 0 14px}
+.analysis-tabs{display:flex;gap:5px;margin:18px 0}
+.analysis-tabs button{flex:1;padding:8px 4px;border:1px solid var(--line);font-size:11px;color:var(--muted)}
+.analysis-tabs button[aria-pressed=true]{background:#22313a;color:var(--accent)}
+.analysis-field,.location-search{display:block;font-size:12px;color:#a5b8c3;margin:16px 0}
+.analysis-field select,.analysis-field textarea,.location-search input{display:block;width:100%;min-width:0;margin-top:7px;border:1px solid var(--line);background:#10171d;color:#dbe6eb;font:inherit;padding:9px}
+.analysis-field select{max-width:100%;text-overflow:ellipsis}
+.analysis-field select[multiple]{font-size:10px}
+.analysis-field textarea{min-height:75px;resize:vertical;line-height:1.6}
+.analysis-ack{display:flex;gap:8px;font-size:12px;line-height:1.7;color:#a5b8c3}
+.analysis-ack input{margin-top:4px;flex-shrink:0;accent-color:var(--accent)}
+.analysis-action{width:100%;justify-content:center;font-size:12px;min-height:40px;margin:16px 0}
+.analysis-comparison{width:100%;border-collapse:collapse;font-size:11px;margin:18px 0}
+.analysis-comparison caption{text-align:left;margin-bottom:10px;color:var(--muted)}
+.analysis-comparison th{font-weight:400;color:var(--muted)}
+.analysis-comparison td,.analysis-comparison th{padding:9px 2px;text-align:right;border-bottom:1px solid var(--line)}
+.analysis-comparison td:first-child,.analysis-comparison th:first-child{text-align:left}
+.registry-entry{padding:12px 0;border-bottom:1px solid var(--line)}
+.registry-entry small{display:block;font-size:11px;line-height:1.7;color:#91a2ad;overflow-wrap:anywhere}
+.info-panel details{margin-top:18px;font-size:12px;line-height:1.7;color:#b6cbd7}
+.info-panel details summary{cursor:pointer}
+.radar-evidence img{display:block;width:100%;height:auto;margin-top:12px}
+.location-selector{position:relative;min-width:0}
+.geo-nav .location-selector .region-button{display:flex;margin-left:0;padding-left:12px;max-width:230px}
+.location-selector .region-button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.location-selector .region-button svg{flex-shrink:0}
+.location-menu{position:fixed;top:84px;right:70px;width:355px;max-width:calc(100vw - 32px);padding:16px;z-index:50;text-align:left;background:#0c1216}
+.location-results{max-height:min(340px,40vh);overflow:auto}
+.geo-nav .location-option{display:block;width:100%;text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--accent)}
+.location-option small{display:block;font-size:10px;color:#91a2ad;line-height:1.7;margin-top:3px}
+.location-menu .panel-footnote{margin-bottom:0}
+.location-menu a{text-decoration:underline}
+.observations-ready input{opacity:1}
+.timeline-labels span{max-width:32%;font-size:9px;letter-spacing:0;line-height:1.4}
+@media(max-width:900px){.location-menu{top:76px;right:16px}}
+@media(max-width:600px){.phase-workspace .geo-nav,.phase-flight .geo-nav{display:flex}.geo-nav>button,.geo-nav>svg{display:none}.geo-nav .location-selector .region-button{max-width:145px;padding-left:8px;font-size:11px;gap:4px}.timeline-labels span:nth-child(2){display:none}}
 .overlay-control{padding:8px 0 12px;border-bottom:1px solid var(--line)}
 .overlay-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
 .overlay-opacity{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:11px;color:#91a2ad}

@@ -15,7 +15,7 @@ export function useBackendEvidence(municipality: Municipality | null, refresh: n
   const [evidence, setEvidence] = useState<EvidenceState>({ scope: '', loading: false, exposure: null, forest: null, roads: null, radar: null });
   const scenarios = useMemo(() => municipality ? municipalScenarios(municipality, catalog?.scenarios ?? []) : catalog?.scenarios ?? [], [municipality, catalog]);
   const scenario = scenarios.find(s => s.scenario_id === scenarioId) ?? (municipality ? scenarios[0] ?? null : null);
-  const time = timeSelection?.id === scenario?.scenario_id && scenario?.available_weather_timestamps_utc.includes(timeSelection.time) ? timeSelection.time : '';
+  const time = timeSelection && timeSelection.id === scenario?.scenario_id && scenario?.available_weather_timestamps_utc.includes(timeSelection.time) ? timeSelection.time : '';
   const scope = `${municipality?.id ?? 'finland'}:${scenario?.scenario_id ?? ''}:${time}:${refresh}`;
   useEffect(() => {
     const controller = new AbortController();
@@ -38,7 +38,7 @@ export function useBackendEvidence(municipality: Municipality | null, refresh: n
       if (controller.signal.aborted) return;
       const e = exposure.status === 'fulfilled' && exposure.value.configuration.scenario_id === scenario.scenario_id && (!time || Date.parse(exposure.value.weather.reading.timestamp_utc) === Date.parse(time)) ? exposure.value : null;
       // Geometry may not be attributed to another study when summary identity cannot be checked.
-      setEvidence({ scope, loading: false, exposure: e, forest: e && forest.status === 'fulfilled' ? forest.value : null, roads: e && roads.status === 'fulfilled' ? roads.value : null, radar: radar.status === 'fulfilled' && radar.value.scenario_id === scenario.scenario_id ? radar.value : null });
+      setEvidence({ scope, loading: false, exposure: e, forest: e && forest.status === 'fulfilled' && Date.parse(forest.value.timestamp_utc) === Date.parse(e.weather.reading.timestamp_utc) ? forest.value : null, roads: e && roads.status === 'fulfilled' ? roads.value : null, radar: radar.status === 'fulfilled' && radar.value.scenario_id === scenario.scenario_id ? radar.value : null });
     });
     return () => controller.abort();
   }, [scope, scenario, time, capabilities]);

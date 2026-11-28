@@ -14,7 +14,7 @@ npm run dev
 
 Open http://127.0.0.1:5173. The default backend URL is http://127.0.0.1:8000, matching the repository's documented FastAPI command and allowed CORS origin. Start the backend separately using the root README instructions. The globe and navigation work without the backend.
 
-Optional: copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_BASE_URL`. An empty value uses the same origin. Restart Vite after changing variables.
+Optional: copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_BASE_URL` to the backend origin or its `/api/v1` base. An empty value uses the same origin. Restart Vite after changing variables. GitHub contains backend code, not a running API or the teammate’s ignored local data artifacts. See [the inspected backend and integration notes](docs/BACKEND_INTEGRATION.md).
 
 `VITE_CESIUM_ION_TOKEN` is optional. Use only a **public read-only, URL-restricted** token. All `VITE_` variables are browser-visible; never supply private credentials. Without ion, Esri World Imagery supplies geographic context and the terrain is an ellipsoid. A bundled Natural Earth II basemap remains underneath and is used if the external imagery provider reports a failure. The local fallback is low-resolution and is not high-detail satellite imagery. Provider credits remain visible in Cesium. Imagery is not historical storm evidence; its acquisition dates are not asserted.
 
@@ -23,17 +23,18 @@ Optional: copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_AP
 - One persistent WebGL globe, atmosphere, starfield and slow intro rotation.
 - Europe-facing opening view and skippable Europe → Finland camera flight; reduced-motion users enter directly.
 - Original Team NSI logo preserved under `public/branding/`, with transparent full-colour and silver-blue derivatives for the landing and workspace headers. See [branding notes](public/branding/README.md).
-- Geographic navigation, Pirkkala study-centre inspection, zoom, north reset and fullscreen.
+- Finland overview, searchable official Finnish/Swedish municipality names and source camera extents, backend-selected study centres, zoom, north reset and fullscreen. Municipality navigation never implies analytical coverage.
 - Collapsible layer/evidence panels with Satellite, Night, Analytical, Weather, Environmental and Terrain modes in the existing layer panel. Switching modes preserves the current camera and viewer.
 - Independent visibility and opacity for available FMI station, Copernicus road-buffer tree-cover and OSM road overlays; selecting their real geometry opens source/measurement evidence in the existing information panel.
-- Typed, runtime-validated adapters for existing health, dataset, exposure and network read endpoints. Requests time out after eight seconds, cancel on teardown and retry only on user refresh.
+- Typed, runtime-validated adapters for capabilities, scenario catalog, source datasets, exposure/network geometry and optional Sentinel-1 previews. Metadata requests time out after 15 seconds, cancel on teardown and retry on explicit refresh/selection.
 - Dataset file/validation status, source links, units, CRS, reference years, observation/retrieval times, attribution and limitations. Null metadata stays unknown. Only real-category dataset metadata is shown.
-- Historical timeline shell with explicit disconnected state. Playback, pause, reset and scrubbing remain disabled: connecting the existing backend time-series endpoint is outside this visualization update.
+- Historical timeline using only the catalog’s actual stored observation timestamps, with playback, pause, reset and scrubbing when evidence is available. No interpolation or live-monitoring claims.
+- Existing Scenario Overview panel with historical findings, latest available dataset metadata and explicit backend rehearsal, population-accessibility and deterministic advisory steps. Calculation POSTs allow 60 seconds; dependent results are invalidated on changes. No frontend simulation engine or automatic road-failure prediction.
 - Responsive layouts, keyboard focus styling, map guide, WebGL failure state, offline metadata states and external imagery fallback.
 
 ## Data boundary
 
-The documented study centre is longitude **23.645**, latitude **61.465**, with a **1 km development radius**, from `data/scenarios/hannes_2025.json`. The marker is a navigation annotation, not a measured observation. No approximate analysis boundary is drawn. It does not represent all of Pirkkala or Pirkanmaa.
+The inspected backend currently supplies only a **1 km development area around Pirkkala**, from `data/scenarios/hannes_2025.json`. Study identity, coordinates and radius are read from the running backend catalog; Pirkkala is not a frontend default. The marker is a navigation annotation, not a measured observation. It does not represent all of Pirkkala or Pirkanmaa. Other municipalities remain geographic views until the backend supplies studies for them.
 
 The weather window is **26–28 December 2025 in Europe/Helsinki**, equivalent to `[2025-12-25T22:00:00Z, 2025-12-28T22:00:00Z)`. Timestamps returned by the API display in Finland time. This is retrospective evidence, not forecasts, predictions or a simulation.
 
@@ -41,7 +42,7 @@ This checkout contains registry metadata but no processed dataset files. The mer
 
 Weather uses the stored summary's distinct gust and mean-wind values. A marker is created only when the real, currently validated FMI dataset metadata supplies a point extent in EPSG:4326 with matching station identity. One station does not justify a heatmap or spatial interpolation. Environmental colouring uses documented `tree_cover_mean_percent`/`tree_mean` values on the backend's original road-buffer geometry, with a 0–100% legend. It is not a continuous forest raster or storm-damage layer. Null/missing values stay unavailable (grey), distinct from valid zero. Road geometry is a contemporary OSM baseline, not historical storm closures. Only EPSG:4326 longitude/latitude coordinates are accepted; projected coordinates are rejected rather than relabelled. Pages are bounded at 5,000 features / 250,000 coordinate positions and any partial page is labelled.
 
-AI and saved simulation workflows are not connected to this interface. No live feed, raster API, predicted hazard, synthetic observation, population impact or spatial weather variation is invented.
+Explicit rehearsal and population/advisory actions use the existing Python APIs, never a browser-side replacement model. Preparedness is local deterministic advice requiring human review, not generative AI or operational approval. No live feed, raster API, predicted hazard, synthetic observation, population impact or spatial weather variation is invented.
 
 ## Basemap sources and rendering
 

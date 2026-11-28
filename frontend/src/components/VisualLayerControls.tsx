@@ -17,7 +17,7 @@ export default function VisualLayerControls(p: Props) {
     <div className="visual-mode-grid" role="group" aria-label="Earth visualization modes">
       {visualModes.map(mode => <button key={mode.id} aria-pressed={p.mode === mode.id} title={mode.description} onClick={() => p.onMode(mode.id)}>{mode.label}</button>)}
     </div>
-    <p className="visual-mode-note" role="status">{visualModes.find(mode => mode.id === p.mode)?.description}{p.mode === 'terrain' && !p.terrainAvailable ? ' Elevation unavailable; showing the ellipsoid.' : ''}</p>
+    <p className="visual-mode-note" role="status">{visualModes.find(mode => mode.id === p.mode)?.description}{p.mode === 'terrain' && !p.terrainAvailable ? ' Elevation unavailable; showing the ellipsoid.' : ''}{p.mode === 'weather' && !p.availability.weather.ready ? ' No verified station observation is available for this selection; only basemap styling is shown.' : ''}{p.mode === 'environmental' && !p.availability.forest.ready ? ' No verified environmental overlay is available for this selection; only basemap styling is shown.' : ''}</p>
   </>;
 }
 

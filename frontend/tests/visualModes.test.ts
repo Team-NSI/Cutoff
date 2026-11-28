@@ -17,7 +17,8 @@ test('all six modes are present; dark modes change styling without claiming scie
   assert.equal(new Set(visualModes.map(mode => mode.id)).size, 6);
   assert.ok(basemapStyle('analytical').brightness < basemapStyle('satellite').brightness);
   assert.ok(basemapStyle('analytical').saturation < 1);
-  assert.deepEqual(basemapStyle('weather'), basemapStyle('environmental'));
+  assert.notDeepEqual(basemapStyle('weather'), basemapStyle('environmental'));
+  assert.notDeepEqual(basemapStyle('terrain'), basemapStyle('satellite'));
 });
 test('geographic pages retain coordinates and explicitly report partial pages', () => {
   const data = { ...page(), total: 2 };

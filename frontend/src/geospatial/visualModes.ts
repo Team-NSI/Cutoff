@@ -11,8 +11,15 @@ export const visualModes: { id: VisualMode; label: string; description: string }
 
 export const NIGHT_IMAGERY_URL = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_CityLights_2012/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg';
 export function basemapStyle(mode: VisualMode) {
-  const dark = ['analytical', 'weather', 'environmental'].includes(mode);
-  return { brightness: dark ? 0.38 : 1, saturation: dark ? 0.08 : 1, contrast: dark ? 1.12 : 1.04, gamma: 1 };
+  const styles = {
+    satellite: { brightness: 1, saturation: 1, contrast: 1.04, gamma: 1 },
+    night: { brightness: 1, saturation: 1, contrast: 1, gamma: 1 },
+    analytical: { brightness: 0.38, saturation: 0.08, contrast: 1.12, gamma: 1 },
+    weather: { brightness: 0.48, saturation: 0.16, contrast: 1.08, gamma: 1 },
+    environmental: { brightness: 0.62, saturation: 0.55, contrast: 1.08, gamma: 1 },
+    terrain: { brightness: 0.95, saturation: 0.82, contrast: 1.14, gamma: 1 },
+  };
+  return styles[mode];
 }
 
 export interface GeographicFeature {

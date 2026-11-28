@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 
 // Navigation only: source geometry is never used for exposure or population analysis.
-const sourcePath = new URL('../public/navigation/municipalities-2026-source.geojson', import.meta.url);
+const sourcePath = new URL('../public/navigation/municipalities-2026-source.json', import.meta.url);
 const bytes = fs.readFileSync(sourcePath);
 const source = JSON.parse(bytes);
 if (source.type !== 'FeatureCollection' || source.numberReturned !== source.features.length || source.numberMatched !== source.features.length) throw Error('Incomplete municipality source');

@@ -1,15 +1,19 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight, Check, ChevronLeft, ChevronRight, Compass,
   Eye, EyeOff, Globe2, Info, Layers3, Maximize, Minus, Mountain,
-  Pause, Play, Plus, RotateCcw, Satellite, Wind, X, Keyboard, LocateFixed,
+  Plus, RotateCcw, Satellite, Wind, X, Keyboard,
 } from 'lucide-react';
 import type { Destination, GlobeHandle } from './components/Globe';
-import { api } from './api/client';
-import { displayTime, safeSourceUrl, type Availability, type Dataset } from './api/contracts';
+import { displayTime, safeSourceUrl, type Dataset } from './api/contracts';
 import VisualLayerControls, { OverlayLayerControls, type OverlayAvailability } from './components/VisualLayerControls';
-import { stationLocation, treePercentage, type GeographicPage, type OverlayId, type VisualMode, type WeatherEvidence } from './geospatial/visualModes';
+import { stationLocation, treePercentage, type GeographicPage, type OverlayId, type VisualMode } from './geospatial/visualModes';
 import type { OverlayControls, OverlaySelection } from './geospatial/OverlayManager';
+import { useBackendEvidence } from './api/useBackendEvidence';
+import type { Municipality, Scenario } from './api/analysis';
+import LocationSelector from './components/LocationSelector';
+import ScenarioOverview from './components/ScenarioOverview';
+import ObservationTimeline from './components/ObservationTimeline';
 
 const Globe = lazy(() => import('./components/Globe'));
 
@@ -18,7 +22,7 @@ const catalog = [
   { id: 'tree_cover_density', name: 'Tree cover density', note: 'Copernicus · environmental context', icon: Layers3 },
   { id: 'ghsl_population', name: 'Residential population', note: 'GHSL · modelled baseline', icon: Layers3 },
   { id: 'luke_forest', name: 'Forest height', note: 'Luke · optional context', icon: Layers3 },
-  { id: 'osm_roads', name: 'Road network', note: 'OpenStreetMap · current snapshot', icon: Layers3 },
+  { id: 'osm_roads', name: 'Road network', note: 'OpenStreetMap · source network', icon: Layers3 },
 ];
 
 export default function App() {
@@ -31,11 +35,8 @@ export default function App() {
   const [imageryName, setImageryName] = useState('Loading bundled imagery…');
   const [mode, setMode] = useState<VisualMode>('satellite');
   const [overlays, setOverlays] = useState<OverlayControls>({ weather: { visible: false, opacity: 0.9 }, forest: { visible: false, opacity: 0.65 }, roads: { visible: false, opacity: 0.8 } });
-  const [forestData, setForestData] = useState<GeographicPage | null>(null);
-  const [roadData, setRoadData] = useState<GeographicPage | null>(null);
-  const [weatherEvidence, setWeatherEvidence] = useState<WeatherEvidence | null>(null);
-  const [overlayAvailability, setOverlayAvailability] = useState<Record<OverlayId, OverlayAvailability>>({ weather: { ready: false, note: 'Backend observations not connected' }, forest: { ready: false, note: 'Backend tree-cover layer not connected' }, roads: { ready: false, note: 'Backend network not connected' } });
   const [overlaySelection, setOverlaySelection] = useState<OverlaySelection | null>(null);
+  const [overlayFailures, setOverlayFailures] = useState<{ scope: string; kinds: OverlayId[] }>({ scope: '', kinds: [] });
   const [terrain, setTerrain] = useState(false);
   const [terrainReady, setTerrainReady] = useState(false);
   const [terrainError, setTerrainError] = useState(false);
@@ -44,11 +45,16 @@ export default function App() {
   const [help, setHelp] = useState(false);
   const [location, setLocation] = useState('Earth');
   const [selected, setSelected] = useState<string | null>(null);
-  const [availability, setAvailability] = useState<Availability | null>(null);
-  const [apiState, setApiState] = useState<'loading' | 'online' | 'offline'>('loading');
-  const [apiError, setApiError] = useState('');
-  const [registryError, setRegistryError] = useState('');
   const [refresh, setRefresh] = useState(0);
+  const [municipality, setMunicipality] = useState<Municipality | null>(null);
+  const backend = useBackendEvidence(municipality, refresh);
+  const availability = backend.availability;
+  const [exerciseMap, setExerciseMap] = useState<{ scope: string; page: GeographicPage | null } | null>(null);
+  const showExerciseRoads = useCallback((scope: string, page: GeographicPage | null) => setExerciseMap({ scope, page }), []);
+  const forestData = backend.evidence.forest;
+  const roadData = (exerciseMap?.scope === backend.scope ? exerciseMap.page : null) ?? backend.evidence.roads;
+  const weatherEvidence = backend.evidence.exposure?.weather ?? null;
+  const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
   const [notice, setNotice] = useState('');
   const guideRef = useRef<HTMLElement>(null);
   const tokenAvailable = Boolean(import.meta.env.VITE_CESIUM_ION_TOKEN?.trim());
@@ -59,40 +65,17 @@ export default function App() {
   const longitude = weatherPosition?.[0], latitude = weatherPosition?.[1];
   const overlayData = useMemo(() => ({ forest: forestData, roads: roadData, weather: weatherEvidence && longitude !== undefined && latitude !== undefined ? { reading: weatherEvidence.reading, position: [longitude, latitude] as [number, number] } : null }), [forestData, roadData, weatherEvidence, longitude, latitude]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    setApiState('loading'); setApiError(''); setRegistryError(''); setAvailability(null);
-    void Promise.allSettled([api.health(controller.signal), api.datasets(controller.signal)]).then(([health, data]) => {
-      if (controller.signal.aborted) return;
-      setApiState(health.status === 'fulfilled' ? 'online' : 'offline');
-      if (health.status === 'rejected') setApiError('The backend did not respond with a valid health response.');
-      if (data.status === 'fulfilled') setAvailability(data.value);
-      else setRegistryError('Dataset information is unavailable. Check the backend connection and try again.');
-    });
-    return () => controller.abort();
-  }, [refresh]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setForestData(null); setRoadData(null); setWeatherEvidence(null); setOverlaySelection(null);
-    setOverlayAvailability({ weather: { ready: false, note: availability ? 'Checking verified historical observations…' : 'Backend observations unavailable' }, forest: { ready: false, note: availability ? 'Checking real tree-cover statistics…' : 'Backend tree-cover layer unavailable' }, roads: { ready: false, note: availability ? 'Checking baseline geometry…' : 'Backend network unavailable' } });
-    if (!availability) return () => controller.abort();
-    void Promise.allSettled([api.weatherEvidence(controller.signal), api.forest(controller.signal), api.roads(controller.signal)]).then(([weather, forest, roads]) => {
-      if (controller.signal.aborted) return;
-      const w = weather.status === 'fulfilled' ? weather.value : null;
-      const f = forest.status === 'fulfilled' ? forest.value : null;
-      const r = roads.status === 'fulfilled' ? roads.value : null;
-      const fReady = !!f && f.features.some(feature => treePercentage(feature.properties) !== null);
-      const position = stationLocation(availability.datasets.find(d => d.dataset_id === 'fmi_weather'), w?.reading.station_id);
-      setWeatherEvidence(w); setForestData(fReady ? f : null); setRoadData(r && r.features.length ? r : null);
-      setOverlayAvailability({
-        weather: { ready: !!w && !!position, note: w ? position ? 'FMI · verified historical station location' : 'Measurements available; verified station coordinates unavailable' : 'Historical observation artifacts unavailable' },
-        forest: { ready: fReady, note: fReady ? `Copernicus 2018 · ${w ? `${w.bufferMetres} m road buffers` : 'source road-buffer geometry'}${f!.total > f!.features.length ? ' · partial page' : ''}` : 'Validated tree-cover geometry unavailable' },
-        roads: { ready: !!r?.features.length, note: r?.features.length ? `OpenStreetMap · current baseline${r.total > r.features.length ? ' · partial page' : ''}` : 'Validated road geometry unavailable' },
-      });
-    });
-    return () => controller.abort();
-  }, [availability]);
+  const overlayAvailability = useMemo<Record<OverlayId, OverlayAvailability>>(() => {
+    const unavailable = backend.scenario ? 'Evidence is currently unavailable for this study' : 'Choose an available analytical study';
+    const failed = (kind: OverlayId) => overlayFailures.scope === backend.scope && overlayFailures.kinds.includes(kind);
+    const fReady = !!forestData?.features.some(f => treePercentage(f.properties) !== null);
+    return {
+      weather: { ready: !!weatherEvidence && !!weatherPosition && !failed('weather'), note: failed('weather') ? 'This layer could not be displayed' : weatherEvidence ? weatherPosition ? 'FMI · historical station observation' : 'Observation available; verified station location unavailable' : unavailable },
+      forest: { ready: fReady && !failed('forest'), note: failed('forest') ? 'This layer could not be displayed' : fReady ? `Source tree-cover statistics · ${weatherEvidence?.bufferMetres ?? 'source'} m road buffers${forestData!.total > forestData!.features.length ? ' · partial layer' : ''}` : unavailable },
+      roads: { ready: !!roadData?.features.length && !failed('roads'), note: failed('roads') ? 'This layer could not be displayed' : roadData?.features.length ? `Source road geometry${exerciseMap?.scope === backend.scope && exerciseMap.page ? ' · exercise assumptions shown' : ' · baseline'}${roadData.total > roadData.features.length ? ' · partial layer' : ''}` : unavailable },
+    };
+  }, [backend.scenario, backend.scope, forestData, roadData, weatherEvidence, longitude, latitude, exerciseMap, overlayFailures]);
+  useEffect(() => { setOverlaySelection(null); setSelected(null); }, [municipality?.id, backend.scenario?.scenario_id, backend.time]);
 
   useEffect(() => () => flightTimers.current.forEach(clearTimeout), []);
   useEffect(() => {
@@ -113,6 +96,7 @@ export default function App() {
   }, [help]);
 
   function enter(skip = false) {
+    setMunicipality(null); backend.setScenarioId('');
     flightTimers.current.forEach(clearTimeout);
     if (skip || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setPhase('workspace'); globe.current?.flyTo('finland', true); return;
@@ -126,6 +110,15 @@ export default function App() {
   function navigate(value: Destination) {
     flightTimers.current.forEach(clearTimeout);
     setPhase('workspace'); globe.current?.flyTo(value);
+  }
+  function chooseMunicipality(value: Municipality | null) {
+    flightTimers.current.forEach(clearTimeout); setMunicipality(value); backend.setScenarioId(''); setPhase('workspace'); setOverlaySelection(null); setSelected(null); setInfoOpen(true);
+    if (innerWidth < 900) setLayersOpen(false);
+    if (value) globe.current?.flyToArea(value.bounds); else globe.current?.flyTo('finland');
+  }
+  function chooseStudy(value: Scenario) {
+    flightTimers.current.forEach(clearTimeout); backend.setScenarioId(value.scenario_id); setPhase('workspace'); setSelected(null); setOverlaySelection(null); setInfoOpen(true); globe.current?.flyToStudy(value.study_area);
+    if (innerWidth < 900) setLayersOpen(false);
   }
   async function fullscreen() {
     try {
@@ -150,12 +143,12 @@ export default function App() {
   function changeTerrain(enabled: boolean) { setTerrain(enabled); setTerrainError(false); if (!enabled || !terrain) setTerrainReady(false); }
 
   return <main className={`app phase-${phase}`}>
-    <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData}
+    <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData} studyArea={backend.scenario?.study_area ?? null} regionLabel={municipality?.name ?? backend.scenario?.study_area.development_area ?? null}
       onReady={() => setReady(true)} onError={setRenderError} onImagery={setImageryName}
       onTerrain={ok => { setTerrainReady(ok); if (!ok) { setTerrain(false); setTerrainError(true); } }}
       onPick={() => inspect(null)} onLocation={setLocation}
       onOverlayPick={selection => { setOverlaySelection(selection); setInfoOpen(true); if (innerWidth < 900) setLayersOpen(false); }}
-      onOverlayError={kind => setOverlayAvailability(current => ({ ...current, [kind]: { ready: false, note: 'Geographic layer could not be rendered' } }))} /></Suspense>
+      onOverlayError={kind => setOverlayFailures(current => ({ scope: backend.scope, kinds: [...new Set([...(current.scope === backend.scope ? current.kinds : []), kind])] }))} /></Suspense>
     <div className="map-vignette" aria-hidden="true" />
 
     <header className="topbar">
@@ -167,10 +160,10 @@ export default function App() {
         <nav className="geo-nav" aria-label="Geographic navigation">
           <button onClick={() => navigate('earth')}>Earth</button><ChevronRight size={13} />
           <button onClick={() => navigate('europe')}>Europe</button><ChevronRight size={13} />
-          <button className="active" onClick={() => navigate('finland')}>Finland</button>
-          <button className="region-button" onClick={() => navigate('pirkkala')}><LocateFixed size={14} /> Pirkkala</button>
+          <button className={!municipality && !backend.scenario ? 'active' : ''} onClick={() => chooseMunicipality(null)}>Finland</button>
+          <LocationSelector selected={municipality} scenarios={backend.catalog?.scenarios ?? []} onSelect={chooseMunicipality} />
         </nav>
-        <div className="header-actions"><span className={`connection ${apiState}`}><i />{apiState === 'online' ? 'API connected' : apiState === 'loading' ? 'Connecting' : 'API offline'}</span>
+        <div className="header-actions">
           <button className="icon-button" onClick={() => void fullscreen()} aria-label="Toggle fullscreen"><Maximize size={17} /></button>
         </div>
       </> : <div className="intro-header-right"><span>SPACE-ENABLED CRISIS RESPONSE</span><button onClick={() => enter(true)} disabled={!ready}>Enter the Rehearsal <span aria-hidden="true">→</span></button></div>}
@@ -188,7 +181,7 @@ export default function App() {
     {phase === 'intro' && <footer className="intro-footer"><span>TEAM NSI <span className="divider">/</span> 12TH CASSINI HACKATHON</span><span className="orbit-hint"><span className="orbit-line" /> ONE PLANET. A SHARED RESPONSIBILITY.</span><span className="drag-hint">DRAG TO EXPLORE <Compass size={15} /></span></footer>}
 
     {workspace && <div className="workspace-ui">
-      <div className="workspace-title"><span className="eyebrow">FINLAND / ENVIRONMENTAL EVIDENCE</span><h1>A rehearsal starts<br />with understanding.</h1><p>Hannes · 26–28 December 2025 · historical context</p></div>
+      <div className="workspace-title"><span className="eyebrow">FINLAND / ENVIRONMENTAL EVIDENCE</span><h1>A rehearsal starts<br />with understanding.</h1><p>{backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
       <div className="panel-toggles"><button className={layersOpen ? 'selected' : ''} onClick={() => { setLayersOpen(!layersOpen); if (innerWidth < 900) setInfoOpen(false); }}><Layers3 size={16} /> Layers</button><button className={infoOpen ? 'selected' : ''} onClick={() => { setInfoOpen(!infoOpen); if (innerWidth < 900) setLayersOpen(false); }}><Info size={16} /> Evidence</button></div>
 
       {layersOpen && <aside className="layer-panel panel" aria-label="Map layers">
@@ -205,43 +198,29 @@ export default function App() {
             <item.icon size={16} /><span><strong>{item.name}</strong><small>{d ? `${d.status} · ${d.local_file_exists ? 'local file' : 'no local file'}` : item.note}</small></span><ChevronRight size={14} />
           </button>;
         })}
-        <p className="panel-footnote">Basemap styling and lighting are visual presentation. Scientific overlays require verified backend data. Provider credits remain on the map.</p>
-        <button className="text-button retry" disabled={apiState === 'loading'} onClick={() => setRefresh(x => x + 1)}><RotateCcw size={13} />{apiState === 'loading' ? 'Checking registry…' : 'Refresh availability'}</button>
+        <p className="panel-footnote">Basemap styling is visual presentation. Scientific overlays apply only to their documented study coverage. Provider credits remain on the map.</p>
+        <button className="text-button retry" disabled={backend.loading} onClick={() => setRefresh(x => x + 1)}><RotateCcw size={13} />{backend.loading ? 'Checking available evidence…' : 'Refresh availability'}</button>
       </aside>}
 
       {infoOpen && <aside className="info-panel panel" aria-label="Selected evidence">
         <div className="panel-heading"><h2>{overlaySelection ? 'Map evidence' : selected ? 'Dataset evidence' : 'Scenario Overview'}</h2><button className="icon-button" onClick={() => setInfoOpen(false)} aria-label="Close evidence panel"><X size={16} /></button></div>
-        {overlaySelection ? <MapEvidence selection={overlaySelection} datasets={realDatasets} /> : selected ? <DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={apiState === 'loading'} /> : <>
-          <div className="context-kicker">PIRKANMAA / FINLAND</div><h3>Pirkkala</h3><p className="panel-description">A local perspective on civil resilience.</p>
-          <button className="area-link" title="Focus the documented scenario area; affected locations have not been established." onClick={() => navigate('pirkkala')}><LocateFixed size={15} /> Locate affected area <ArrowUpRight size={14} /></button>
-          <dl className="metadata"><div><dt>Study centre</dt><dd>61.465° N, 23.645° E</dd></div><div><dt>Development radius</dt><dd>1 km · documented area</dd></div><div><dt>Weather window</dt><dd>26–28 Dec 2025 · Finland</dd></div><div><dt>Display coordinates</dt><dd>WGS 84 · EPSG:4326</dd></div></dl>
-          <div className="evidence-note"><Info size={15} /><p>Historical evidence, not a forecast. The development area is not the entire municipality. Affected locations have not been established.</p></div>
-          <div className="section-label section-divider">DATA CONNECTION</div>
-          <p className="panel-description">{registryError || (availability ? `${realDatasets.length} real dataset entries reported by the backend.` : 'Checking the local dataset registry…')}</p>
-          {apiError && <p className="muted-note">{apiError}</p>}
-          {availability?.limitations.map(l => <p className="muted-note" key={l}>{l}</p>)}
-          <div className="future-note"><span>REHEARSAL & AI</span><p>Simulation and AI explanations are not connected to this interface.</p></div>
-        </>}
+        {overlaySelection ? <MapEvidence selection={overlaySelection} datasets={realDatasets} /> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} />}
       </aside>}
 
       <div className="map-controls" aria-label="Map controls">
         <button onClick={() => globe.current?.north()} aria-label="Orient map north"><Compass size={20} /><small>N</small></button>
         <span /><button onClick={() => globe.current?.zoom(1)} aria-label="Zoom in"><Plus size={19} /></button><button onClick={() => globe.current?.zoom(-1)} aria-label="Zoom out"><Minus size={19} /></button>
-        <span /><button onClick={() => navigate('finland')} aria-label="Reset camera to Finland"><Globe2 size={18} /></button>
+        <span /><button onClick={() => chooseMunicipality(null)} aria-label="Reset camera to Finland"><Globe2 size={18} /></button>
       </div>
 
-      <section className="timeline panel" aria-label="Historical observation timeline">
-        <div className="timeline-top"><div><span className="timeline-title">HANNES <span>/</span> HISTORICAL OBSERVATIONS</span><p>26–28 Dec 2025 <span>Europe/Helsinki · UTC+02:00</span></p></div><span className="timeline-status">Timeline not connected</span></div>
-        <div className="timeline-track"><div className="playback-controls"><button disabled aria-label="Play observations — requires observation series"><Play size={17} /></button><button disabled aria-label="Pause observations — requires observation series"><Pause size={15} /></button><button disabled aria-label="Reset observations — requires observation series"><RotateCcw size={15} /></button></div><div className="scrubber"><input type="range" min="0" max="1" value="0" disabled aria-label="Observation time — no series available" readOnly /><div className="timeline-labels"><span>26 DEC</span><span>27 DEC</span><span>28 DEC</span></div></div></div>
-        <p className="timeline-footnote">Playback controls are not connected to a time series. Available station evidence can be inspected in Weather mode.</p>
-      </section>
+      <ObservationTimeline backend={backend} />
       <footer className="map-footer"><span><i /> {location} <span className="divider">/</span> {imagery ? 'IMAGERY' : 'ELLIPSOID'}</span><button onClick={() => setHelp(true)}><Keyboard size={14} /> Map guide</button><span>NSI / CASSINI</span></footer>
     </div>}
 
     {phase === 'flight' && <div className="flight-label"><span className="eyebrow">A CLOSER PERSPECTIVE</span><span>Earth / Europe / Finland</span><button onClick={() => enter(true)}>Finish flight <ChevronRight size={14} /></button></div>}
     {renderError && <div role="alert" className="render-error"><Globe2 size={24} /><h2>Earth could not be displayed</h2><p>{renderError}</p><button className="primary" onClick={() => window.location.reload()}>Reload</button>{!workspace && <button className="text-button" onClick={() => enter(true)}>Open evidence workspace</button>}</div>}
     {notice && <div className="toast" role="status">{notice}<button className="icon-button" onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
-    {help && <div className="dialog-backdrop" onClick={() => setHelp(false)}><section ref={guideRef} className="guide panel" role="dialog" aria-modal="true" aria-labelledby="guide-title" onClick={e => e.stopPropagation()}><div className="panel-heading"><h2 id="guide-title">Explore the map</h2><button autoFocus className="icon-button" onClick={() => setHelp(false)} aria-label="Close map guide"><X size={18} /></button></div><p>Drag to orbit. Scroll or use + / − to zoom. Right-drag to tilt. Use the compass to orient north.</p><p>Select the Pirkkala marker to inspect the documented study context. Select a dataset to inspect its source, units, timestamps and limitations.</p><p>Basemap imagery is geographic context, not historical Hannes imagery. No hazards, impacts or live observations are inferred from it.</p><button className="primary" onClick={() => setHelp(false)}><Check size={16} /> Got it</button></section></div>}
+    {help && <div className="dialog-backdrop" onClick={() => setHelp(false)}><section ref={guideRef} className="guide panel" role="dialog" aria-modal="true" aria-labelledby="guide-title" onClick={e => e.stopPropagation()}><div className="panel-heading"><h2 id="guide-title">Explore the map</h2><button autoFocus className="icon-button" onClick={() => setHelp(false)} aria-label="Close map guide"><X size={18} /></button></div><p>Drag to orbit. Scroll or use + / − to zoom. Right-drag to tilt. Use the compass to orient north.</p><p>Search for a municipality to navigate. Select an available study to inspect its historical evidence, dataset dates and explicit what-if exercises.</p><p>Basemap imagery is geographic context. Historical observations, exploratory radar differences and hypothetical consequences are distinct; none establishes live monitoring or a validated storm prediction.</p><button className="primary" onClick={() => setHelp(false)}><Check size={16} /> Got it</button></section></div>}
   </main>;
 }
 
@@ -253,12 +232,12 @@ function MapEvidence({ selection, datasets }: { selection: OverlaySelection; dat
     ? [['Mean tree cover', treePercentage(p) === null ? 'Unavailable' : `${treePercentage(p)!.toFixed(2)} %`], ['Reference year', String(p.tree_reference_year ?? source?.reference_year ?? 'Not documented')], ['Buffer width', typeof p.buffer_metres === 'number' ? `${p.buffer_metres} m` : 'See source metadata']]
     : selection.kind === 'weather'
       ? [['Station ID', String(p.station_id)], ['Gust', typeof p.wind_gust_mps === 'number' ? `${p.wind_gust_mps} m/s` : 'Unavailable'], ['Mean wind', typeof p.ordinary_wind_speed_mps === 'number' ? `${p.ordinary_wind_speed_mps} m/s` : 'Unavailable'], ['Observation', displayTime(typeof p.timestamp_utc === 'string' ? p.timestamp_utc : null)]]
-      : [['Edge ID', String(p.edge_id ?? 'Not documented')], ['Metric length', typeof p.metric_length_m === 'number' ? `${p.metric_length_m.toFixed(1)} m` : 'Not documented']];
+      : [['Road reference', String(p.physical_segment_id ?? p.edge_id ?? 'Not documented')], ['Metric length', typeof p.metric_length_m === 'number' ? `${p.metric_length_m.toFixed(1)} m` : 'Not documented'], ...(p.hypothetical_change_applied === true ? [['Exercise assumption', String(p.hypothetical_reason ?? 'Hypothetically unavailable')]] as [string,string][] : [])];
   const link = safeSourceUrl(source?.source_url ?? null);
   return <>
     <div className="context-kicker">{source?.provider ?? sourceId}</div><h3>{selection.title}</h3>
     <dl className="metadata">{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    <div className="evidence-note"><Info size={15} /><p>{selection.kind === 'forest' ? 'Mean tree cover in source road buffers. This is not continuous forest coverage or a storm damage map. Grey means unavailable, not zero.' : selection.kind === 'weather' ? 'Historical station observation. Gust and mean wind are distinct. No heatmap or road-level wind field is inferred.' : 'Current OSM baseline geometry, not observed historical closures or verified accessibility.'}</p></div>
+    <div className="evidence-note"><Info size={15} /><p>{selection.kind === 'forest' ? 'Mean tree cover in source road buffers. This is not continuous forest coverage or a storm damage map. Grey means unavailable, not zero.' : selection.kind === 'weather' ? 'Historical station observation. Gust and mean wind are distinct. No heatmap or road-level wind field is inferred.' : p.hypothetical_change_applied === true ? 'Explicit hypothetical road unavailability in this exercise, not observed historical damage or verified current passability.' : 'Source OSM geometry, not observed historical closures or verified accessibility.'}</p></div>
     {source?.limitations.map((value, i) => <p className="limitation" key={i}>{value}</p>)}
     <p className="attribution">{source?.attribution ?? source?.provider ?? sourceId}</p>
     <p className="muted-note">License: {source?.license ?? 'Not documented'}</p>
@@ -272,9 +251,10 @@ function DatasetDetails({ dataset: d, name, registryError, loading }: { dataset?
   return <>
     <div className="context-kicker">{d.provider ?? 'PROVIDER NOT DOCUMENTED'}</div><h3>{d.name}</h3><p className="panel-description">{d.description ?? 'No description documented.'}</p>
     <div className={`dataset-status status-${d.status}`}><span />{d.status}<small>{d.validation_current ? 'Validation current' : 'Not currently validated'}</small></div>
-    <dl className="metadata"><div><dt>Local file</dt><dd>{d.local_file_exists ? 'Present on backend' : 'Unavailable on backend'}</dd></div><div><dt>Map layer</dt><dd>Data endpoint pending</dd></div><div><dt>Reference year</dt><dd>{d.reference_year ?? 'Not documented'}</dd></div><div><dt>Source CRS</dt><dd>{d.crs ?? 'Not documented'}</dd></div><div><dt>Resolution</dt><dd>{d.spatial_resolution ?? 'Not documented'}</dd></div><div><dt>Units</dt><dd>{d.units ? Object.entries(d.units).map(([k, v]) => `${k}: ${v ?? 'unknown'}`).join(' · ') : 'Not documented'}</dd></div><div><dt>Observations from</dt><dd>{displayTime(d.observation_start)}</dd></div><div><dt>Observations to</dt><dd>{displayTime(d.observation_end)}</dd></div><div><dt>Retrieved</dt><dd>{displayTime(d.acquisition_timestamp)}</dd></div><div><dt>License</dt><dd>{d.license ?? 'Not documented'}</dd></div></dl>
+    <dl className="metadata"><div><dt>Source file</dt><dd>{d.local_file_exists ? 'Available' : 'Unavailable'}</dd></div><div><dt>Map context</dt><dd>Limited to the source’s documented study coverage</dd></div><div><dt>Reference year</dt><dd>{d.reference_year ?? 'Not documented'}</dd></div><div><dt>Source CRS</dt><dd>{d.crs ?? 'Not documented'}</dd></div><div><dt>Resolution</dt><dd>{d.spatial_resolution ?? 'Not documented'}</dd></div><div><dt>Units</dt><dd>{d.units ? Object.entries(d.units).map(([k, v]) => `${k}: ${v ?? 'unknown'}`).join(' · ') : 'Not documented'}</dd></div><div><dt>Observations from</dt><dd>{displayTime(d.observation_start)}</dd></div><div><dt>Observations to</dt><dd>{displayTime(d.observation_end)}</dd></div><div><dt>Retrieved</dt><dd>{displayTime(d.acquisition_timestamp)}</dd></div><div><dt>License</dt><dd>{d.license ?? 'Not documented'}</dd></div></dl>
     <div className="section-label section-divider">LIMITATIONS</div>
-    {[...d.validation_errors, ...d.limitations].map((l, i) => <p className="limitation" key={i}>{l}</p>)}
+    {d.validation_errors.length > 0 && <p className="limitation">This source has not passed the current data checks and may be unavailable for analysis.</p>}
+    {d.limitations.map((l, i) => <p className="limitation" key={i}>{l}</p>)}
     {d.limitations.length === 0 && d.validation_errors.length === 0 && <p className="muted-note">No limitations documented. Availability does not establish scientific suitability.</p>}
     {d.attribution && <p className="attribution">{d.attribution}</p>}
     {source && <a className="source-link" href={source} target="_blank" rel="noreferrer">Open provider source <ArrowUpRight size={14} /></a>}

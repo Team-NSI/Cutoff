@@ -1,0 +1,13 @@
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+const ref = process.argv[2] ?? 'origin/backend';
+const schema = JSON.parse(execFileSync('git',['show',`${ref}:docs/openapi.json`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+for(const [path, method] of [['/api/v1/status','get'],['/api/v1/scenarios','get'],['/api/v1/datasets/status','get'],['/api/v1/exposure/summary','get'],['/api/v1/exposure/layers','get'],['/api/v1/network/edges','get'],['/api/v1/simulations','post'],['/api/v1/simulations/{simulation_id}/layers','get'],['/api/v1/impact','post'],['/api/v1/preparedness/plans','post'],['/api/v1/satellite/summary','get']]) assert.ok(schema.paths[path]?.[method],`${method} ${path} missing`);
+const request = schema.components.schemas.SimulationRequest;
+assert.deepEqual(request.properties.scenario_type.enum,['baseline','storm_rehearsal','infrastructure_outage_exercise']);
+for(const name of ['scenario_id','scenario_type','weather_timestamp','model_configuration_version','description']) assert.ok(request.required.includes(name));
+assert.equal(schema.components.schemas.RoadAvailabilityChange.properties.hypothetical.const,true);
+assert.equal(schema.components.schemas.ImpactRequest.properties.estimation_method.const,'full_cell');
+assert.equal(schema.components.schemas.PreparednessPlan.properties.execution_mode.const,'local_deterministic_rules');
+assert.equal(schema.components.schemas.SatelliteSummary.properties.exploratory_only.const,true);
+console.log(`Verified 11 integration operations and exercise semantics against ${ref}'s exported OpenAPI.`);

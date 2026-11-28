@@ -1,6 +1,6 @@
 import { parseAvailability, parseHealth } from './contracts';
-import { parseGeographicPage, parseWeatherEvidence } from '../geospatial/visualModes';
-import { parseCapabilities, parseCatalog, parseExposure, parseExercise, parseImpact, parseAdvice, parseRadar, type ExerciseRequest } from './analysis';
+import { isObject, parseGeographicPage, parseWeatherEvidence } from '../geospatial/visualModes';
+import { observationTime, parseCapabilities, parseCatalog, parseExposure, parseExercise, parseImpact, parseAdvice, parseRadar, type ExerciseRequest } from './analysis';
 
 // Accept the origin or the /api/v1 base documented by the backend handover.
 const base = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '').replace(/\/api\/v1$/, '');
@@ -29,7 +29,11 @@ export const api = {
   scenarios: async (signal: AbortSignal) => parseCatalog(await get('/api/v1/scenarios', signal)),
   exposure: async (signal: AbortSignal, timestamp?: string) => parseExposure(await get(`/api/v1/exposure/summary?${new URLSearchParams(timestamp ? { timestamp } : {})}`, signal)),
   weatherEvidence: async (signal: AbortSignal) => parseWeatherEvidence(await get('/api/v1/exposure/summary', signal)),
-  forest: async (signal: AbortSignal, timestamp?: string) => parseGeographicPage(await get(`/api/v1/exposure/layers?offset=0&limit=5000${timeQuery(timestamp)}`, signal)),
+  forest: async (signal: AbortSignal, timestamp?: string) => {
+    const value = await get(`/api/v1/exposure/layers?offset=0&limit=5000${timeQuery(timestamp)}`, signal);
+    if (!isObject(value) || value.exposure_ready !== true || !observationTime(value.timestamp_utc) || (timestamp && Date.parse(timestamp) !== Date.parse(value.timestamp_utc))) throw new Error('The exposure layer does not match the selected observation.');
+    return { ...parseGeographicPage(value), timestamp_utc: value.timestamp_utc };
+  },
   roads: async (signal: AbortSignal) => parseGeographicPage(await get('/api/v1/network/edges?offset=0&limit=5000', signal)),
   satellite: async (signal: AbortSignal) => parseRadar(await get('/api/v1/satellite/summary', signal)),
   simulate: async (signal: AbortSignal, request: ExerciseRequest) => parseExercise(await get('/api/v1/simulations', signal, request)),
