@@ -18,6 +18,7 @@ import ScenarioOverview, { type InformationPerspective } from './components/Scen
 import StormVideoDialog from './components/StormVideoDialog';
 import WeatherGlobeControls from './components/WeatherGlobeControls';
 import { useWeatherGlobe } from './geospatial/useWeatherGlobe';
+import { areaNotices, featureBounds, type AreaNotice } from './geospatial/areaNotices';
 
 const Globe = lazy(() => import('./components/Globe'));
 
@@ -63,6 +64,7 @@ export default function App() {
   const forestData = backend.evidence.forest;
   const exposureData = useMemo(() => higherExposurePage(forestData, backend.evidence.exposure), [forestData, backend.evidence.exposure]);
   const roadData = (exerciseMap?.scope === backend.scope ? exerciseMap.page : null) ?? backend.evidence.roads;
+  const notices = useMemo(() => areaNotices(exposureData, roadData), [exposureData, roadData]);
   const weatherEvidence = backend.evidence.exposure?.weather ?? null;
   const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
   const [notice, setNotice] = useState('');
@@ -154,6 +156,13 @@ export default function App() {
     setPerspective('vulnerability'); setOverlaySelection(null); setSelected(null); setInfoOpen(true);
     if (innerWidth < 900) setLayersOpen(false);
   }
+  function focusNotice(notice: AreaNotice) {
+    const bounds = featureBounds(notice.feature);
+    if (!bounds) return;
+    setOverlays(current => ({ ...current, [notice.kind === 'exposure' ? 'exposure' : 'roads']: { ...current[notice.kind === 'exposure' ? 'exposure' : 'roads'], visible: true } }));
+    globe.current?.flyToArea(bounds);
+    if (innerWidth < 900) setInfoOpen(false);
+  }
   function changePerspective(value: InformationPerspective) {
     setPerspective(value);
     if (value === 'rehearsal') {
@@ -195,7 +204,7 @@ export default function App() {
           <button onClick={() => navigate('europe')}>Europe</button><ChevronRight size={13} />
           <button className={!municipality && !backend.scenario ? 'active' : ''} onClick={() => chooseMunicipality(null)}>Finland</button>
           <LocationSelector selected={municipality} scenarios={backend.catalog?.scenarios ?? []} onSelect={chooseMunicipality} />
-          <button className="vulnerability-trigger" aria-label="Vulnerability" aria-controls="information-panel" aria-expanded={infoOpen && !selected && !overlaySelection && perspective === 'vulnerability'} title="Explore historical exposure and what-if consequences" onClick={openVulnerability}><ShieldAlert size={16} /><span>Vulnerability</span></button>
+          <button className="vulnerability-trigger" aria-label={`Vulnerable areas${notices.length ? ` · ${notices.length} mapped findings` : ''}`} aria-controls="information-panel" aria-expanded={infoOpen && !selected && !overlaySelection && perspective === 'vulnerability'} title="Explore historical exposure and what-if consequences" onClick={openVulnerability}><ShieldAlert size={16} /><span>Vulnerable areas</span>{notices.length > 0 && <b className="area-notice-count">{notices.length}</b>}</button>
           <button ref={filmTrigger} className="storm-film-trigger" aria-haspopup="dialog" aria-controls="storm-hannes-film" aria-expanded={filmOpen} title="Watch the Storm Hannes rehearsal film" onClick={() => setFilmOpen(true)}><CirclePlay size={16} /><span>Storm Hannes</span></button>
         </nav>
         <div className="header-actions">
@@ -239,8 +248,8 @@ export default function App() {
       </aside>}
 
       {infoOpen && <aside id="information-panel" className="info-panel panel" aria-label="Detailed information">
-        <div className="panel-heading"><h2>{overlaySelection ? 'Map evidence' : selected ? 'Dataset evidence' : perspective === 'vulnerability' ? 'Vulnerability' : 'Scenario Overview'}</h2><button className="icon-button" onClick={() => setInfoOpen(false)} aria-label="Close evidence panel"><X size={16} /></button></div>
-        {overlaySelection ? <MapEvidence selection={overlaySelection} datasets={realDatasets} /> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} perspective={perspective} onPerspective={changePerspective} />}
+        <div className="panel-heading"><h2>{overlaySelection ? 'Map evidence' : selected ? 'Dataset evidence' : perspective === 'vulnerability' ? 'Vulnerable areas' : 'Scenario Overview'}</h2><button className="icon-button" onClick={() => setInfoOpen(false)} aria-label="Close evidence panel"><X size={16} /></button></div>
+        {overlaySelection ? <MapEvidence selection={overlaySelection} datasets={realDatasets} /> : selected ? <><button className="text-button" onClick={() => inspect(null)}>Back to Scenario Overview</button><DatasetDetails dataset={dataset?.data_category === 'real' ? dataset : undefined} name={catalog.find(d => d.id === selected)?.name ?? selected} registryError={registryError} loading={backend.loading} /></> : <ScenarioOverview backend={backend} municipality={municipality} onStudy={chooseStudy} onRoads={showExerciseRoads} onDataset={inspect} notices={notices} onFocus={focusNotice} perspective={perspective} onPerspective={changePerspective} />}
       </aside>}
 
       <div className="map-controls" aria-label="Map controls">

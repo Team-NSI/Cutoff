@@ -51,6 +51,8 @@ test('exposure markers use source road vertices and hypothetical obstructions dr
     const road = sources[1].entities.values[0];
     assert.ok(road.polyline?.material instanceof PolylineDashMaterialProperty);
     assert.equal(road.polyline.zIndex?.getValue(JulianDate.now()), 30);
+    assert.ok(road.billboard, 'only explicitly unavailable exercise roads get a lock pin');
+    assert.ok(Cartesian3.distance(road.position!.getValue(JulianDate.now())!, Cartesian3.fromDegrees(23.01, 61.01)) < 1e-5);
     assert.deepEqual(errors, []);
   } finally { manager.destroy(); }
   assert.equal(sources.length, 0);

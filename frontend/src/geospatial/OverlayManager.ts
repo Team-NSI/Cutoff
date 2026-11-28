@@ -1,4 +1,4 @@
-import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineDashMaterialProperty, PolylineGlowMaterialProperty, PointGraphics, ConstantPositionProperty, DistanceDisplayCondition, HeightReference } from 'cesium';
+import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineDashMaterialProperty, PolylineGlowMaterialProperty, PointGraphics, ConstantPositionProperty, DistanceDisplayCondition, HeightReference, BillboardGraphics, VerticalOrigin } from 'cesium';
 import { treePercentage, type GeographicPage, type OverlayId, type WeatherReading } from './visualModes.ts';
 
 export interface OverlaySettings { visible: boolean; opacity: number }
@@ -57,6 +57,15 @@ export class OverlayManager {
               markers++;
             }
           }
+          if (kind === 'roads' && properties.hypothetical_change_applied === true && properties.available_in_model === false && entity.polyline && markers < 200) {
+            const positions = entity.polyline.positions?.getValue(JulianDate.now());
+            if (positions?.length) {
+              entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
+              entity.billboard = new BillboardGraphics({ image: '/markers/road-lock.svg', width: 28, height: 36, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 400000) });
+              entity.name = `Simulated road restriction · ${properties.name ?? properties.physical_segment_id ?? properties.edge_id ?? 'source road'}`;
+              markers++;
+            }
+          }
         }
       } else return;
       if (this.dead) { if (source instanceof GeoJsonDataSource) source.entities.removeAll(); return; }
@@ -90,6 +99,7 @@ export class OverlayManager {
         if (entity.polygon) entity.polygon.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : 10);
         if (entity.polyline) entity.polyline.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : kind === 'forest' ? 10 : 0);
         if (entity.point) entity.point.color = new ConstantProperty(color);
+        if (entity.billboard) entity.billboard.color = new ConstantProperty(Color.WHITE.withAlpha(opacity));
         if (entity.label) entity.label.fillColor = new ConstantProperty(color);
       }
     }

@@ -7,11 +7,12 @@ import { displayTime, safeSourceUrl, type Dataset } from '../api/contracts';
 import { previewUrl } from '../api/client';
 import type { GeographicPage } from '../geospatial/visualModes';
 import VulnerabilityOverview from './VulnerabilityOverview';
+import type { AreaNotice } from '../geospatial/areaNotices';
 
 const number = (value: number | null, digits = 1) => value === null ? 'Unavailable' : value.toLocaleString('en-GB', { maximumFractionDigits: digits });
 const scenarioNames: Record<ScenarioType, string> = { baseline: 'Baseline comparison', storm_rehearsal: 'Storm rehearsal', infrastructure_outage_exercise: 'Infrastructure outage exercise' };
 export type InformationPerspective = 'historical' | 'latest' | 'rehearsal' | 'vulnerability';
-export default function ScenarioOverview({ backend, municipality, onStudy, onRoads, onDataset, perspective: tab, onPerspective: setTab }: { backend: BackendEvidence; municipality: Municipality | null; onStudy: (s: Scenario) => void; onRoads: (scope: string, page: GeographicPage | null) => void; onDataset: (id: string) => void; perspective: InformationPerspective; onPerspective: (value: InformationPerspective) => void }) {
+export default function ScenarioOverview({ backend, municipality, onStudy, onRoads, onDataset, notices, onFocus, perspective: tab, onPerspective: setTab }: { backend: BackendEvidence; municipality: Municipality | null; onStudy: (s: Scenario) => void; onRoads: (scope: string, page: GeographicPage | null) => void; onDataset: (id: string) => void; notices: AreaNotice[]; onFocus: (notice: AreaNotice) => void; perspective: InformationPerspective; onPerspective: (value: InformationPerspective) => void }) {
   const { scenario, evidence, scope, capabilities } = backend;
   const [type, setType] = useState<ScenarioType>('baseline');
   const [ids, setIds] = useState<string[]>([]), [reason, setReason] = useState(''), [description, setDescription] = useState(''), [ack, setAck] = useState(false), [formError, setFormError] = useState('');
@@ -47,7 +48,7 @@ export default function ScenarioOverview({ backend, municipality, onStudy, onRoa
       <button className="area-link" onClick={() => onStudy(scenario)}><LocateFixed size={14} />Locate study area</button>
       {tab !== 'latest' && scenario.available_weather_timestamps_utc.length > 0 && <label className="analysis-field">Stored observation · latest available by default<select value={observationValue} onChange={event => backend.selectTime(event.target.value)}><option value="" disabled>Select a stored observation</option>{scenario.available_weather_timestamps_utc.map(time => <option key={time} value={time}>{displayTime(time)}</option>)}</select></label>}
     </>}
-    {tab === 'vulnerability' && <VulnerabilityOverview backend={backend} onRehearsal={() => setTab('rehearsal')} />}
+    {tab === 'vulnerability' && <VulnerabilityOverview backend={backend} notices={notices} onFocus={onFocus} onRehearsal={() => setTab('rehearsal')} />}
     {tab === 'historical' && scenario && <>
       {evidence.loading ? <p className="panel-description" role="status">Loading the selected historical evidence…</p> : evidence.exposure ? <>
         <p className="panel-description">{scenario.name}. Showing a stored observation at {displayTime(observation!.timestamp_utc)}.</p>
