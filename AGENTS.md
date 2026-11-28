@@ -1,14 +1,14 @@
 # CutOff Rehearse project instructions
 
 ## Scope and workflow
-Develop the backend only; preserve team code and configurations and do not modify the frontend. Use simple modular Python code suitable for a hackathon MVP. Implement incrementally and verify each phase. Phase 1 is scaffolding only: no dataset downloads, endpoints, simulation, AI, databases, Docker, Redis, Kubernetes, or cloud infrastructure. Later phases require explicit user approval. Do not commit or push without approval.
+Develop the backend only; preserve team code and configurations and do not modify the frontend. Use simple modular Python code suitable for a hackathon MVP. Implement incrementally and verify each phase. Phase 2 authorizes the FastAPI foundation, configuration, health endpoints, CORS, logging, and tests. No dataset downloads, geospatial processing, simulation, AI, databases, Docker, Redis, Kubernetes, or cloud infrastructure are authorized. Later phases require explicit user approval. Do not commit or push without approval.
 
 ## Environment
 Use the existing `cutoff` Conda environment with Python 3.12. Execute Python with `conda run -n cutoff python` and tests with `conda run -n cutoff python -m pytest`. The supplied interpreter is `/opt/anaconda3/envs/cutoff/bin/python`. Reuse installed dependencies and `environment.yml`; do not install or upgrade dependencies unnecessarily. Never commit secrets.
 
 ## Architecture
-- `backend/app/main.py`: future application entry point.
-- `backend/app/config.py`: future environment-based settings.
+- `backend/app/main.py`: FastAPI application factory, middleware, logging, and router registration.
+- `backend/app/config.py`: centralized Pydantic Settings and project-relative paths.
 - `backend/app/api/routes/`: REST transport and route handlers.
 - `backend/app/schemas/`: request/response models and validation.
 - `backend/app/services/`: application workflows and orchestration.
