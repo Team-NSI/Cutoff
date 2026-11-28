@@ -7,6 +7,7 @@ import {
 import { useState } from 'react';
 import { BasemapManager } from '../geospatial/BasemapManager';
 import { configuredIonToken, PUBLIC_TERRAIN_URL } from '../geospatial/mapProviders';
+import { WeatherRasterManager, type WeatherRaster, type WeatherRasterStatus } from '../geospatial/WeatherRasterManager';
 import { OverlayManager, type OverlayControls, type OverlayData, type OverlaySelection } from '../geospatial/OverlayManager';
 import type { VisualMode, OverlayId } from '../geospatial/visualModes';
 import type { Municipality, Scenario } from '../api/analysis';
@@ -29,6 +30,8 @@ interface Props {
   studyArea: Scenario['study_area'] | null;
   municipality: Municipality | null;
   visualTest?: boolean;
+  weatherRaster?: WeatherRaster | null;
+  onWeatherRaster?: (status: WeatherRasterStatus) => void;
   regionLabel: string | null;
   onReady: () => void;
   onError: (error: string) => void;
@@ -52,6 +55,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const viewer = useRef<Viewer | null>(null);
   const basemap = useRef<BasemapManager | null>(null);
   const overlayManager = useRef<OverlayManager | null>(null);
+  const weatherRasterManager = useRef<WeatherRasterManager | null>(null);
   const [initialized, setInitialized] = useState(false);
   const callbacks = useRef(props);
   callbacks.current = props;
@@ -173,6 +177,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         if (disposed) return;
         const fallback = v.imageryLayers.addImageryProvider(natural);
         basemap.current = new BasemapManager(v, fallback, message => callbacks.current.onImagery(message));
+        weatherRasterManager.current = new WeatherRasterManager(v, status => callbacks.current.onWeatherRaster?.(status));
         basemap.current.setMode(callbacks.current.mode, callbacks.current.imagery);
         setInitialized(true);
         callbacks.current.onReady();
@@ -200,6 +205,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       input?.destroy(); removeCamera?.(); removeRenderError?.();
       basemap.current?.destroy(); basemap.current = null;
       overlayManager.current?.destroy(); overlayManager.current = null;
+      weatherRasterManager.current?.destroy(); weatherRasterManager.current = null;
       if (viewer.current && !viewer.current.isDestroyed()) viewer.current.destroy();
       viewer.current = null;
     };
@@ -208,6 +214,10 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   useEffect(() => {
     basemap.current?.setMode(props.mode, props.imagery);
   }, [props.imagery, props.mode, initialized]);
+
+  useEffect(() => {
+    void weatherRasterManager.current?.update(props.mode === 'weather' && props.imagery ? props.weatherRaster ?? null : null);
+  }, [props.weatherRaster, props.mode, props.imagery, initialized]);
 
   useEffect(() => {
     const v = viewer.current;

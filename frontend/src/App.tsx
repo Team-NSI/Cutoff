@@ -16,6 +16,8 @@ import { higherExposurePage } from './api/vulnerability';
 import LocationSelector from './components/LocationSelector';
 import ScenarioOverview, { type InformationPerspective } from './components/ScenarioOverview';
 import StormVideoDialog from './components/StormVideoDialog';
+import WeatherGlobeControls from './components/WeatherGlobeControls';
+import { useWeatherGlobe } from './geospatial/useWeatherGlobe';
 
 const Globe = lazy(() => import('./components/Globe'));
 
@@ -36,6 +38,8 @@ export default function App() {
   const [imagery, setImagery] = useState(true);
   const [imageryName, setImageryName] = useState('Loading bundled imagery…');
   const [mode, setMode] = useState<VisualMode>('satellite');
+  const weatherGlobe = useWeatherGlobe(mode === 'weather' && imagery);
+  const weatherRaster = useMemo(() => weatherGlobe.product && weatherGlobe.time ? { product: weatherGlobe.product, time: weatherGlobe.time, opacity: weatherGlobe.opacity } : null, [weatherGlobe.product, weatherGlobe.time, weatherGlobe.opacity]);
   const [overlays, setOverlays] = useState<OverlayControls>({ exposure: { visible: false, opacity: .85 }, weather: { visible: false, opacity: 0.9 }, forest: { visible: false, opacity: 0.65 }, roads: { visible: false, opacity: 0.8 } });
   const [overlaySelection, setOverlaySelection] = useState<OverlaySelection | null>(null);
   const [overlayFailures, setOverlayFailures] = useState<{ scope: string; kinds: OverlayId[] }>({ scope: '', kinds: [] });
@@ -161,6 +165,7 @@ export default function App() {
   function changeMode(value: VisualMode) {
     setMode(value);
     if (value === 'terrain') changeTerrain(true);
+    if (value === 'weather') changeTerrain(false);
     const kind = value === 'weather' ? 'weather' : value === 'environmental' ? 'forest' : null;
     if (kind && overlayAvailability[kind].ready) setOverlays(current => ({ ...current, [kind]: { ...current[kind], visible: true } }));
   }
@@ -171,6 +176,7 @@ export default function App() {
 
   return <main className={`app phase-${phase}`}>
     <Suspense fallback={<div className="globe-loading" role="status">Preparing Earth…</div>}><Globe ref={globe} intro={phase === 'intro'} imagery={imagery} terrain={terrain} mode={mode} overlays={overlays} overlayData={overlayData} studyArea={backend.scenario?.study_area ?? null} municipality={municipality} regionLabel={municipality?.name ?? backend.scenario?.study_area.development_area ?? null}
+      weatherRaster={weatherRaster} onWeatherRaster={weatherGlobe.setImageStatus}
       onReady={() => setReady(true)} onError={setRenderError} onImagery={setImageryName}
       onTerrain={ok => { setTerrainReady(ok); if (!ok) { setTerrain(false); setTerrainError(true); } }}
       onPick={() => inspect(null)} onLocation={setLocation}
@@ -216,6 +222,7 @@ export default function App() {
       {layersOpen && <aside className="layer-panel panel" aria-label="Map layers">
         <div className="panel-heading"><h2>Layers</h2><button className="icon-button" onClick={() => setLayersOpen(false)} aria-label="Collapse layers"><ChevronLeft size={16} /></button></div>
         <VisualLayerControls mode={mode} onMode={changeMode} terrainAvailable={!terrainError} overlays={overlays} onOverlay={changeOverlay} availability={overlayAvailability} weather={weatherEvidence} />
+        {mode === 'weather' && <WeatherGlobeControls weather={weatherGlobe} />}
         <div className="section-label">BASEMAP</div>
         <div className="basemap-row"><Satellite size={17} /><span><strong>Earth imagery</strong><small>{imageryName}</small></span><button className="icon-button" onClick={() => setImagery(!imagery)} aria-label={imagery ? 'Hide Earth imagery' : 'Show Earth imagery'} aria-pressed={imagery}>{imagery ? <Eye size={16} /> : <EyeOff size={16} />}</button></div>
         <div className="basemap-row"><Mountain size={17} /><span><strong>World terrain</strong><small>{terrainError ? 'Provider unavailable' : terrain ? terrainReady ? `${ionEnabled ? 'Cesium ion' : 'Esri'} · enabled` : 'Loading elevation…' : `${ionEnabled ? 'Cesium ion' : 'Esri'} · optional`}</small></span><button className="switch" aria-label="Toggle world terrain" role="switch" aria-checked={terrain} onClick={() => changeTerrain(!terrain)}><span /></button></div>

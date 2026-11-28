@@ -60,7 +60,8 @@ export class BasemapManager {
   }
 
   private attach(provider: ImageryProvider, kind: 'satellite' | 'night') {
-    const layer = this.viewer.imageryLayers.addImageryProvider(provider);
+    // Bases remain below independent weather imagery, even when they finish loading later.
+    const layer = this.viewer.imageryLayers.addImageryProvider(provider, 1);
     const remove = provider.errorEvent.addEventListener(() => {
       // Do not destroy imagery inside Cesium's tile traversal. Fail once, without retry loops.
       queueMicrotask(() => {

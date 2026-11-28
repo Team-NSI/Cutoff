@@ -1418,3 +1418,5 @@ button,a{
 @media(max-width:760px){.geo-nav .vulnerability-trigger{font-size:11px;padding:8px;gap:6px}}
 @media(max-width:600px){.geo-nav>.vulnerability-trigger{width:32px;height:32px;padding:7px;justify-content:center}.vulnerability-trigger span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media(max-width:480px){.brand small{white-space:nowrap}.geo-nav .location-selector .region-button{max-width:70px}}
+
+.weather-globe-controls{padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:18px}.weather-globe-controls>small{font-size:10px;color:var(--muted);line-height:1.6}.weather-temperature-legend{font-size:11px;color:var(--muted);margin-top:12px}.weather-temperature-legend summary{cursor:pointer;color:var(--accent)}.weather-temperature-legend img{display:block;margin-top:10px;max-height:360px;width:auto;background:#fff;padding:6px}
