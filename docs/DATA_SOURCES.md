@@ -1,6 +1,6 @@
 # Dataset sources and acquisition
 
-Inspected and acquired on 2026-11-28. This file reports actual local results separately from implemented acquisition tools. No hazard scores, emergency impacts, population consequences, or scenario simulation results have been computed.
+Inspected and acquired on 2026-11-28. This file reports actual local results separately from implemented acquisition tools. Phase 6 adds a derived relative wind–vegetation exposure index from real measurements; no observed damage, road closures, affected population or disruption simulation results are inferred.
 
 ## Study area and historical window
 
@@ -228,7 +228,7 @@ Imports copy originals without overwriting different bytes. Operators must verif
 
 ### Current readiness
 
-There are 24 registry entries: **7 validated representations, 11 downloaded source-evidence records, and 6 optional pending sources**. All required local inputs are available. The API's `ready_for_analysis` denotes only this declared-input checklist; `simulation_ready` is explicitly **false**. No simulation, hazard scoring, population isolation or AI implementation has been added. Luke's valid-height gaps, baseline year differences, contemporary OSM and missing FMI snow observations remain explicit limitations.
+At Phase 4A completion there were 24 registry entries: **7 validated representations, 11 downloaded source-evidence records, and 6 optional pending sources**. Phase 4B adds the derived datasets documented below. All required local inputs are available. The API's `ready_for_analysis` denotes only this declared-input checklist; `simulation_ready` is explicitly **false**. No simulation, hazard scoring, population isolation or AI implementation has been added. Luke's valid-height gaps, baseline year differences, contemporary OSM and missing FMI snow observations remain explicit limitations.
 
 Actual per-file statistics and checksums follow. `data/results/raster_metadata_summary.json` and the individual `*_validation.json` files contain complete machine-readable records. PNG previews under `data/results/previews/` show real values with OSM roads, the 1 km boundary, native CRS, units, year and attribution. Preview geometry is not a frontend feature.
 
@@ -257,3 +257,370 @@ SHA-256 of the derived native-grid rasters:
 - `luke_forest`: `cd7dd3d8635be06a21bbfe2bc3e072405f5b0533ddd3c597e3fc0acb004b998d`
 
 Final Phase 4A verification: **101 tests passed** in the existing cutoff environment. All 18 registered local file checksums matched. All three extracted raster arrays were compared directly with their original provider windows (cached ranges or the retained ZIP), confirming unchanged values and no resampling. Those comparisons used no new provider requests. The real-manifest dataset API reports no missing required datasets and `simulation_ready: false`. All 24 application registry entries are classified real. Existing road/weather checks still pass. No dependencies were installed, no frontend files were changed, and no commits or pushes were made.
+
+## Phase 4B — offline preprocessing and integration
+
+### Configuration and reproducibility
+
+`data/scenarios/hannes_2025_preprocessing.config.json` and `PreprocessingConfig` define EPSG:3067 metric analysis, EPSG:4326 map output, a default 50 m road buffer, and sensitivity widths 25/50/100 m. These are engineering choices, not scientifically validated failure thresholds. The original 1 km Pirkkala study circle and the existing road-aware 500 m acquisition margin remain unchanged. Required bounds are checked before processing buffers.
+
+All application inputs are verified real, validated registry entries with matching SHA-256 before processing. Optional missing height is permitted; present but corrupt height is rejected. No provider requests or downloads occur. Processing uses a temporary complete generation, validates exports, checks source integrity again, then publishes the generation and atomically replaces registry metadata. Acquired rasters, weather CSV, GraphML, source archives and raw provider material are never overwritten.
+
+The run ID hashes source checksums and relevant product semantics, the complete scenario/extent/preprocessing configuration, and preprocessing source-code hashes. Completed versioned outputs are immutable. A valid identical rerun is a no-op, preserving file bytes and processing time; changed inputs/configuration/code create another generation. Reproducibility is within the existing cutoff environment; dependency upgrades are not part of this phase. The latest report is `data/results/preprocessing_report.json`. It contains exact relative paths, individual output/preview hashes, processing time, source attribution/licenses, validation results and limitations. The registry stores six feature/summary exports plus the report, with direct parent dataset IDs, source metadata/checksums and pipeline provenance.
+
+```sh
+conda run -n cutoff python -m scripts.preprocess_data
+conda run -n cutoff python -m scripts.preprocess_data --buffer 25
+conda run -n cutoff python -m scripts.preprocess_data --buffer 100
+conda run -n cutoff python -m pytest backend/tests -v
+```
+
+`--buffer` changes the main road-layer association; all three sensitivity widths are always calculated. `CUTOFF_PREPROCESSING_CONFIG_PATH` selects the project-relative configuration file through centralized settings. Output paths cannot escape the project or target raw storage. Execute writers sequentially. HTTP requests never run preprocessing. `/api/v1/preprocessing/status` uses registry/file metadata and checks configuration/code freshness; full file hashes are verified by explicit CLI runs. Missing, changed or revalidated-to-different-byte outputs are stale against the published report's checksums. `/api/v1/preprocessing/report` returns the actual report with current readiness overlaid. Both keep `simulation_ready: false`.
+
+### Roads and physical references
+
+The actual graph retains **183 nodes, 368 directed keyed edges, and one weakly connected component**. All node IDs are exported, including isolated nodes if present in future inputs. IDs are stored as exact strings with original identifier-type columns, avoiding map-client integer precision loss. Stable edge IDs hash the typed `(u,v,key)` identity. Parallel graph edges remain separate.
+
+**337 source edge geometries** are retained; **31 missing geometries** are explicitly flagged as straight lines derived only from their actual endpoint coordinates. No invalid stored geometries were found. Stored source lengths remain separate from EPSG:3067 geometry lengths. Highway/name/bridge/tunnel/access/oneway attributes are retained; absent source attributes remain null. Directed bearings are endpoint-chord bearings clockwise from north, not local directions along every bend; closed loops have null bearing.
+
+A conservative physical reference requires the same undirected endpoint identities, original OSM identifier set, and exact normalized metric geometry. This yields **209 physical-segment references**, preserving all 368 directed edges. Opposite directions can share one physical reference. Total directed geometry length is **43,512.358835 m**; counting physical references once gives **23,223.432885 m**, of which **21,339.939570 m** lies inside the study polygon. These are geometry-supported development totals, not a complete surveyed physical asset inventory. Distinct source identities remain distinct even if an underlying real-world asset might overlap.
+
+### Native-grid forest statistics and exclusions
+
+Metric buffers are transformed to each native raster CRS, with densified boundaries, rather than resampling raster values. A pixel is selected when its centre lies in the buffer. For each physical segment/width, outputs retain mean/maximum/median, selected/valid/excluded counts, valid-data fraction, footprint fraction, source ID and reference year. Outside-raster cells are counted separately. Valid zero cover/height remains zero; absent statistics remain null. Integrated directed road features join the selected width by physical reference. There are **627 sensitivity buffer features**.
+
+| Buffer radius | Physical segments | Tree-cover availability | Unweighted mean of segment mean cover | Height available / unavailable |
+|---|---:|---:|---:|---:|
+| 25 m | 209 | 209; all sampled pixels valid | 14.269327% | 75 / 134 |
+| 50 m | 209 | 209; all sampled pixels valid | 20.251437% | 93 / 116 |
+| 100 m | 209 | 209; all sampled pixels valid | 24.519773% | 150 / 59 |
+
+No road buffers extend beyond valid TCD footprint/coverage in this run. The maximum tree-cover sample is 98% for 25/50 m buffers and 100% for 100 m buffers. These unweighted segment means are descriptive features, not network-wide areal tree coverage or hazard scores. Buffers overlap, so summed sample counts are not unique forest pixels or regional totals.
+
+Only valid Luke values are multiplied by **0.1 dm-to-m**. The default 50 m analysis has valid height samples for 93 physical segments; all are partial, while 116 have null height mean/max/median. The mean of available segment mean heights is **11.353118 m**, with maximum observed buffer sample **29.7 m**. Optional height gaps do not remove road segments.
+
+The preserved provider README distinguishes **32766**, an unavailable estimate (for example due to clouds), from **32767**, outside eligible forestry land or outside Finland. Code 32767 alone cannot reliably distinguish water, built-up land, other ineligible land and outside-country conditions. At 50 m there are **0 code-32766 samples**, **13,850 code-32767 samples**, and **0 other invalid in-footprint samples**, summed over overlapping physical buffers. At 4,588 of those missing-height cell-centre samples the 2018 TCD value is positive. This point association compares actual products at locations; it does not resample them or infer height. Different reference years, grids and forestry definitions prevent treating missing Luke values as zero or deriving fabricated height from TCD.
+
+### Population cells, boundaries and conservation
+
+All **1,288 acquired native context cells** are retained with original counts, original tile row/column, native bounds/centre/CRS, projected centre, positive-area intersection fraction, inclusion/validity status, source dataset ID and reference year. Cell IDs hash the product/version/epoch/native tile identity and original tile row/column, not the acquired clip's new origin. Polygons are transformed to EPSG:3067 and EPSG:4326; population values are neither resampled nor rounded. Zero population is valid; missing values would remain null. This context contains **574 valid zero cells** and no missing cells.
+
+Default inclusion counts each valid full cell with strictly positive study-area overlap. There are **355 included cells**, of which the study boundary intersects 84 cells partially. Cells touching only a boundary without positive area are excluded. Full cells remain uncut in the exported geometry and are marked explicitly; all outside-study context rows remain present with `included: false`.
+
+| Selection / conservation check | Estimated people |
+|---|---:|
+| Original acquired context, 1,288 valid cells | 8403.590360343456 |
+| EPSG:3067 GeoPackage context | 8403.590360343456 |
+| EPSG:4326 GeoJSON context | 8403.590360343456 |
+| Geometry transformation / export delta | 0 |
+| Default full intersecting cells, 355 cells | 3035.0606924612075 |
+| Cell-centre-in-study comparison | 2792.4799865800887 |
+| Uniform within-cell area-weighting comparison | 2757.9847194246795 |
+| Full-cell minus uniform area-weighted comparison | 277.075973036528 |
+
+Area weighting explicitly assumes uniform population distribution inside each native cell; it is a sensitivity comparison, not exact residential allocation. Different selections change the domain, not the original cell values. Full-cell selection includes population assigned to boundary cells outside the circle. Conservation is tested for each cell's original value and across both exports; no duplicate cells occur. These are modelled 2020 residential estimates, not live people, vulnerable-client records, isolated population or crisis consequences. No road-node assignment is performed.
+
+### Historical weather and station association
+
+The complete **2,160-row** long table is preserved: 432 ten-minute timestamps for each of five parameters, including 432 explicitly missing snow measurements. Both UTC and Europe/Helsinki local timestamps are exported. Metadata verifies station **101118**, normalized coordinates **61.41940 N, 23.62256 E**, units, duplicate absence and full temporal grids. EPSG:3067 distances are **5,220.611823 m to the study centre** and **4,220.693846 m to the study polygon**. The polygon is the existing numerical approximation of the configured circular area.
+
+| Actual summary | Acquisition: local Dec 26–28 | Event: local Dec 27–28 |
+|---|---:|---:|
+| Maximum gust | 20.4 m/s | 20.4 m/s |
+| Mean wind speed | 4.638888889 m/s | 5.633680556 m/s |
+| Maximum wind speed | 11.6 m/s | 11.6 m/s |
+| Temperature range | -4.5 to 4.3 °C | -4.5 to 3.0 °C |
+| Circular mean ordinary wind direction | 295.916031° | 292.817420° |
+| Valid observations per core parameter | 432 / 432 | 288 / 288 |
+| Snow observations missing | 432 / 432 | 288 / 288 |
+
+Peak gust occurs at **2025-12-27 22:00 UTC / 2025-12-28 00:00 Europe/Helsinki**. The ordinary ten-minute wind direction at that timestamp is **337°**; actual gust direction is not measured by this dataset and remains null. Circular means use sine/cosine components; a cancelling resultant is undefined/null, not an arithmetic degree mean. No missing snow is replaced with zero. This single station does not establish spatially varying road weather or uniform local wind conditions. Observations support retrospective rehearsal, not historical forecasts or validated pre-event prediction.
+
+### Outputs and engineering previews
+
+Exact current paths/checksums are in the latest report and registry. Files are versioned rather than overwriting the acquired Phase 4A subsets. GeoPackage is an analytical file format, not a new database service. The road package includes `nodes`, `directed_edges`, `physical_segments`, and `road_buffers` layers. GeoJSON uses EPSG:4326, while analytical geometry uses EPSG:3067. Weather is kept separately instead of duplicated on edges.
+
+```text
+backend/app/
+  schemas/preprocessing.py
+  geospatial/
+    road_preprocessing.py
+    forest_features.py
+    population_preprocessing.py
+    weather_preprocessing.py
+    preprocessing_previews.py
+  services/preprocessing_service.py
+  api/routes/preprocessing.py
+backend/tests/test_preprocessing.py
+scripts/preprocess_data.py
+data/scenarios/hannes_2025_preprocessing.config.json
+data/processed/preprocessing/hannes_2025/<run_id>/
+  roads/road_features.gpkg
+  roads/road_features.geojson
+  population/population_cells.gpkg
+  population/population_cells.geojson
+  weather/hannes_observations.csv
+  weather/hannes_weather_summary.json
+  run_report.json
+data/results/
+  preprocessing_report.json
+  previews/preprocessing/<run_id>/
+    road_tree_cover.png
+    road_forest_height.png
+    forest_height_availability.png
+    population_cells.png
+    hannes_weather_timeseries.png
+```
+
+The previews use actual source-derived values with road/study geometry, legends, units, reference years and source attribution. Missing height is visible, and the snow plot explicitly marks unavailable data. They are engineering verification outputs, not frontend features or risk maps. Scientific suitability remains limited by pixel-centre selection, overlapping buffers, source/reference-year differences, approximate physical references, sparse forestry height coverage, boundary population assumptions, one weather station and unknown gust direction. No exposure/hazard scoring, road closure, isolated-population or AI functionality has been added.
+
+### Final Phase 4B verification and current generation
+
+Current run: `96b556c1604e0bf068a16327`. Analytical/map exports are under `data/processed/preprocessing/hannes_2025/96b556c1604e0bf068a16327/`; the five inspected PNGs are under `data/results/previews/preprocessing/96b556c1604e0bf068a16327/`. Exact bytes/hashes are in the canonical report. Earlier complete generations are retained; only the current generation is referenced by the derived registry entries.
+
+The final complete backend suite passed **121 tests**, including the original 101. Actual-data integration checks confirmed all 183 node identities and 368 `(u,v,key)` identities, exact preservation of every original population cell value, null missing heights, valid geometries and source-specific provenance. All **25 registered local files** match recorded SHA-256; all **31 registry entries** describe real acquired/derived data or honest real-source plans (14 validated, 11 downloaded source records, 6 pending optional entries). An identical rerun reused the generation and preserved manifest/report/output/preview bytes. Real-manifest status/report endpoints returned HTTP 200 without absolute filesystem paths; `preprocessing_ready` is true and `simulation_ready` remains false. The separate `data/results/preprocessing_verification.json` records these integration checks. No extra downloads, dependencies, frontend changes, commits or pushes were made.
+
+## Phase 5: baseline network and accessibility foundation
+
+Current generation: `7fa34963f82a12482d8ab912`, resolved dynamically from registered preprocessing inputs. The offline builder verifies required source hashes, active preprocessing status/provenance, all preprocessing exports/previews and the road/population/report hashes. It verifies sources again before publication. Original inputs remain unchanged. The baseline preserves integer node IDs, every original `(u,v,key)`, parallel roads, direction restrictions and source attributes, with original coordinates/geometry retained separately from metric analytical geometry. Topology is never reconstructed from geometric intersections.
+
+### Actual topology and routing
+
+| Measure | Actual result |
+|---|---:|
+| Nodes / directed keyed edges / physical references | 183 / 368 / 209 |
+| Weak / strong components | 1 / 1 |
+| Largest weak / strong component | 183 / 183 nodes |
+| Isolates / directed zero-outdegree dead ends / self-loops | 0 / 0 / 0 |
+| Nodes with exactly one distinct physical neighbour | 62 |
+| Parallel directed endpoint pairs / additional edges | 2 / 2 |
+| Identifiable one-way directed edges / unknown one-way attributes | 50 / 0 |
+| Invalid metric lengths / unmapped edges / ambiguous physical references | 0 / 0 / 0 |
+| Endpoint-derived edge geometries | 31 |
+| Directed length / physical-reference length | 43,512.358835 m / 23,223.432885 m |
+
+Total directed degree distribution is `{2: 63, 3: 15, 4: 37, 5: 1, 6: 62, 8: 5}`; degree counts directed parallel incidences. Physical references group compatible OSM IDs, endpoints and normalized geometry; OSM ID list ordering can differ between directions and is normalized for comparison. Same-direction duplicates are flagged ambiguous. Incompatible geometries/source identities cannot share a reference. Endpoint-derived lines and unverified surveyed-asset identity remain explicit limitations despite zero detected ambiguities.
+
+Actual route verification: node `107669506` to `14096863932`, **1,568.190603 m over 23 selected directed edges**, with ordered keyed edge identities and matching geographic geometry. All 33,306 ordered distinct-node pairs are reachable within the present strongly connected graph. This is a baseline property, not evidence of safe passage or access to facilities. Synthetic isolated tests verify unreachable destinations, one-way restrictions and a shorter non-first parallel edge; no synthetic data enters the application registry.
+
+### Actual population associations and conservation
+
+Nearest-node distances use original metric GHSL cell centres and actual graph nodes, with deterministic tie handling. The 355 included cells preserve their full native-cell fractional population estimates and full polygons. An initial 250 m threshold was selected after observing the distance distribution. No connecting road/path is invented. Every association remains proximity-only with actual access unverified; unassociated cells retain their nearest candidate and measured distance.
+
+| Maximum engineering distance | Associated / unassociated cells | Associated population | Unassociated population |
+|---|---:|---:|---:|
+| 100 m | 216 / 139 | 2349.447474882 | 685.613217579 |
+| 250 m (initial default) | 320 / 35 | 2912.451371051 | 122.609321410 |
+| 500 m | 354 / 1 | 3035.060692461 | 0.000000000 |
+
+The one cell beyond 500 m has a genuine zero population estimate; it still remains unassociated. Full-cell included total is **3035.0606924612075**. Associated plus unassociated population has **zero floating-point delta**, within the declared absolute tolerance `1e-9` people. Every cell is counted once; multiple cells may associate with a node, without incident-edge double counting. The separate area-weighted comparison remains **2757.9847194246795**, assuming uniform within-cell population; it does not replace the primary counts.
+
+Distance statistics (metres): min **4.141603**, p25 **46.721554**, median **83.650947**, mean **112.517707**, p75 **139.516115**, p90 **249.342302**, p95 **325.769601**, p99 **445.509938**, max **563.913748**. Histogram bins `[0,100)`, `[100,250)`, `[250,500)`, `[500,infinity)` contain **216, 104, 34, 1** cells. Thresholds are configurable engineering assumptions, not validated accessibility standards.
+
+Component exports preserve weak/strong membership, population per component and each node's count of directed reachable other nodes. All associated population lies in the sole weak/strong component. All included population has uncertain actual network access, including accepted proximity associations. No facility access or affected/isolated population is calculated.
+
+### Boundary and scientific limitations
+
+The actual road-geometry envelope in EPSG:3067 is `[320219.946550, 6818158.967726, 322258.227366, 6819933.080121]`. The 1 km study-circle bounds are `[320256.173266, 6818182.408033, 322256.173266, 6820182.408033]`: the extract is neither the full municipality nor the complete circle's contextual network. Forty-eight directed geometries extend outside the circle. The original exact road-request polygon/filter is unavailable; the geometry envelope is explicitly a proxy.
+
+The configurable 100 m distance band flags **42 potential boundary-adjacent nodes** near either the geometry-envelope boundary or circular study boundary. None is a verified external connection. The extract supports prototype graph/routing behavior only. Missing external alternatives can change distance, reachability and component interpretation; acquire a larger contextual network in a separately authorized phase. Baseline components, terminals or unassociated cells are not evidence of storm damage or isolated communities.
+
+Other limitations remain: nearest-node association can miss nearer road interiors and actual access barriers; GHSL is modelled residential population for 2020, with boundary-cell overinclusion under the primary policy; original OSM acquisition filters are partly unknown; source years differ; the weather station is contextual and gust direction unknown; forest height is sparse; no verified facilities or observed road closures are available. There is no Phase 5 implementation blocker. These limitations prevent operational safety, historical-damage or failure-probability claims.
+
+### Files, outputs, APIs and verification
+
+Created: `backend/app/simulation/network_model.py`, `network_validation.py`; `backend/app/routing/baseline.py`; `backend/app/impact/population_association.py`; `backend/app/geospatial/network_previews.py`; `backend/app/schemas/network.py`; `backend/app/services/network_service.py`; `backend/app/api/routes/network.py`; `backend/tests/test_network.py`; `scripts/build_network_model.py`; `data/scenarios/hannes_2025_network.config.json`; `docs/EXPOSURE_MODEL.md`.
+
+Updated for Phase 5: `AGENTS.md`, `README.md`, `backend/app/api/router.py`, `backend/app/main.py` (CORS GET/POST), `data/manifest.json` and this document. Existing uncommitted Phase 4B implementation is preserved. No frontend changes, new dependencies, downloads, commits or pushes.
+
+```text
+data/processed/network/hannes_2025/7fa34963f82a12482d8ab912/
+  baseline.graphml
+  physical_segment_mapping.json
+  population_associations.gpkg
+  population_associations.geojson
+  baseline_components.json
+  run_report.json
+data/results/
+  network_model_report.json
+  network_model_verification.json
+  previews/network/7fa34963f82a12482d8ab912/
+    network_topology.png
+    population_associations.png
+    association_distances.png
+    network_boundary.png
+```
+
+Exact output/preview hashes are in the report; six derived registry entries include the five analytical/map exports plus the canonical report, with parent checksums, preprocessing generation, configuration, code hashes, attribution and limitations. GeoPackage/GraphML analysis uses EPSG:3067; map/route geometry uses EPSG:4326. Complete staged generations publish before registration; unchanged reruns verify checksums and preserve bytes/timestamps. Registration follows the existing single-writer convention.
+
+Available endpoints: `GET /api/v1/network/{status,summary,nodes,edges,population-associations}` and `POST /api/v1/network/route`. Response schemas appear in OpenAPI. Existing node IDs are required; distance-only routes report the actual selected keyed edges. Missing/stale data returns 503; unknown node 404; unreachable destination 409; invalid request 422. Feature collections support bounded pagination. HTTP never acquires or builds data, and exposes no absolute paths. Freshness checks use registry checksums and size/mtime; offline builds and integration checks rehash bytes. `preprocessing_ready` and `network_ready` are true; `simulation_ready` is false.
+
+The complete backend suite passed **149 tests** (121 existing + 28 Phase 5) using `conda run -n cutoff python -m pytest backend/tests -v`. All **31 registered local files** pass SHA-256 checks. Actual GraphML round-trip, native population value/identity preservation, conservation, API/route responses, all four visually inspected previews and an unchanged no-write rerun are verified. `data/results/network_model_verification.json` records the independent checks. All 37 registry entries remain real-source records or honest pending plans.
+
+[EXPOSURE_MODEL.md](EXPOSURE_MODEL.md) defines available wind/road/tree inputs and optional-height/null semantics, without a formula. The primary future model must work without height; an index is not a calibrated failure probability. Recommended next phase: explicitly approve an exposure-index specification/implementation with sensitivity and evidence-based validation, retaining all missing-data and boundary limitations. No scoring or hypothetical disruption is authorized by Phase 5. Stop here pending approval.
+
+
+## Phase 6: explainable wind–vegetation exposure
+
+Current generation: `6eade77e198951b028693803`. The versioned configuration is `data/scenarios/hannes_2025_exposure.config.json`, model `wind_vegetation_exposure` version `1.0.0`. Active inputs are resolved through the registry and upstream reports, never hardcoded generation IDs. All earlier real datasets and registry records are preserved.
+
+### Formula and observed inputs
+
+The primary bounded heuristic is `100 * min(max(observed_gust_mps / wind_reference_mps, 0), 1) * (mean_valid_tree_cover_percent / 100)`. Negative/nonfinite gusts, out-of-range cover and invalid references are rejected. Missing required inputs produce unavailable exposure with reasons; valid zeros remain valid. It is a relative wind–vegetation index, not road-failure/tree-fall probability, observed damage, closure, structural vulnerability or total storm hazard.
+
+The default is a 50 m road buffer and 35 m/s normalization reference, both engineering assumptions. Real peak-event weather from FMI station 101118 is **20.4 m/s gust**, **11.0 m/s ordinary wind speed**, **337° ordinary direction**, at **2025-12-27 22:00 UTC / 2025-12-28 00:00 Europe/Helsinki**. Gust direction is unknown/null. The station is 5220.61 m from the study centre; all segments share the actual selected contextual observation without fabricated spatial variation. Historical observations are not historical forecasts. Missing snow is excluded from the formula.
+
+Physical road geometry/length and all original keyed edge references come from validated OSM/preprocessed/network artifacts. Tree-cover means come from native Copernicus TCD 2018 buffer samples. Luke 2023 heights stay optional supporting evidence, excluded from the formula throughout the network, with valid dm already converted to metres. Mean/median/maximum, valid counts, coverage, source year and availability are preserved; missing heights are never filled or used to adjust scores. Source identifiers, geometry-origin flags, physical mappings and model version accompany every geographical result.
+
+### Actual score distribution and physical lengths
+
+Evaluated physical references: **209**; available scores: **209**; unavailable scores: **0**. This preserves all 368 associated directed keyed edges without double-counting opposite directions as physical exposure results. Mean index: **11.803694506**.
+
+| Statistic | Actual index |
+|---|---:|
+| minimum | 0.000000000 |
+| p10 | 3.164951909 |
+| p25 | 6.940925553 |
+| median | 11.739894180 |
+| p75 | 15.784584718 |
+| p90 | 19.299746820 |
+| p95 | 20.973095034 |
+| maximum | 45.301641337 |
+
+Positive default peak scores define linear empirical tertiles at **8.860098522167487** and **14.87522077922078**. Zero/unavailable are separate; ties at boundaries remain in the lower class. All 288 timestamps and nine sensitivity comparisons reuse these exact boundaries. Constant-positive references use a uniform-positive class; all-zero references never manufacture upper classes. Collapsed quantiles may leave a class empty and are not adjusted for visual appearance.
+
+| Relative class | Physical references | Physical length (m) |
+|---|---:|---:|
+| relative_lower | 69 | 5641.564111680 |
+| relative_middle | 68 | 7536.543243659 |
+| relative_upper | 68 | 9709.613586582 |
+| valid_zero | 4 | 335.711943210 |
+
+Class lengths sum to **23223.432885130 m**. Four valid-zero segments are distinct from unavailable scores. No population is used in the formula or counted as affected.
+
+### Temporal results and actual sensitivity
+
+The configured local Dec 27–28 event contains **288 actual gust timestamps**, from `2025-12-26T22:00:00Z` to `2025-12-28T21:50:00Z`, for **60,192 physical-segment rows**. There are **0 missing event gust values**. Observations are not interpolated; selected timestamps must exist inside the event period. All-missing event gusts cannot establish an observed peak reference and block publication. The wider three-day 432-observation/core-parameter source remains unchanged. Event mean-index values range from **1.215086199** to **11.803694506**; these are unweighted means across physical references, not regional area-weighted hazard estimates.
+
+All nine engineering combinations use real previously prepared native buffer statistics and the same actual event peak. Classes are compared against fixed default peak boundaries, never new per-combination percentiles.
+
+| Buffer (m) | Reference (m/s) | Mean | Median | Maximum | Changed classes vs default | Spearman rank consistency |
+|---|---|---:|---:|---:|---:|---:|
+| 25 | 25 | 11.643771 | 9.997907 | 64.300800 | 74 | 0.912230 |
+| 25 | 35 | 8.316979 | 7.141362 | 45.929143 | 101 | 0.912230 |
+| 25 | 45 | 6.468762 | 5.554393 | 35.722667 | 132 | 0.912230 |
+| 50 | 25 | 16.525172 | 16.435852 | 63.422298 | 80 | 1.000000 |
+| 50 | 35 | 11.803695 | 11.739894 | 45.301641 | 0 | 1.000000 |
+| 50 | 45 | 9.180651 | 9.131029 | 35.234610 | 71 | 1.000000 |
+| 100 | 25 | 20.008134 | 19.696966 | 48.383781 | 121 | 0.780375 |
+| 100 | 35 | 14.291525 | 14.069262 | 34.559844 | 100 | 0.780375 |
+| 100 | 45 | 11.115630 | 10.942759 | 26.879879 | 84 | 0.780375 |
+
+Within a buffer, these observed gusts do not saturate any reference, so changing the reference rescales scores without changing ranks. Changing buffer alters measured vegetation associations and ranks; it is a material engineering assumption. Wider buffers do not make every individual segment more exposed (maximum scores can decrease). Defaults remain 50 m / 35 m/s; no parameter is selected to manufacture more upper-class roads. Reports also retain all percentiles, class counts/lengths and mean absolute score deltas.
+
+### Missingness and scientific limitations
+
+At the default buffer all **209** segments have valid tree samples, minimum valid fraction **1.0**, and **0** partially covered tree buffers. Height is **partial on 93**, **unavailable/null on 116**; the full-height evidence remains separate from the primary calculation. Required-input missingness remains an explicit unavailable result in the reusable engine and temporal format. The actual event has no unavailable primary scores.
+
+No road closures, storm damage, failure probabilities, network disruptions, affected population, facilities, electricity outages or AI recommendations are inferred. Mixed years (TCD 2018, Luke 2023, OSM 2026, weather 2025), contextual station weather, unknown gust direction, native sampling/overlapping buffers, approximate physical references, endpoint-derived geometry and missing external network alternatives limit interpretation. No observed closure data exists for calibration. There is no Phase 6 implementation blocker; operational and historical-failure validation remain unavailable.
+
+### Created/modified files and outputs
+
+Created: `backend/app/schemas/exposure.py`; `backend/app/simulation/exposure_model.py`; `backend/app/simulation/exposure_validation.py`; `backend/app/services/exposure_service.py`; `backend/app/geospatial/exposure_previews.py`; `backend/app/api/routes/exposure.py`; `backend/tests/test_exposure.py`; `scripts/build_exposure_model.py`; `data/scenarios/hannes_2025_exposure.config.json`.
+
+Modified: `AGENTS.md`, `README.md`, `backend/app/api/router.py`, `data/manifest.json`, `docs/EXPOSURE_MODEL.md` and this document. No frontend changes, dependencies, downloads, commits or pushes.
+
+```text
+data/processed/exposure/hannes_2025/6eade77e198951b028693803/
+  road_exposure.gpkg
+  road_exposure.geojson
+  exposure_timeseries.csv
+  exposure_summary.json
+  exposure_sensitivity.json
+  run_report.json
+data/results/
+  exposure_model_report.json
+  exposure_model_verification.json
+  previews/exposure/6eade77e198951b028693803/
+    road_exposure_map.png
+    exposure_distribution.png
+    exposure_timeseries.png
+    exposure_sensitivity.png
+```
+
+GeoPackage uses EPSG:3067; GeoJSON uses EPSG:4326 longitude/latitude. Physical map features contain nested directed-edge references; GeoPackage stores those lists as JSON text. The 17-digit CSV preserves fractional numerical values. All geographical previews use actual roads/results, actual study boundary, model version, weather timestamp, relative labels/units, attribution and explicit non-probability interpretation. Non-map figures include an actual study-context inset. All four final PNGs were visually inspected.
+
+### Provenance, API, tests and reproduction
+
+```sh
+conda run -n cutoff python -m scripts.build_exposure_model
+conda run -n cutoff python -m pytest backend/tests -v
+```
+
+Six new validated derived registry records represent the five data exports plus the canonical report. Provenance identifies real parents, shared preprocessing/network generations, configuration, code/output checksums, source metadata and the calculated heuristic interpretation. The builder verifies all required inputs and upstream artifacts, actual physical mappings, serialized geometry/formulas/weather timestamps/height nulls/class policies and conserved physical lengths before registering a complete generation. Unchanged valid reruns verify outputs and preserve bytes and timestamps; original source/preprocessed/baseline data is untouched. Interrupted publication can safely reuse byte-identical previews while preserving their actual freshness metadata. Existing single-writer atomic registry conventions apply.
+
+Available read-only endpoints: `GET /api/v1/exposure/{status,summary,layers,timeseries,sensitivity}`. Summary/layers accept an explicit-offset ISO `timestamp`, defaulting to the actual peak. Time series serves aggregate stored summaries or one verified `physical_segment_id`. Layer/time-series pagination uses `offset=0`, `limit=500`, maximum 5000. Invalid/naive timestamps return 422; unavailable/off-grid/outside-event timestamps or unknown physical IDs return 404; missing/stale/invalid artifacts return 503. Responses include fixed reference boundaries and scientific limitations; no absolute paths. HTTP never acquires/builds data. First reads verify artifact SHA-256 and status uses validated registry hashes with size/mtime freshness.
+
+The complete backend suite passed **201 tests** (149 existing + 52 Phase 6). Coverage includes formula/bounds, invalid/missing inputs, zero versus unavailable, height-independent scoring, actual timestamp selection, physical uniqueness/mappings, ties/constant/all-zero distributions, fixed temporal classes, sensitivity, length conservation, provenance, API behavior, integrity and no-write reproducibility. All **37 registered local files** match SHA-256; **43 registry entries** retain real-source metadata or honest pending plans. Independent verification confirms every earlier registry record and local file remains unchanged, all four previews are inspected, and the identical rerun preserves manifest/report/output/preview bytes and timestamps. See `data/results/exposure_model_verification.json`.
+
+`preprocessing_ready=true`, `network_ready=true`, `exposure_ready=true`, `simulation_ready=false`. The [model specification](EXPOSURE_MODEL.md) documents the formula, engineering assumptions, fixed classes and limitations. Recommended next phase: explicitly approve transparent hypothetical physical-road disruption assumptions and before/after comparisons, separating simulated conditions from observations and accounting for network boundaries. Exposure classes must not be treated as calibrated failure probabilities. Stop after Phase 6 pending approval.
+
+## Phase 8: population accessibility under saved scenario assumptions
+
+The mandatory Phase 7 readiness gate passed **236 tests** before implementation. All **37 registered local files** match their SHA-256 checksums. The existing current-engine saved baseline `sim_0133cb3a45abb44392656faae9b3e14f` reconstructs its 183 original nodes and 368 directed edges from recorded sources without mutation, with one weak/strong component, 209 physical references and 33,306 reachable ordered distinct-node pairs. Scenario/simulation IDs, physical mappings, partitions, routing and defensive readiness are operational; no Phase 7 repair was needed.
+
+Current real-data population impact: `impact_99900a227a6ae80f507770c06e032dbc`. Inputs are resolved through the registry and saved simulation provenance, not hardcoded output versions. Population associations must match the saved network generation and recorded GHSL source hash. Saved connectivity is recomputed and compared before joining cells. Raw, preprocessing, network, exposure, simulation and population-source bytes remain unchanged; the registry remains byte-identical.
+
+| Primary full-cell category | Cells | Estimated population |
+|---|---:|---:|
+| Modelled accessibility retained | 320 | 2912.451371051371 |
+| Population unassociated | 35 | 122.60932140983641 |
+| Newly lost modelled accessibility | 0 | 0 |
+| Baseline accessibility unavailable | 0 | 0 |
+| Boundary-uncertain impact | 0 | 0 |
+| Other unavailable | 0 | 0 |
+| Total included | 355 | 3035.0606924612075 |
+
+Both associated/unassociated and exclusive-category conservation differences are **zero**, within absolute tolerance **1e-9 estimated people**. Original fractional counts and 355 stable native cell IDs/geometries are preserved. Zero-population cells remain counted. The separate area-weighted sensitivity total remains **2757.9847194246795**, with its own conserved category table; weighting assumes uniform within-cell distribution. Summary category percentages explicitly use the included population denominator of the relevant table, with null percentages for a zero total.
+
+This actual integration uses the existing no-disruption baseline and **no analytical reference nodes**. It therefore measures structural directed connectivity, not emergency-service access. No saved disruptive real-data exercise was present; none was manufactured to produce nonzero population impacts. Nonzero hypothetical fragmentation, directed-access loss, missing-node accounting, anchor behavior and boundary handling are covered by isolated synthetic fixtures only. A future explicit disruptive simulation can be analyzed through the same API without changing the method.
+
+The existing 250 m proximity associations are engineering assumptions and never verify real access. Optional explicit reference nodes are analytical anchors, not hospitals, shelters or rescue bases. Outbound and inbound directions are separate; `both` requires each direction independently. With anchors, complete loss of all reachable anchors in a requested direction is a newly lost result; partial anchor loss and nearest-reference route-distance changes are separate indicators. Without anchors, any reduction in directed reachable road-node sets is structural loss. Weak connectivity or largest-component membership does not establish emergency assistance.
+
+Boundary-uncertain newly lost results have potential boundary candidates in their scenario weak component. Every cell/component still retains external uncertainty even when no candidate exists. The 42 candidates are heuristic, not verified external connections. Categories describe hypothetical model consequences, not actual historically isolated residents or observed damage. No facility, demographic vulnerability, household, medical, resource, staffing or AI inference is implemented.
+
+### Outputs and frontend/evidence contract
+
+```text
+data/results/impact/impact_99900a227a6ae80f507770c06e032dbc/
+  request.json
+  result.json
+  summary.json
+  population_impact.geojson
+  components.json
+  evidence.json
+  population_impact_map.png
+  artifacts.json
+data/results/population_impact_verification.json
+```
+
+GeoJSON reuses original population polygons in EPSG:4326 and retains source IDs/year, native identity/inclusion/area-weighted counts, association details, baseline/scenario weak/strong component IDs, directional indicators, category reasons, uncertainty and evidence IDs. Original roads, scenario availability, study boundary and potential boundary nodes appear in the visually inspected real-data preview. No invented settlement/community boundaries or unavailable roads are shown. Component population totals are verified within separate weak/strong partitions; never add the two partitions together.
+
+Evidence provides stable per-cell/component/summary identifiers, simulation/impact IDs, Python-calculated quantities, geographic/node references, real-source checksums, explicit scenario assumptions, missing-association reasons and limitations. The future AI operator is not implemented. The [population impact specification](POPULATION_IMPACT_MODEL.md) documents the complete calculation and handover.
+
+Version fingerprints include normalized request/reference nodes/direction, model/helper code, saved simulation identity/result/manifest hashes and active population artifact identity/provenance. Staged outputs are validated before atomic directory publication. Identical requests preserve bytes/timestamps; failures publish no partial impact. Retrieval verifies all local artifact checksums. Like Phase 7, hypothetical/baseline impact results use per-generation checksum manifests rather than entering the real-source registry as observed impacts. All **43 existing registry records** and **37 registered local-file checksums** remain unchanged.
+
+APIs preserve earlier contracts and add `GET /api/v1/impact/status`, `POST /api/v1/impact`, `GET /api/v1/impact/{impact_id}`, `/summary`, `/layers`. Creation accepts only an existing simulation ID, `full_cell` estimation, optional analytical anchor IDs, direction and model version. Layer pagination defaults to 500, maximum 5000. Unknown well-formed IDs return 404; invalid requests/anchors/IDs 422; incompatible simulation engine 409; missing/corrupt/inconsistent sources or outputs 503. No absolute paths, arbitrary population payloads, data acquisition or new preprocessing/simulation runs occur through impact creation.
+
+Reproduce with:
+
+```sh
+conda run -n cutoff python -m scripts.build_population_impact sim_0133cb3a45abb44392656faae9b3e14f
+conda run -n cutoff python -m pytest backend/tests -v
+```
+
+The complete suite passes **263 tests** (236 existing + 27 Phase 8), covering conservation, fractional/zero/missing population, stable IDs, no double counting, associated/unassociated/missing-node handling, baseline equivalence, directional anchors, structural fragmentation, boundary uncertainty, area weighting, distances, provenance, actual GeoJSON, deterministic persistence, corruption/atomic-failure handling, API validation and source/graph immutability. Independent verification is recorded in `data/results/population_impact_verification.json`.
+
+Created: `backend/app/schemas/impact.py`, `backend/app/impact/population_impact.py`, `backend/app/services/impact_service.py`, `backend/app/geospatial/impact_previews.py`, `backend/app/api/routes/impact.py`, `backend/tests/test_impact.py`, `scripts/build_population_impact.py`, `docs/POPULATION_IMPACT_MODEL.md`. Updated: `AGENTS.md`, `README.md`, API router, this file and the simulation frontend-handover documentation. No prior code modules/artifact bytes, frontend files, dependency installations, downloads, commits or pushes are changed.
+
+`impact_ready=true` and dedicated `simulation_ready=true` mean numerical defensive-exercise capability only. Existing earlier dataset/network/exposure readiness semantics remain compatible. Phase 8 is complete for the available real baseline. A nonzero real-data impact demonstration requires an explicitly supplied disruptive simulation and is intentionally not fabricated. Recommended next step: separately approve Phase 9 evidence-grounded preparedness support, keeping Python responsible for every calculation and retaining all population, association, reference and boundary uncertainty. Stop after Phase 8.
