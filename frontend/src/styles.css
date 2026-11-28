@@ -885,20 +885,9 @@ button,a{
 }
 .flight-label>span{
   display:block;
-  white-space:nowrap
-}
-.flight-label .eyebrow{
-  margin-bottom:17px;
-  font-size:10px
-}
-.flight-label>span:nth-child(2){
+  white-space:nowrap;
   font-size:23px;
   font-weight:300
-}
-.flight-label button{
-  margin-top:22px;
-  font-size:12px;
-  color:#b5d2e1
 }
 .render-error{
   position:absolute;
@@ -1339,7 +1328,7 @@ button,a{
   .flight-label{
     padding:22px
   }
-  .flight-label>span:nth-child(2){
+  .flight-label>span{
     font-size:20px
   }
   .toast{
