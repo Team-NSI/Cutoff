@@ -3,9 +3,17 @@
 Backend foundation for a space-enabled crisis preparedness and infrastructure resilience platform for the 12th CASSINI Hackathon.
 
 ## Current status
-Phase 8 adds population accessibility estimates for saved Phase 7 defensive rehearsals, using real GHSL 2020 cells and existing node associations. Results conserve full-cell and separate area-weighted estimates, distinguish inbound/outbound access, preserve boundary uncertainty and provide versioned evidence/GeoJSON. With no reference nodes, comparisons describe structural directed connectivity only. Analytical anchors are not verified facilities. The current real no-disruption integration produces zero newly lost accessibility. Earlier preprocessing, network, exposure and simulation APIs remain compatible; no frontend files are changed. The dedicated simulation/impact status endpoints report readiness for model exercises, never operational safety or observed historical isolation.
+Final Phase 12 validation passed: **356 tests, 63 checksums, 104 actual offline loopback HTTP requests**. Start with the [demo runbook](docs/DEMO_RUNBOOK.md), [verified project facts](docs/FINAL_PROJECT_FACTS.md) and [final report](docs/PHASE12_REPORT.md). Backend baseline demo is ready; disruptive exercise, external emergency/Galileo/OSNMA/EWSS evidence and frontend rendering remain explicitly outstanding. Scope is frozen.
+
+Phase 13A now provides genuine Sentinel-1 Observed Radar Change for the approved 17→29 December pair: 356 passing tests, 63 verified registered files, two successful Process requests and an independent read-only satellite API. See [the actual Phase 13A report](docs/PHASE13A_REPORT.md) and [satellite frontend handover](docs/SENTINEL1_OBSERVATIONS.md). This is exploratory retrospective evidence; no damage/closure attribution or exposure-model change.
+
+Earlier Phase 11 established baseline backend integration and frontend handover on `backend` with 327 passing tests, 44 verified local-file checksums and 30 actual loopback HTTP workflow checks; the Phase 13A counts above describe the current state. `GET /api/v1/status` separates software, data, demo and operational capabilities. Start with [FRONTEND_INTEGRATION.md](docs/FRONTEND_INTEGRATION.md), the [API inventory](docs/API_INVENTORY.md) and [Phase 11 report](docs/PHASE11_REPORT.md). Frontend port 5173 is supported by existing CORS defaults. Frontend rendering remains unverified.
+
+Public facilities remain unverified as emergency destinations; readiness/capacity are unknown. Galileo receiver evidence, independent OSNMA verification and actual EWSS delivery remain unavailable. Warning previews are local Exercise JSON. No approved disruptive real-data exercise exists; baseline API readiness does not establish operational readiness.
 
 No separate project description, detailed architecture document, or implementation roadmap was present. This README and AGENTS.md document the supplied scope; missing detailed requirements have not been invented.
+
+The targeted [Phase 10B audit](docs/PHASE10B_REPORT.md) preserves this baseline readiness and all APIs. No receiver evidence or suitable approved official destination dataset was supplied; no external capability was promoted. See the [receiver evidence handover](docs/GNSS_EVIDENCE_HANDOVER.md) for practical next inputs.
 
 ## Existing environment
 Use the existing `cutoff` Conda environment with Python 3.12:
@@ -24,6 +32,7 @@ conda run --no-capture-output -n cutoff python -m uvicorn backend.app.main:app -
 ```
 
 - Health: http://127.0.0.1:8000/health
+- Capability status: http://127.0.0.1:8000/api/v1/status
 - Versioned health: http://127.0.0.1:8000/api/v1/health
 - Swagger: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
@@ -116,7 +125,7 @@ Actual results: 183 road nodes, 368 directed edges, one weakly connected compone
 
 See [DATA_SOURCES.md](docs/DATA_SOURCES.md) for exact selected raster names/URLs, actual metadata/checksums, licensing, original-response provenance, reproducible commands and manual fallback instructions. Local raster imports use `--import-raster path/to/authentic_native_grid_subset.tif`; deliberately selected alternatives require complete verified `--product-metadata path/to/product.json`. Preview PNGs are under `data/results/previews/`; detailed measured metadata is in `data/results/raster_metadata_summary.json`. Original regional archives and unchanged provider byte ranges are preserved under raw storage; extracted GeoTIFFs are explicitly derived. Missing/special values never become zero. No global raster products were downloaded. Detailed project/scientific design documents are still unavailable.
 
-## Proposed next phase (requires approval)
+## Historical scaffold plan (superseded; no new phase authorised)
 Review the Phase 6 exposure results and limitations, then explicitly authorize a specification for hypothetical physical-road disruption assumptions and baseline comparisons. Exposure classes are not calibrated failure probabilities. Stop after Phase 6.
 
 ## Offline preprocessing
@@ -210,3 +219,55 @@ Without analytical anchors, results compare directed reachable road-node sets, n
 Outputs live under `data/results/impact/<impact_id>/`: validated request/result/summary, original-cell GeoJSON, separate weak/strong component views, structured evidence, a real-data preview and a checksum manifest. Identical requests reuse immutable outputs. Hypothetical impact artifacts follow Phase 7 local manifests and never enter the real-source registry as observed impacts. Numerical calculations remain in Python; no AI or demographic/resource inference is implemented.
 
 See [POPULATION_IMPACT_MODEL.md](docs/POPULATION_IMPACT_MODEL.md) for definitions, category precedence, conservation, boundary assumptions, error codes and Phase 9 evidence handover; [SIMULATION_MODEL.md](docs/SIMULATION_MODEL.md) for the Phase 7 contract; and [DATA_SOURCES.md](docs/DATA_SOURCES.md) for actual verification/results. Stop after Phase 8 pending further approval.
+
+## Phase 9 local deterministic preparedness
+
+The preparedness operator uses **local Python rules and controlled evidence-based templates**. It uses no generative AI, external/local LLM, inference API, API key or model download. It consumes existing checksum-verified impacts and saved simulations; it does not generate road disruptions or resource needs.
+
+```sh
+# Dynamically select an existing compatible baseline impact.
+conda run -n cutoff python -m scripts.build_preparedness_plan
+# Or select an existing impact explicitly.
+conda run -n cutoff python -m scripts.build_preparedness_plan --impact-id <existing-impact-id>
+```
+
+Recommendations preserve the distinction between observed weather, published geography, calculated exposure, hypothetical availability assumptions, computed population/accessibility consequences and unknown information. Every recommendation has a stable rule/version, exercise-review priority, rationale, traceable evidence IDs, limitations and mandatory human verification. No-disruption results do not produce unsupported urgent evacuation/deployment recommendations. Missing facility readiness is disclosed rather than invented.
+
+- `GET /api/v1/preparedness/status`
+- `POST /api/v1/preparedness/plans` with `{"impact_id":"<existing-impact-id>"}`
+- `GET /api/v1/preparedness/plans/{plan_id}`
+- `GET /api/v1/preparedness/plans/{plan_id}/evidence`
+- `POST /api/v1/preparedness/plans/{plan_id}/review`
+
+Plan responses contain immutable `plan` content plus separate current `review` state. Generation always defaults to draft. Review requires an explicit state transition and `expected_revision`; exercise approval additionally requires `acknowledge_exercise_only=true`. It authorises no operational commands. No authentication is added: review is demonstration functionality, not secure production authorisation. No reviewer names are collected.
+
+Outputs under `data/results/preparedness/<plan_id>/` include `plan.json`, aggregate `evidence.json`, `validation.json`, versioned `rules.json` and `artifacts.json`; `review.json` exists only after an explicit action. Identical inputs preserve plan identity/content/bytes/timestamps. All claims are validated against controlled templates and existing evidence; prior datasets and registry remain unchanged. The full backend suite passes 298 tests, including offline real-baseline generation with outbound connections blocked and inference credentials absent.
+
+See [PREPAREDNESS_OPERATOR.md](docs/PREPAREDNESS_OPERATOR.md) for rule definitions, privacy, review semantics and frontend contracts, and [PHASE9_REPORT.md](docs/PHASE9_REPORT.md) for actual executed IDs, generated text and API responses. Advice is not an emergency command; population is estimated, exposure is not failure probability, hypothetical consequences are not historical damage, and routes/facilities are not verified safe/ready. Local processing does not by itself establish GDPR compliance. Stop after Phase 9 pending further approval.
+
+
+## Phase 10 SafeHaven
+
+The user-approved public LIPAS query is limited to 1.5 km around the existing centre and at most 2 MB. No new study/road region is acquired. Publicly listed gyms/arenas are not automatically shelters or warming points. Current emergency opening, readiness and capacity remain unknown. Facilities outside the current network association policy are retained unmatched.
+
+```sh
+# Cached acquisition or new acquisition only with explicit approval for this exact query.
+conda run -n cutoff python -m scripts.acquire_safehaven_facilities --approved-lipas-query
+conda run -n cutoff python -m scripts.import_lipas_facilities data/raw/facilities/lipas/pirkkala_1500m_page_1.json
+conda run -n cutoff python -m pytest backend/tests -v
+```
+
+- `GET /api/v1/safehaven/status`
+- `GET /api/v1/safehaven/facilities`
+- `GET /api/v1/safehaven/facilities/{facility_id}`
+- `GET /api/v1/safehaven/layers`
+- `POST /api/v1/safehaven/accessibility`
+- `POST /api/v1/safehaven/route`
+- `GET /api/v1/safehaven/galileo/status`
+- `POST /api/v1/safehaven/alerts/preview`
+
+Routes accept an existing simulation, analytical origin node, facility ID and inbound/outbound direction. Mode is `existing_road_network_permissions_unverified`: the imported source filter is unknown, so walking-mode claims are rejected. Default purpose is authority assessment; conditional emergency-destination requests require explicit current official designation/open/readiness evidence. No route is guaranteed safe and no citizen coordinate input/history is implemented. The warning endpoint accepts only a matching existing plan/simulation and returns Exercise/preview-only/not-transmitted/not-satellite-received/not-official JSON with Unknown severity and no invented affected area.
+
+The complete suite passes 323 tests; all 44 registered local files verify, including seven new approved real facility/source-derived files. Source/pre-existing registry records remain unchanged. Real baseline routing, source identities, deterministic reruns and local no-network route/preview execution are verified. No genuine receiver, independent OSNMA verifier, verified emergency destination or actual EWSS transport is supplied. Therefore overall readiness is not claimed.
+
+See [SAFEHAVEN_MODEL.md](docs/SAFEHAVEN_MODEL.md), [GALILEO_INTEGRATION.md](docs/GALILEO_INTEGRATION.md) and [PHASE10_REPORT.md](docs/PHASE10_REPORT.md) for exact source/approval, current outputs, executed API examples, actual route distances, privacy and separate readiness/blockers. Local processing is not a GDPR compliance determination. Stop after Phase 10; no commits, merges, pushes or automatic Phase 11 work.

@@ -1,0 +1,1636 @@
+{
+  "operation_count": 49,
+  "operations": [
+    {
+      "dependencies": "None; liveness only",
+      "expected_runtime_errors": [],
+      "group": "Health",
+      "limitations": "Does not establish data/scientific/operational readiness.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/health",
+      "purpose": "Health",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/HealthResponse"
+      }
+    },
+    {
+      "dependencies": "None; liveness only",
+      "expected_runtime_errors": [],
+      "group": "Health",
+      "limitations": "Does not establish data/scientific/operational readiness.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/health",
+      "purpose": "Health",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/HealthResponse"
+      }
+    },
+    {
+      "dependencies": "Local manifest",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Datasets",
+      "limitations": "Required-source validation checklist; optional pending sources remain unavailable. Legacy simulation_ready=false is conservative.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/datasets",
+      "purpose": "List Datasets",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Local manifest",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Datasets",
+      "limitations": "Required-source validation checklist; optional pending sources remain unavailable. Legacy simulation_ready=false is conservative.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/datasets/status",
+      "purpose": "Dataset Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Local manifest",
+      "expected_runtime_errors": [
+        404,
+        503
+      ],
+      "group": "Datasets",
+      "limitations": "Required-source validation checklist; optional pending sources remain unavailable. Legacy simulation_ready=false is conservative.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "dataset_id",
+          "required": true,
+          "schema": {
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/datasets/{dataset_id}",
+      "purpose": "Get Dataset",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "dataset_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Current preprocessing config/report and registered inputs",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Preprocessing",
+      "limitations": "Read-only; does not run acquisition/preprocessing. Analysis geometry EPSG:3067.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/preprocessing/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Current preprocessing config/report and registered inputs",
+      "expected_runtime_errors": [
+        404,
+        503
+      ],
+      "group": "Preprocessing",
+      "limitations": "Read-only; does not run acquisition/preprocessing. Analysis geometry EPSG:3067.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/preprocessing/report",
+      "purpose": "Report",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Current validated baseline network",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Network",
+      "limitations": "Directed metric distances; no travel times or safe passage; geographic outputs EPSG:4326.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/network/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/NetworkStatus"
+      }
+    },
+    {
+      "dependencies": "Current validated baseline network",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Network",
+      "limitations": "Directed metric distances; no travel times or safe passage; geographic outputs EPSG:4326.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/network/summary",
+      "purpose": "Summary",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/NetworkSummary"
+      }
+    },
+    {
+      "dependencies": "Current validated baseline network",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Network",
+      "limitations": "Directed metric distances; no travel times or safe passage; geographic outputs EPSG:4326.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 500,
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/network/nodes",
+      "purpose": "Nodes",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/NetworkFeatureCollection"
+      }
+    },
+    {
+      "dependencies": "Current validated baseline network",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Network",
+      "limitations": "Directed metric distances; no travel times or safe passage; geographic outputs EPSG:4326.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 500,
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/network/edges",
+      "purpose": "Edges",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/NetworkFeatureCollection"
+      }
+    },
+    {
+      "dependencies": "Current validated baseline network",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Network",
+      "limitations": "Directed metric distances; no travel times or safe passage; geographic outputs EPSG:4326.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 500,
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/network/population-associations",
+      "purpose": "Associations",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/NetworkFeatureCollection"
+      }
+    },
+    {
+      "dependencies": "Current validated baseline network",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Network",
+      "limitations": "Directed metric distances; no travel times or safe passage; geographic outputs EPSG:4326.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [],
+      "path": "/api/v1/network/route",
+      "purpose": "Route",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/RouteRequest"
+      },
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/NetworkFeature"
+      }
+    },
+    {
+      "dependencies": "Registered stored exposure generation and actual event observations",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Exposure",
+      "limitations": "Uncalibrated relative index, not failure probability; fixed peak class boundaries. Timestamp must have an offset and exist.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/exposure/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ExposureStatus"
+      }
+    },
+    {
+      "dependencies": "Registered stored exposure generation and actual event observations",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Exposure",
+      "limitations": "Uncalibrated relative index, not failure probability; fixed peak class boundaries. Timestamp must have an offset and exist.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "timestamp",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp"
+          }
+        }
+      ],
+      "path": "/api/v1/exposure/summary",
+      "purpose": "Summary",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ExposureSummaryResponse"
+      }
+    },
+    {
+      "dependencies": "Registered stored exposure generation and actual event observations",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Exposure",
+      "limitations": "Uncalibrated relative index, not failure probability; fixed peak class boundaries. Timestamp must have an offset and exist.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "timestamp",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 500,
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/exposure/layers",
+      "purpose": "Layers",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ExposureCollection"
+      }
+    },
+    {
+      "dependencies": "Registered stored exposure generation and actual event observations",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Exposure",
+      "limitations": "Uncalibrated relative index, not failure probability; fixed peak class boundaries. Timestamp must have an offset and exist.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "physical_segment_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Physical Segment Id"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 500,
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/exposure/timeseries",
+      "purpose": "Timeseries",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ExposureSeriesResponse"
+      }
+    },
+    {
+      "dependencies": "Registered stored exposure generation and actual event observations",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Exposure",
+      "limitations": "Uncalibrated relative index, not failure probability; fixed peak class boundaries. Timestamp must have an offset and exist.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/exposure/sensitivity",
+      "purpose": "Sensitivity",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ExposureSensitivityResponse"
+      }
+    },
+    {
+      "dependencies": "Local scenario plus stored exposure timestamps",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Scenarios",
+      "limitations": "Historical weather context; no historical closure evidence.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/scenarios",
+      "purpose": "List configured real study scenarios and supported defensive exercise modes",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ScenarioCatalog"
+      }
+    },
+    {
+      "dependencies": "Scenario, stored exposure, baseline, physical mapping; explicit assumptions for exercise modes",
+      "expected_runtime_errors": [],
+      "group": "Simulations",
+      "limitations": "Baseline may contain no changes. Disruptions must be supplied, never inferred; bounded-network consequences only.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/simulations/status",
+      "purpose": "Report defensive rehearsal input readiness, not operational safety",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SimulationStatus"
+      }
+    },
+    {
+      "dependencies": "Scenario, stored exposure, baseline, physical mapping; explicit assumptions for exercise modes",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Simulations",
+      "limitations": "Baseline may contain no changes. Disruptions must be supplied, never inferred; bounded-network consequences only.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [],
+      "path": "/api/v1/simulations",
+      "purpose": "Persist an explicit defensive rehearsal; never infer disruptions from exposure",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/SimulationRequest"
+      },
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SimulationResult"
+      }
+    },
+    {
+      "dependencies": "Scenario, stored exposure, baseline, physical mapping; explicit assumptions for exercise modes",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Simulations",
+      "limitations": "Baseline may contain no changes. Disruptions must be supplied, never inferred; bounded-network consequences only.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "simulation_id",
+          "required": true,
+          "schema": {
+            "maxLength": 36,
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/simulations/{simulation_id}",
+      "purpose": "Get Simulation",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "simulation_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SimulationResult"
+      }
+    },
+    {
+      "dependencies": "Scenario, stored exposure, baseline, physical mapping; explicit assumptions for exercise modes",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Simulations",
+      "limitations": "Baseline may contain no changes. Disruptions must be supplied, never inferred; bounded-network consequences only.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "simulation_id",
+          "required": true,
+          "schema": {
+            "maxLength": 36,
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/simulations/{simulation_id}/summary",
+      "purpose": "Summary",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "simulation_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SimulationSummary"
+      }
+    },
+    {
+      "dependencies": "Scenario, stored exposure, baseline, physical mapping; explicit assumptions for exercise modes",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Simulations",
+      "limitations": "Baseline may contain no changes. Disruptions must be supplied, never inferred; bounded-network consequences only.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "simulation_id",
+          "required": true,
+          "schema": {
+            "maxLength": 36,
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "layer",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "baseline_roads",
+                  "scenario_roads",
+                  "component_nodes",
+                  "baseline_route",
+                  "scenario_route"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layer"
+          }
+        }
+      ],
+      "path": "/api/v1/simulations/{simulation_id}/layers",
+      "purpose": "Layers",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "simulation_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SimulationLayers"
+          },
+          {
+            "$ref": "#/components/schemas/FeatureCollection"
+          }
+        ],
+        "title": "Response Layers Api V1 Simulations  Simulation Id  Layers Get"
+      }
+    },
+    {
+      "dependencies": "Scenario, stored exposure, baseline, physical mapping; explicit assumptions for exercise modes",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Simulations",
+      "limitations": "Baseline may contain no changes. Disruptions must be supplied, never inferred; bounded-network consequences only.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "simulation_id",
+          "required": true,
+          "schema": {
+            "maxLength": 36,
+            "pattern": "^sim_[a-f0-9]{32}$",
+            "title": "Simulation Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/simulations/{simulation_id}/route",
+      "purpose": "Compare an explicitly selected route using the saved rehearsal source snapshot",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/RouteSelection"
+      },
+      "required_path_parameters": [
+        "simulation_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/RouteComparison"
+      }
+    },
+    {
+      "dependencies": "Existing saved compatible simulation plus registered population associations",
+      "expected_runtime_errors": [],
+      "group": "Population impact",
+      "limitations": "Fractional GHSL estimates, proximity-only association, exclusive conserved categories; no verified isolation or facility access.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/impact/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ImpactStatus"
+      }
+    },
+    {
+      "dependencies": "Existing saved compatible simulation plus registered population associations",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Population impact",
+      "limitations": "Fractional GHSL estimates, proximity-only association, exclusive conserved categories; no verified isolation or facility access.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [],
+      "path": "/api/v1/impact",
+      "purpose": "Calculate estimated population accessibility under saved scenario assumptions, not historical isolation",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/ImpactRequest"
+      },
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ImpactResult"
+      }
+    },
+    {
+      "dependencies": "Existing saved compatible simulation plus registered population associations",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Population impact",
+      "limitations": "Fractional GHSL estimates, proximity-only association, exclusive conserved categories; no verified isolation or facility access.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "impact_id",
+          "required": true,
+          "schema": {
+            "pattern": "^impact_[a-f0-9]{32}$",
+            "title": "Impact Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/impact/{impact_id}",
+      "purpose": "Result",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "impact_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ImpactResult"
+      }
+    },
+    {
+      "dependencies": "Existing saved compatible simulation plus registered population associations",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Population impact",
+      "limitations": "Fractional GHSL estimates, proximity-only association, exclusive conserved categories; no verified isolation or facility access.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "impact_id",
+          "required": true,
+          "schema": {
+            "pattern": "^impact_[a-f0-9]{32}$",
+            "title": "Impact Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/impact/{impact_id}/summary",
+      "purpose": "Summary",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "impact_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ImpactSummary"
+      }
+    },
+    {
+      "dependencies": "Existing saved compatible simulation plus registered population associations",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "Population impact",
+      "limitations": "Fractional GHSL estimates, proximity-only association, exclusive conserved categories; no verified isolation or facility access.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "impact_id",
+          "required": true,
+          "schema": {
+            "pattern": "^impact_[a-f0-9]{32}$",
+            "title": "Impact Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 500,
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/impact/{impact_id}/layers",
+      "purpose": "Layers",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "impact_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ImpactLayer"
+      }
+    },
+    {
+      "dependencies": "Existing impact and matching simulation; local deterministic evidence",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Preparedness",
+      "limitations": "Generated draft is immutable; current review state is separate. Review is unauthenticated demo-only, never operational authority.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/preparedness/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/PreparednessStatus"
+      }
+    },
+    {
+      "dependencies": "Existing impact and matching simulation; local deterministic evidence",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Preparedness",
+      "limitations": "Generated draft is immutable; current review state is separate. Review is unauthenticated demo-only, never operational authority.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [],
+      "path": "/api/v1/preparedness/plans",
+      "purpose": "Generate local deterministic advisory recommendations; draft only, no operational commands",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/PlanRequest"
+      },
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/PlanResponse"
+      }
+    },
+    {
+      "dependencies": "Existing impact and matching simulation; local deterministic evidence",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Preparedness",
+      "limitations": "Generated draft is immutable; current review state is separate. Review is unauthenticated demo-only, never operational authority.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "plan_id",
+          "required": true,
+          "schema": {
+            "pattern": "^plan_[a-f0-9]{32}$",
+            "title": "Plan Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/preparedness/plans/{plan_id}",
+      "purpose": "Plan",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "plan_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/PlanResponse"
+      }
+    },
+    {
+      "dependencies": "Existing impact and matching simulation; local deterministic evidence",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Preparedness",
+      "limitations": "Generated draft is immutable; current review state is separate. Review is unauthenticated demo-only, never operational authority.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "plan_id",
+          "required": true,
+          "schema": {
+            "pattern": "^plan_[a-f0-9]{32}$",
+            "title": "Plan Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/preparedness/plans/{plan_id}/evidence",
+      "purpose": "Evidence",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "plan_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/EvidencePackage"
+      }
+    },
+    {
+      "dependencies": "Existing impact and matching simulation; local deterministic evidence",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Preparedness",
+      "limitations": "Generated draft is immutable; current review state is separate. Review is unauthenticated demo-only, never operational authority.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "plan_id",
+          "required": true,
+          "schema": {
+            "pattern": "^plan_[a-f0-9]{32}$",
+            "title": "Plan Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/preparedness/plans/{plan_id}/review",
+      "purpose": "Explicit unauthenticated demo review; exercise approval never authorises real operations",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/ReviewRequest"
+      },
+      "required_path_parameters": [
+        "plan_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ReviewState"
+      }
+    },
+    {
+      "dependencies": "Approved validated public facilities; routes also need an existing saved simulation and node ID",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "SafeHaven",
+      "limitations": "Public facility is not a verified shelter. Existing-road mode permissions/physical access/safety unverified. No coordinate input/history.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/safehaven/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SafeHavenStatus"
+      }
+    },
+    {
+      "dependencies": "Approved validated public facilities; routes also need an existing saved simulation and node ID",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "SafeHaven",
+      "limitations": "Public facility is not a verified shelter. Existing-road mode permissions/physical access/safety unverified. No coordinate input/history.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/safehaven/facilities",
+      "purpose": "Facilities",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/FacilityList"
+      }
+    },
+    {
+      "dependencies": "Approved validated public facilities; routes also need an existing saved simulation and node ID",
+      "expected_runtime_errors": [
+        404,
+        422,
+        503
+      ],
+      "group": "SafeHaven",
+      "limitations": "Public facility is not a verified shelter. Existing-road mode permissions/physical access/safety unverified. No coordinate input/history.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "facility_id",
+          "required": true,
+          "schema": {
+            "pattern": "^facility_[a-f0-9]{24}$",
+            "title": "Facility Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/safehaven/facilities/{facility_id}",
+      "purpose": "Facility",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "facility_id"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/FacilityDetail"
+      }
+    },
+    {
+      "dependencies": "Approved validated public facilities; routes also need an existing saved simulation and node ID",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "SafeHaven",
+      "limitations": "Public facility is not a verified shelter. Existing-road mode permissions/physical access/safety unverified. No coordinate input/history.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/safehaven/layers",
+      "purpose": "Layers",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/FacilityLayer"
+      }
+    },
+    {
+      "dependencies": "Approved validated public facilities; routes also need an existing saved simulation and node ID",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "SafeHaven",
+      "limitations": "Public facility is not a verified shelter. Existing-road mode permissions/physical access/safety unverified. No coordinate input/history.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [],
+      "path": "/api/v1/safehaven/accessibility",
+      "purpose": "Authority-facing baseline/scenario accessibility to a public facility; no shelter suitability claim",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/SafeHavenRouteRequest"
+      },
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SafeHavenRouteResult"
+      }
+    },
+    {
+      "dependencies": "Approved validated public facilities; routes also need an existing saved simulation and node ID",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "SafeHaven",
+      "limitations": "Public facility is not a verified shelter. Existing-road mode permissions/physical access/safety unverified. No coordinate input/history.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [],
+      "path": "/api/v1/safehaven/route",
+      "purpose": "Conditional existing-network route comparison, not guaranteed safe civilian guidance",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/SafeHavenRouteRequest"
+      },
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SafeHavenRouteResult"
+      }
+    },
+    {
+      "dependencies": "No receiver inputs supported in this version",
+      "expected_runtime_errors": [],
+      "group": "Galileo capability",
+      "limitations": "Unknown Galileo participation, unavailable OSNMA; capability reporting is not signal processing.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/safehaven/galileo/status",
+      "purpose": "Galileo",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/GalileoStatus"
+      }
+    },
+    {
+      "dependencies": "Matching existing preparedness plan and simulation",
+      "expected_runtime_errors": [
+        404,
+        409,
+        422,
+        503
+      ],
+      "group": "Warning exercise preview",
+      "limitations": "CAP-style local Exercise preview; not official, not transmitted/satellite-received, no affected-area invention.",
+      "method": "POST",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [],
+      "path": "/api/v1/safehaven/alerts/preview",
+      "purpose": "Local CAP-style exercise JSON only; no authority approval, satellite receipt or transmission",
+      "request_body_required": true,
+      "request_body_schema": {
+        "$ref": "#/components/schemas/AlertPreviewRequest"
+      },
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/AlertPreview"
+      }
+    },
+    {
+      "dependencies": "Existing status services and validated local artifacts",
+      "expected_runtime_errors": [],
+      "group": "Application integration",
+      "limitations": "Read capabilities independently; no operational all-clear or frontend rendering claim.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/status",
+      "purpose": "Separate software, data, demo and unavailable operational capabilities",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/ApplicationStatus"
+      }
+    },
+    {
+      "dependencies": "Validated local Sentinel-1 before/after pair and offline analysis generation",
+      "expected_runtime_errors": [],
+      "group": "Satellite observations",
+      "limitations": "Exploratory observed radar change; no damage/closure attribution. GeoJSON longitude/latitude; PNG previews are labeled engineering images, not georeferenced map tiles. No HTTP acquisition/build.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/satellite/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SatelliteStatus"
+      }
+    },
+    {
+      "dependencies": "Validated local Sentinel-1 before/after pair and offline analysis generation",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Satellite observations",
+      "limitations": "Exploratory observed radar change; no damage/closure attribution. GeoJSON longitude/latitude; PNG previews are labeled engineering images, not georeferenced map tiles. No HTTP acquisition/build.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/satellite/acquisitions",
+      "purpose": "Scene List",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SatelliteAcquisitions"
+      }
+    },
+    {
+      "dependencies": "Validated local Sentinel-1 before/after pair and offline analysis generation",
+      "expected_runtime_errors": [
+        503
+      ],
+      "group": "Satellite observations",
+      "limitations": "Exploratory observed radar change; no damage/closure attribution. GeoJSON longitude/latitude; PNG previews are labeled engineering images, not georeferenced map tiles. No HTTP acquisition/build.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/satellite/summary",
+      "purpose": "Summary",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SatelliteSummary"
+      }
+    },
+    {
+      "dependencies": "Validated local Sentinel-1 before/after pair and offline analysis generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Satellite observations",
+      "limitations": "Exploratory observed radar change; no damage/closure attribution. GeoJSON longitude/latitude; PNG previews are labeled engineering images, not georeferenced map tiles. No HTTP acquisition/build.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 500,
+            "maximum": 5000,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/satellite/layers",
+      "purpose": "Layers",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/SatelliteLayer"
+      }
+    },
+    {
+      "dependencies": "Validated local Sentinel-1 before/after pair and offline analysis generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Satellite observations",
+      "limitations": "Exploratory observed radar change; no damage/closure attribution. GeoJSON longitude/latitude; PNG previews are labeled engineering images, not georeferenced map tiles. No HTTP acquisition/build.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "schema": {
+            "pattern": "^(before_vv|after_vv|before_vh|after_vh|delta_vv|delta_vh|valid_overlap)\\.png$",
+            "title": "Name",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/satellite/previews/{name}",
+      "purpose": "Preview",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "name"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "image/png",
+      "response_schema": {
+        "format": "binary",
+        "type": "string"
+      }
+    }
+  ]
+}
