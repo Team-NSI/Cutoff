@@ -1,0 +1,16 @@
+{
+  "provider": "Statistics Finland",
+  "license": "CC-BY-4.0",
+  "referenceYear": 2026,
+  "sourceUrl": "https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=tilastointialueet:kunta1000k_2026&outputFormat=application/json&srsName=CRS:84",
+  "retrievedAt": "2026-11-28T13:10:24.643Z",
+  "sourceSha256": "9844f8dfa103e7f38ac246e4964f6bfb178d275bc8589bbd361a8a766d3d590b",
+  "crs": "OGC:CRS84",
+  "units": "degrees",
+  "scale": "1:1000000",
+  "preprocessing": "Preserve official Finnish/Swedish names and municipality codes. Calculate longitude/latitude envelopes from original coordinates for camera framing only.",
+  "limitations": [
+    "Generalised statistical boundaries; not an analytical coverage layer.",
+    "Municipality navigation does not establish backend data or rehearsal availability."
+  ]
+}
