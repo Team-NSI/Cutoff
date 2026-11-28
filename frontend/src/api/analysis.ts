@@ -1,4 +1,5 @@
 import { isObject, parseWeatherEvidence, type WeatherEvidence } from '../geospatial/visualModes.ts';
+import { parseExposureClasses, type ExposureClasses } from './vulnerability.ts';
 
 export interface Municipality { id: string; name: string; swedishName: string; bounds: [number, number, number, number] }
 export interface Scenario {
@@ -13,6 +14,7 @@ export interface Capability { software_implemented: boolean; data_available: boo
 export interface Capabilities { capabilities: Record<string, Capability>; limitations: string[] }
 export interface Exposure {
   run_id: string; configuration: { scenario_id: string }; weather: WeatherEvidence;
+  classes: ExposureClasses | null;
   summary: { evaluated_physical_segments: number; available_scores: number; unavailable_scores: number; mean_exposure_index: number | null; physical_length_m: number };
   limitations: string[];
 }
@@ -65,7 +67,8 @@ export function parseExposure(value: unknown): Exposure {
   if (!isObject(value) || typeof value.run_id !== 'string' || !isObject(value.configuration) || typeof value.configuration.scenario_id !== 'string' || !isObject(value.summary)) return fail();
   const s = value.summary;
   if (!count(s.evaluated_physical_segments) || !count(s.available_scores) || !count(s.unavailable_scores) || s.available_scores + s.unavailable_scores !== s.evaluated_physical_segments || !(s.mean_exposure_index === null || (finite(s.mean_exposure_index) && s.mean_exposure_index >= 0 && s.mean_exposure_index <= 100)) || !finite(s.physical_length_m) || s.physical_length_m < 0) return fail();
-  return { ...value, weather } as unknown as Exposure;
+  const classes = parseExposureClasses(s.relative_classes, s.evaluated_physical_segments, s.available_scores, s.unavailable_scores, s.physical_length_m);
+  return { ...value, weather, classes } as unknown as Exposure;
 }
 export function exerciseRequest(s: Scenario, type: ScenarioType, timestamp: string, ids: string[], reason: string, description: string, acknowledged: boolean, availableIds: Set<string>): ExerciseRequest {
   if (!s.scenario_types.includes(type) || !s.available_weather_timestamps_utc.includes(timestamp) || description.trim().length < 10 || description.trim().length > 1500 || !acknowledged || new Set(ids).size !== ids.length || ids.length > 1000) return fail();

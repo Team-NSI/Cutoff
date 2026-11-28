@@ -1,0 +1,111 @@
+{
+  "purpose": "Isolated development visual tests, not backend application datasets",
+  "provider": "OpenStreetMap",
+  "entries": [
+    {
+      "municipality": "Helsinki",
+      "municipalityId": "091",
+      "file": "helsinki-map-source.json",
+      "sourceUrl": "https://api.openstreetmap.org/api/0.6/map.json?bbox=24.9405408,60.1636204,24.9465408,60.1696204",
+      "requestBbox": [
+        24.9405408,
+        60.1636204,
+        24.9465408,
+        60.1696204
+      ],
+      "requestedCentre": [
+        24.9435408,
+        60.1666204
+      ],
+      "locationSourceUrl": "https://nominatim.openstreetmap.org/search?city=Helsinki&country=Finland&format=jsonv2&limit=1",
+      "locationCache": null,
+      "locationEvidence": "Verified provider response excerpt recorded during this task; not a full cached response",
+      "retrievedAt": null,
+      "retrievalDate": "2026-11-28",
+      "providerSnapshotUtc": null,
+      "sha256": "e1e05744766e327c3a17405f1983d6edc464f88b35a651509d13ada8e1d44659",
+      "crs": "EPSG:4326",
+      "units": "degrees",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "elementCount": 8973,
+      "limitations": [
+        "Small bounded contemporary extract, not a complete municipal network or historical Hannes evidence.",
+        "Returned ways can extend outside the request box.",
+        "Only up to 16 named road ways are used in visual tests; source coordinates are unchanged.",
+        "No actual vulnerability, temperature, road availability or historical damage is inferred."
+      ]
+    },
+    {
+      "municipality": "Espoo",
+      "municipalityId": "049",
+      "file": "espoo-map-source.json",
+      "sourceUrl": "https://api.openstreetmap.org/api/0.6/map.json?bbox=24.6544808,60.2034651,24.6574808,60.2064651",
+      "requestBbox": [
+        24.6544808,
+        60.2034651,
+        24.6574808,
+        60.2064651
+      ],
+      "requestedCentre": [
+        24.6559808,
+        60.2049651
+      ],
+      "locationSourceUrl": "https://nominatim.openstreetmap.org/search?city=Espoo&country=Finland&format=jsonv2&limit=1",
+      "locationCache": "espoo-location-source.json",
+      "locationEvidence": "Original cached provider response",
+      "retrievedAt": "2026-11-28T21:36:46.108Z",
+      "retrievalDate": "2026-11-28",
+      "providerSnapshotUtc": null,
+      "sha256": "360fd4bfb68524b3ecc597fb3ec71cc94be4aa6757cec69d998712892ab483d1",
+      "crs": "EPSG:4326",
+      "units": "degrees",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "elementCount": 3387,
+      "limitations": [
+        "Small bounded contemporary extract, not a complete municipal network or historical Hannes evidence.",
+        "Returned ways can extend outside the request box.",
+        "Only up to 16 named road ways are used in visual tests; source coordinates are unchanged.",
+        "No actual vulnerability, temperature, road availability or historical damage is inferred."
+      ]
+    },
+    {
+      "municipality": "Rovaniemi",
+      "municipalityId": "698",
+      "file": "rovaniemi-map-source.json",
+      "sourceUrl": "https://api.openstreetmap.org/api/0.6/map.json?bbox=25.7288912,66.5010537,25.7318912,66.5040537",
+      "requestBbox": [
+        25.7288912,
+        66.5010537,
+        25.7318912,
+        66.5040537
+      ],
+      "requestedCentre": [
+        25.7303912,
+        66.5025537
+      ],
+      "locationSourceUrl": "https://nominatim.openstreetmap.org/search?city=Rovaniemi&country=Finland&format=jsonv2&limit=1",
+      "locationCache": "rovaniemi-location-source.json",
+      "locationEvidence": "Original cached provider response",
+      "retrievedAt": "2026-11-28T21:36:47.710Z",
+      "retrievalDate": "2026-11-28",
+      "providerSnapshotUtc": null,
+      "sha256": "ccfe816a05cdf4253bfbca8429472cf6b54ecc0c9f95913d2a95da53daaf222c",
+      "crs": "EPSG:4326",
+      "units": "degrees",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "elementCount": 638,
+      "limitations": [
+        "Small bounded contemporary extract, not a complete municipal network or historical Hannes evidence.",
+        "Returned ways can extend outside the request box.",
+        "Only up to 16 named road ways are used in visual tests; source coordinates are unchanged.",
+        "No actual vulnerability, temperature, road availability or historical damage is inferred."
+      ]
+    }
+  ]
+}

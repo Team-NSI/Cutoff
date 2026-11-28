@@ -1,12 +1,12 @@
 export type VisualMode = 'satellite' | 'night' | 'analytical' | 'weather' | 'environmental' | 'terrain';
-export type OverlayId = 'weather' | 'forest' | 'roads';
+export type OverlayId = 'weather' | 'forest' | 'roads' | 'exposure' | 'power';
 export const visualModes: { id: VisualMode; label: string; description: string }[] = [
   { id: 'satellite', label: 'Satellite', description: 'Geographic imagery; not historical Hannes evidence.' },
   { id: 'night', label: 'Night', description: 'NASA / NOAA VIIRS · 2012 night-light composite. Not live lighting or outage evidence.' },
   { id: 'analytical', label: 'Analytical', description: 'Dark, desaturated imagery styling. Colours are not measured analytical values.' },
-  { id: 'weather', label: 'Weather', description: 'Historical FMI station observations where available. No spatial interpolation or heatmap.' },
+  { id: 'weather', label: 'Weather', description: 'Global DWD temperature forecast, with separate historical FMI station observations where available.' },
   { id: 'environmental', label: 'Environmental', description: 'Real road-buffer tree-cover statistics where available; not a continuous forest raster.' },
-  { id: 'terrain', label: 'Terrain', description: 'Cesium World Terrain where authorized by a public ion token. Ellipsoid fallback otherwise.' },
+  { id: 'terrain', label: 'Terrain', description: 'Detailed 3D elevation from Esri by default. Provider attribution is preserved; ellipsoid fallback when unavailable.' },
 ];
 
 export const NIGHT_IMAGERY_URL = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_CityLights_2012/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg';

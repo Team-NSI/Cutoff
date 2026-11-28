@@ -885,20 +885,9 @@ button,a{
 }
 .flight-label>span{
   display:block;
-  white-space:nowrap
-}
-.flight-label .eyebrow{
-  margin-bottom:17px;
-  font-size:10px
-}
-.flight-label>span:nth-child(2){
+  white-space:nowrap;
   font-size:23px;
   font-weight:300
-}
-.flight-label button{
-  margin-top:22px;
-  font-size:12px;
-  color:#b5d2e1
 }
 .render-error{
   position:absolute;
@@ -1339,7 +1328,7 @@ button,a{
   .flight-label{
     padding:22px
   }
-  .flight-label>span:nth-child(2){
+  .flight-label>span{
     font-size:20px
   }
   .toast{
@@ -1422,5 +1411,18 @@ button,a{
 @keyframes storm-film-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes storm-film-backdrop-out{from{opacity:1}to{opacity:0}}
 @media(max-width:900px){.without-timeline>.info-panel,.without-timeline>.layer-panel{max-height:calc(100% - 255px)}}
-@media(max-width:760px){.geo-nav>button:not(.storm-film-trigger),.geo-nav>svg{display:none}.geo-nav .location-selector .region-button{max-width:150px}.geo-nav .storm-film-trigger{font-size:11px;padding:8px;gap:6px}}
+@media(max-width:760px){.geo-nav>button:not(.storm-film-trigger):not(.vulnerability-trigger),.geo-nav>svg{display:none}.geo-nav .location-selector .region-button{max-width:150px}.geo-nav .storm-film-trigger{font-size:11px;padding:8px;gap:6px}}
 @media(max-width:600px){.geo-nav>.storm-film-trigger{display:inline-flex;width:32px;height:32px;padding:7px;justify-content:center}.storm-film-trigger span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.geo-nav .location-selector .region-button{max-width:106px}.storm-film-dialog{width:calc(100vw - 24px);border-radius:6px}.storm-film-heading{padding:18px}.storm-film-heading h2{font-size:24px}.storm-film-caption{padding:15px 18px}}
+.geo-nav .vulnerability-trigger{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);color:var(--accent);white-space:nowrap;font-size:12px;transition:background 180ms ease,border-color 180ms ease}
+.geo-nav .vulnerability-trigger:hover,.geo-nav .vulnerability-trigger[aria-expanded=true]{background:#b7d7e50c;border-color:#b7d7e560}
+@media(max-width:760px){.geo-nav .vulnerability-trigger{font-size:11px;padding:8px;gap:6px}}
+@media(max-width:600px){.geo-nav>.vulnerability-trigger{width:32px;height:32px;padding:7px;justify-content:center}.vulnerability-trigger span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:480px){.brand small{white-space:nowrap}.geo-nav .location-selector .region-button{max-width:70px}}
+
+.weather-globe-controls{padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:18px}.weather-globe-controls>small{font-size:10px;color:var(--muted);line-height:1.6}.weather-temperature-legend{font-size:11px;color:var(--muted);margin-top:12px}.weather-temperature-legend summary{cursor:pointer;color:var(--accent)}.weather-temperature-legend img{display:block;margin-top:10px;max-height:360px;width:auto;background:#fff;padding:6px}
+
+.area-notice-count{display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:50%;background:#c4a68124;color:#e9c48b;font-size:10px;font-weight:500}.area-notifications{display:grid;gap:10px;margin:14px 0}.area-notification{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:14px 12px;border:1px solid #e9c48b2c;border-left:2px solid #c4a681;background:#c4a68108}.area-notification.obstruction{border-left-color:#e7a17d}.area-notification-icon{color:#e9c48b;padding-top:2px}.area-notification small{font-size:8px;letter-spacing:1px;color:#d4b68f}.area-notification h4{font-weight:400;font-size:13px;overflow-wrap:anywhere;margin:7px 0}.area-notification p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 10px}.area-notification .text-button{display:flex;align-items:center;gap:5px;font-size:11px}
+
+.info-panel[hidden]{display:none}.rehearsal-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0;list-style:none;margin:22px 0}.rehearsal-stages li{display:grid;justify-items:center;gap:9px;font-size:9px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}.rehearsal-stages li span{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:22px;height:22px;font-size:10px}.rehearsal-stages .reached{color:var(--accent);border-color:#b7d7e566}.rehearsal-stages [aria-current=step] span{background:#b7d7e520;border-color:var(--accent)}.rehearsal-playback{display:flex;align-items:center;gap:12px}.rehearsal-playback .primary{font-size:12px;gap:9px;padding:11px 15px}.rehearsal-preview input[type=range]{width:100%;accent-color:var(--accent)}.rehearsal-preview h3{font-size:26px;font-weight:400;margin:12px 0}
+
+.atmosphere-illustration{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}

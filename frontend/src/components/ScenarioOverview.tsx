@@ -6,12 +6,14 @@ import { useBackendRehearsal } from '../api/useBackendRehearsal';
 import { displayTime, safeSourceUrl, type Dataset } from '../api/contracts';
 import { previewUrl } from '../api/client';
 import type { GeographicPage } from '../geospatial/visualModes';
+import VulnerabilityOverview from './VulnerabilityOverview';
+import type { AreaNotice } from '../geospatial/areaNotices';
 
 const number = (value: number | null, digits = 1) => value === null ? 'Unavailable' : value.toLocaleString('en-GB', { maximumFractionDigits: digits });
 const scenarioNames: Record<ScenarioType, string> = { baseline: 'Baseline comparison', storm_rehearsal: 'Storm rehearsal', infrastructure_outage_exercise: 'Infrastructure outage exercise' };
-export default function ScenarioOverview({ backend, municipality, onStudy, onRoads, onDataset }: { backend: BackendEvidence; municipality: Municipality | null; onStudy: (s: Scenario) => void; onRoads: (scope: string, page: GeographicPage | null) => void; onDataset: (id: string) => void }) {
+export type InformationPerspective = 'historical' | 'latest' | 'rehearsal' | 'vulnerability';
+export default function ScenarioOverview({ backend, municipality, onStudy, onRoads, onDataset, notices, onFocus, perspective: tab, onPerspective: setTab }: { backend: BackendEvidence; municipality: Municipality | null; onStudy: (s: Scenario) => void; onRoads: (scope: string, page: GeographicPage | null) => void; onDataset: (id: string) => void; notices: AreaNotice[]; onFocus: (notice: AreaNotice) => void; perspective: InformationPerspective; onPerspective: (value: InformationPerspective) => void }) {
   const { scenario, evidence, scope, capabilities } = backend;
-  const [tab, setTab] = useState<'historical' | 'latest' | 'rehearsal'>('historical');
   const [type, setType] = useState<ScenarioType>('baseline');
   const [ids, setIds] = useState<string[]>([]), [reason, setReason] = useState(''), [description, setDescription] = useState(''), [ack, setAck] = useState(false), [formError, setFormError] = useState('');
   const [previewError, setPreviewError] = useState(false);
@@ -36,16 +38,17 @@ export default function ScenarioOverview({ backend, municipality, onStudy, onRoa
       <button aria-pressed={tab === 'historical'} onClick={() => setTab('historical')}>Historical</button><button aria-pressed={tab === 'latest'} onClick={() => setTab('latest')}>Datasets</button><button aria-pressed={tab === 'rehearsal'} onClick={() => setTab('rehearsal')}>Rehearsal</button>
     </div>
     {!scenario && <>
-      <p className="panel-description">{backend.loading ? 'Checking available studies…' : municipality ? backend.catalog ? 'No analytical study is configured for this municipality. You can explore its geography; results from other areas are not applied here.' : 'Analytical coverage cannot be checked right now. Geographic navigation remains available.' : 'Choose a municipality or an available study. Analytical findings apply only to the backend’s documented study area.'}</p>
+      {tab !== 'vulnerability' && <p className="panel-description">{backend.loading ? 'Checking available studies…' : municipality ? backend.catalog ? 'No analytical study is configured for this municipality. You can explore its geography; results from other areas are not applied here.' : 'Analytical coverage cannot be checked right now. Geographic navigation remains available.' : 'Choose a municipality or an available study. Analytical findings apply only to the backend’s documented study area.'}</p>}
       {!municipality && backend.catalog?.scenarios.map(s => <button key={s.scenario_id} className="area-link" onClick={() => onStudy(s)}><LocateFixed size={14} />{s.name}<small>{s.study_area.development_area} · {number(s.study_area.radius_metres,0)} m study radius</small></button>)}
-      {!backend.loading && !backend.catalog && <p className="muted-note">Study results are not available on this device yet. Please try refreshing later.</p>}
+      {tab !== 'vulnerability' && !backend.loading && !backend.catalog && <p className="muted-note">Study results are not available on this device yet. Please try refreshing later.</p>}
     </>}
     {scenario && <>
       <label className="analysis-field">Available study<select value={scenario.scenario_id} onChange={e => { const s = backend.scenarios.find(s => s.scenario_id === e.target.value); if (s) onStudy(s); }}>{backend.scenarios.map(s => <option key={s.scenario_id} value={s.scenario_id}>{s.name}</option>)}</select></label>
       <p className="muted-note">Coverage: {number(scenario.study_area.radius_metres,0)} m radius around the configured study centre. This is a limited extract, not the whole municipality.</p>
       <button className="area-link" onClick={() => onStudy(scenario)}><LocateFixed size={14} />Locate study area</button>
-      {tab !== 'latest' && scenario.available_weather_timestamps_utc.length > 0 && <label className="analysis-field">Historical observation<select value={observationValue} onChange={event => backend.selectTime(event.target.value)}><option value="" disabled>Select a stored observation</option>{scenario.available_weather_timestamps_utc.map(time => <option key={time} value={time}>{displayTime(time)}</option>)}</select></label>}
+      {tab !== 'latest' && scenario.available_weather_timestamps_utc.length > 0 && <label className="analysis-field">Stored observation · latest available by default<select value={observationValue} onChange={event => backend.selectTime(event.target.value)}><option value="" disabled>Select a stored observation</option>{scenario.available_weather_timestamps_utc.map(time => <option key={time} value={time}>{displayTime(time)}</option>)}</select></label>}
     </>}
+    {tab === 'vulnerability' && <VulnerabilityOverview backend={backend} notices={notices} onFocus={onFocus} onRehearsal={() => setTab('rehearsal')} />}
     {tab === 'historical' && scenario && <>
       {evidence.loading ? <p className="panel-description" role="status">Loading the selected historical evidence…</p> : evidence.exposure ? <>
         <p className="panel-description">{scenario.name}. Showing a stored observation at {displayTime(observation!.timestamp_utc)}.</p>

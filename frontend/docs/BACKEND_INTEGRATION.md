@@ -21,7 +21,7 @@ Scenario types are `baseline`, `storm_rehearsal`, and `infrastructure_outage_exe
 | `GET /api/v1/status` | Separate implemented software, data availability and demonstration readiness; no public technical status badge. |
 | `GET /api/v1/scenarios` | Scenario IDs, actual study centre/radius, modes, configuration version and available stored timestamps. |
 | `GET /api/v1/datasets/status` | Source metadata, reference years, retrieval/observation dates, validation, attribution and limitations. Registry entries describe backend coverage, not the currently browsed municipality. |
-| `GET /api/v1/exposure/summary?timestamp=...` | Verified selected historical observation and computed segment statistics. Default stored peak when no timestamp is selected. |
+| `GET /api/v1/exposure/summary?timestamp=...` | Verified selected historical observation and computed segment statistics. The frontend initially supplies the latest advertised stored catalog timestamp and retains valid explicit user selections. The backend still defaults to its stored peak when a timestamp is omitted. |
 | `GET /api/v1/exposure/layers` | Original road-buffer geometry and source tree-cover values; requested timestamp matches the selected historical time. |
 | `GET /api/v1/network/edges` | Original source road geometry/IDs; no claim of observed road openness. |
 | `POST /api/v1/simulations` | User-submitted baseline or explicit hypothetical changes; retain returned simulation ID, result category and assumptions. |
