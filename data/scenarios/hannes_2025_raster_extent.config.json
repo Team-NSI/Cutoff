@@ -1,0 +1,31 @@
+{
+  "crs": "EPSG:3067",
+  "bounding_box": [
+    319719.9465499291,
+    6817658.967725545,
+    322758.22736633,
+    6820682.4080326855
+  ],
+  "geographic_crs": "EPSG:4326",
+  "geographic_bounding_box": [
+    23.61476418235078,
+    61.45063538195417,
+    23.6745937043415,
+    61.479133578726405
+  ],
+  "study_bounding_box": [
+    320256.17326603085,
+    6818182.4080326855,
+    322256.17326603085,
+    6820182.4080326855
+  ],
+  "road_bounding_box": [
+    320219.9465499291,
+    6818158.967725545,
+    322258.22736633,
+    6819933.080121348
+  ],
+  "margin_metres": 500,
+  "method": "Bounding rectangle of the union of metric study buffer and actual road geometries, expanded on each side by the stated metric margin",
+  "limitation": "Acquisition context only; does not expand the scenario study area or define impact coverage."
+}
