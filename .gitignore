@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/
 .coverage
 .coverage.*
 htmlcov/
@@ -38,6 +39,7 @@ env/
 !/data/**/*.ini
 !/data/**/*.cfg
 !/data/**/*.config.json
+!/data/scenarios/hannes_2025.json
 # Downloaded/generated geospatial artifacts
 *.tif
 *.tiff
