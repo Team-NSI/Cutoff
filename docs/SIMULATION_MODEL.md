@@ -142,3 +142,8 @@ The current 183-node/368-edge graph is a small contemporary extract, not a compl
 The persisted real-data engineering run uses baseline mode with **no selected unavailable roads**. Hypothetical disruption, detour, directional disconnection, parallel-edge preservation and boundary behavior are exercised only with isolated synthetic unit fixtures, never as real project datasets. This avoids inventing an actual exercise assumption on the user's behalf.
 
 Phase 7 stops at network consequences and frontend contracts. Recommended next step, subject to explicit approval: Phase 8 population/accessibility comparison using existing cell-to-node associations, preserving conservation, association uncertainty, directional reachability and boundary limits. No affected-population results are implemented in Phase 7.
+
+
+## Phase 8 integration
+
+The separately implemented [population impact model](POPULATION_IMPACT_MODEL.md) consumes checksum-verified saved simulations and reconstructs the exact recorded baseline/scenario graphs using the existing functions. Phase 7 outputs and APIs remain immutable and unchanged. New population results, directional analytical anchors, conservation and evidence are exposed under `/api/v1/impact`; no population aggregation is retroactively added to saved simulation results.
