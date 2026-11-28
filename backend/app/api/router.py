@@ -13,3 +13,9 @@ router.include_router(preprocessing_router)
 
 from backend.app.api.routes.network import router as network_router
 router.include_router(network_router)
+
+from backend.app.api.routes.exposure import router as exposure_router
+router.include_router(exposure_router)
+
+from backend.app.api.routes.simulations import router as simulations_router
+router.include_router(simulations_router)
