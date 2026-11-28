@@ -44,7 +44,7 @@ export default function App() {
   const [mode, setMode] = useState<VisualMode>('satellite');
   const weatherGlobe = useWeatherGlobe(mode === 'weather' && imagery);
   const weatherRaster = useMemo(() => weatherGlobe.product && weatherGlobe.time ? { product: weatherGlobe.product, time: weatherGlobe.time, opacity: weatherGlobe.opacity } : null, [weatherGlobe.product, weatherGlobe.time, weatherGlobe.opacity]);
-  const [overlays, setOverlays] = useState<OverlayControls>({ exposure: { visible: false, opacity: .85 }, weather: { visible: false, opacity: 0.9 }, forest: { visible: false, opacity: 0.65 }, roads: { visible: false, opacity: 0.8 } });
+  const [overlays, setOverlays] = useState<OverlayControls>({ power: { visible: false, opacity: .9 }, exposure: { visible: false, opacity: .85 }, weather: { visible: false, opacity: 0.9 }, forest: { visible: false, opacity: 0.65 }, roads: { visible: false, opacity: 0.8 } });
   const [overlaySelection, setOverlaySelection] = useState<OverlaySelection | null>(null);
   const [overlayFailures, setOverlayFailures] = useState<{ scope: string; kinds: OverlayId[] }>({ scope: '', kinds: [] });
   const [terrain, setTerrain] = useState(false);
@@ -75,6 +75,7 @@ export default function App() {
   const roadData = previewCity ? previewScene?.roads ?? null : (exerciseMap?.scope === backend.scope ? exerciseMap.page : null) ?? backend.evidence.roads;
   const notices = useMemo(() => areaNotices(exposureData, roadData, !!previewCity), [exposureData, roadData, previewCity]);
   const weatherEvidence = previewCity ? null : backend.evidence.exposure?.weather ?? null;
+  const powerData = previewCity ? previewScene?.power ?? null : null;
   const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
   const [notice, setNotice] = useState('');
   const guideRef = useRef<HTMLElement>(null);
@@ -84,25 +85,27 @@ export default function App() {
   const realDatasets = availability?.datasets.filter(d => d.data_category === 'real') ?? [];
   const weatherPosition = stationLocation(availability?.datasets.find(d => d.dataset_id === 'fmi_weather'), weatherEvidence?.reading.station_id);
   const longitude = weatherPosition?.[0], latitude = weatherPosition?.[1];
-  const overlayData = useMemo(() => ({ exposure: exposureData, forest: forestData, roads: roadData, weather: weatherEvidence && longitude !== undefined && latitude !== undefined ? { reading: weatherEvidence.reading, position: [longitude, latitude] as [number, number] } : null }), [exposureData, forestData, roadData, weatherEvidence, longitude, latitude]);
+  const overlayData = useMemo(() => ({ power: powerData, exposure: exposureData, forest: forestData, roads: roadData, weather: weatherEvidence && longitude !== undefined && latitude !== undefined ? { reading: weatherEvidence.reading, position: [longitude, latitude] as [number, number] } : null }), [powerData, exposureData, forestData, roadData, weatherEvidence, longitude, latitude]);
 
   const overlayAvailability = useMemo<Record<OverlayId, OverlayAvailability>>(() => {
     const unavailable = backend.scenario ? 'Evidence is currently unavailable for this study' : 'Choose an available analytical study';
     const failed = (kind: OverlayId) => overlayFailures.scope === backend.scope && overlayFailures.kinds.includes(kind);
     const fReady = !!forestData?.features.some(f => treePercentage(f.properties) !== null);
     if (previewCity) return {
+      power: { ready: !!powerData?.features.length && !failed('power'), note: failed('power') ? 'The source asset could not be displayed' : powerData?.features.length ? `${powerData.features.length} real OSM power asset · baseline context only` : 'No power assets in this bounded source extract' },
       exposure: { ready: !!exposureData?.features.length, note: 'Rehearsal preview · scenario emphasis, not a backend assessment' },
       roads: { ready: !!roadData?.features.length, note: 'Real OSM geometry · exercise assumptions shown' },
       weather: { ready: false, note: 'No historical station reading is attached to this preview' },
       forest: { ready: false, note: 'Tree-cover analysis is not included in this preview' },
     };
     return {
+      power: { ready: false, note: 'No verified power-infrastructure layer is provided by this backend' },
       exposure: { ready: !!exposureData?.features.length && !failed('exposure'), note: failed('exposure') ? 'This exposure layer could not be displayed' : exposureData ? `${exposureData.features.length} of ${exposureData.total} higher-class road references shown${exposureData.total > exposureData.features.length ? ' · partial layer' : ''} · historical relative exposure` : unavailable },
       weather: { ready: !!weatherEvidence && !!weatherPosition && !failed('weather'), note: failed('weather') ? 'This layer could not be displayed' : weatherEvidence ? weatherPosition ? 'FMI · historical station observation' : 'Observation available; verified station location unavailable' : unavailable },
       forest: { ready: fReady && !failed('forest'), note: failed('forest') ? 'This layer could not be displayed' : fReady ? `Source tree-cover statistics · ${weatherEvidence?.bufferMetres ?? 'source'} m road buffers${forestData!.total > forestData!.features.length ? ' · partial layer' : ''}` : unavailable },
       roads: { ready: !!roadData?.features.length && !failed('roads'), note: failed('roads') ? 'This layer could not be displayed' : roadData?.features.length ? `Source road geometry${exerciseMap?.scope === backend.scope && exerciseMap.page ? ' · exercise assumptions shown' : ' · baseline'}${roadData.total > roadData.features.length ? ' · partial layer' : ''}` : unavailable },
     };
-  }, [backend.scenario, backend.scope, exposureData, forestData, roadData, weatherEvidence, longitude, latitude, exerciseMap, overlayFailures, previewCity]);
+  }, [backend.scenario, backend.scope, exposureData, forestData, roadData, weatherEvidence, longitude, latitude, exerciseMap, overlayFailures, previewCity, powerData]);
   useEffect(() => {
     if (perspective !== 'rehearsal' && perspective !== 'vulnerability') return;
     if (!overlayAvailability.exposure.ready) return;
@@ -156,7 +159,7 @@ export default function App() {
   function choosePreview(value: Municipality) {
     if (!import.meta.env.DEV) return;
     chooseMunicipality(value); setPreviewCity(value); setPerspective('rehearsal'); setMode('analytical');
-    setOverlays(current => ({ ...current, roads: { ...current.roads, visible: true }, exposure: { ...current.exposure, visible: true } }));
+    setOverlays(current => ({ ...current, power: { ...current.power, visible: true }, roads: { ...current.roads, visible: true }, exposure: { ...current.exposure, visible: true } }));
   }
   function chooseStudy(value: Scenario) {
     flightTimers.current.forEach(clearTimeout); backend.setScenarioId(value.scenario_id); setPhase('workspace'); setSelected(null); setOverlaySelection(null); setInfoOpen(true); globe.current?.flyToStudy(value.study_area);
@@ -294,6 +297,12 @@ export default function App() {
 
 function MapEvidence({ selection, datasets }: { selection: OverlaySelection; datasets: Dataset[] }) {
   const p = selection.properties;
+  if (selection.kind === 'power') return <>
+    <div className="context-kicker">OPENSTREETMAP / BASELINE CONTEXT</div><h3>{selection.title}</h3>
+    <dl className="metadata">{(['power', 'source_element', 'location', 'operator', 'voltage'] as const).map(key => <div key={key}><dt>{key.replaceAll('_', ' ')}</dt><dd>{String(p[key] ?? 'Not documented')}</dd></div>)}</dl>
+    <p className="muted-note">Source geometry only. Operating state, electricity supply connections and outage consequences are unknown. No link to nearby roads or affected population has been inferred.</p>
+    <p className="attribution">© OpenStreetMap contributors · ODbL. Contemporary bounded source extract, not a historical Hannes power-network snapshot.</p>
+  </>;
   if (import.meta.env.DEV && p.synthetic_test_preview === true) return <>
     <div className="context-kicker">REHEARSAL PREVIEW / SIMULATED CONDITIONS</div><h3>{String(p.name ?? selection.title)}</h3>
     <p className="panel-description">{p.hypothetical_change_applied === true ? 'This real road is assumed unavailable in the selected exercise.' : 'Real source road geometry with illustrative scenario emphasis.'}</p>

@@ -4,7 +4,7 @@ import { treePercentage, type GeographicPage, type OverlayId, type WeatherReadin
 export interface OverlaySettings { visible: boolean; opacity: number }
 export type OverlayControls = Record<OverlayId, OverlaySettings>;
 export interface OverlayData {
-  forest: GeographicPage | null; roads: GeographicPage | null; exposure: GeographicPage | null;
+  forest: GeographicPage | null; roads: GeographicPage | null; exposure: GeographicPage | null; power?: GeographicPage | null;
   weather: { reading: WeatherReading; position: [number, number] } | null;
 }
 export interface OverlaySelection { kind: OverlayId; title: string; properties: Record<string, unknown> }
@@ -14,7 +14,7 @@ export class OverlayManager {
   private dead = false;
   private controls: OverlayControls;
   private credited = new Set<OverlayId>();
-  private credits = { exposure: new Credit('Historical relative exposure · FMI (CC BY 4.0), Copernicus CLMS / EEA tree cover, © OpenStreetMap contributors (ODbL). Not temperature, damage or failure probability.', true), weather: new Credit('Finnish Meteorological Institute · CC BY 4.0', true), forest: new Credit('Copernicus Land Monitoring Service / EEA · Tree Cover Density', true), roads: new Credit('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · ODbL', true) };
+  private credits = { power: new Credit('Power infrastructure context: © OpenStreetMap contributors (ODbL). Operating state and electrical connectivity are unknown.', false), exposure: new Credit('Historical relative exposure · FMI (CC BY 4.0), Copernicus CLMS / EEA tree cover, © OpenStreetMap contributors (ODbL). Not temperature, damage or failure probability.', true), weather: new Credit('Finnish Meteorological Institute · CC BY 4.0', true), forest: new Credit('Copernicus Land Monitoring Service / EEA · Tree Cover Density', true), roads: new Credit('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · ODbL', true) };
   private viewer: Viewer;
   private reportError: (kind: OverlayId) => void;
   private visualTest: boolean;
@@ -42,12 +42,21 @@ export class OverlayManager {
         });
       } else if ('features' in data) {
         source = await GeoJsonDataSource.load({ type: 'FeatureCollection', features: data.features }, { clampToGround: true });
-        source.name = kind === 'exposure' ? 'Backend higher relative exposure' : kind === 'forest' ? 'Copernicus road-buffer tree cover' : 'OpenStreetMap baseline roads';
+        source.name = kind === 'power' ? 'OSM power infrastructure · baseline context only' : kind === 'exposure' ? 'Backend higher relative exposure' : kind === 'forest' ? 'Copernicus road-buffer tree cover' : 'OpenStreetMap baseline roads';
         let markers = 0;
         for (const entity of source.entities.values) {
           entity.properties?.addProperty('overlay_kind', kind);
           const properties = entity.properties?.getValue(JulianDate.now()) ?? {};
-          entity.name = kind === 'exposure' ? `${this.visualTest ? 'Simulated scenario emphasis' : 'Higher relative exposure'} · ${properties.physical_segment_id}` : kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;
+          if (kind === 'power') {
+            entity.name = `${properties.name ?? properties.power ?? 'Power infrastructure'} · OSM baseline`;
+            entity.billboard = undefined;
+            const positions = entity.polyline?.positions?.getValue(JulianDate.now());
+            if (!entity.position && positions?.length) entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
+            if (entity.position && markers < 200) {
+              entity.billboard = new BillboardGraphics({ image: '/markers/power-asset.svg', width: 27, height: 35, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 400000) }); markers++;
+            }
+          }
+          if (kind !== 'power') entity.name = kind === 'exposure' ? `${this.visualTest ? 'Simulated scenario emphasis' : 'Higher relative exposure'} · ${properties.physical_segment_id}` : kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;
           if (kind === 'exposure' && entity.polyline && markers < 200) {
             const positions = entity.polyline.positions?.getValue(JulianDate.now());
             if (positions?.length) {
@@ -78,7 +87,7 @@ export class OverlayManager {
 
   update(controls: OverlayControls) {
     this.controls = controls;
-    for (const kind of ['forest', 'roads', 'weather', 'exposure'] as const) {
+    for (const kind of ['forest', 'roads', 'weather', 'exposure', 'power'] as const) {
       const source = this.sources[kind];
       if (!source) continue;
       source.show = controls[kind].visible;
@@ -92,7 +101,7 @@ export class OverlayManager {
         const score = typeof p.exposure_index === 'number' && Number.isFinite(p.exposure_index) ? Math.max(0, Math.min(100, p.exposure_index)) : null;
         const color = kind === 'exposure' ? score === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#e9c48b'), Color.fromCssColorString('#de8b91'), score / 100, new Color()) : hypothetical ? Color.fromCssColorString('#e7a17d') : kind === 'forest'
           ? value === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#d8d3a0'), Color.fromCssColorString('#2b9a72'), value / 100, new Color())
-          : Color.fromCssColorString(kind === 'weather' ? '#b5d7e4' : '#b6cbd7');
+          : Color.fromCssColorString(kind === 'power' ? '#d4ba7c' : kind === 'weather' ? '#b5d7e4' : '#b6cbd7');
         color.alpha = opacity;
         if (entity.polygon) { entity.polygon.material = new ColorMaterialProperty(color); entity.polygon.outline = new ConstantProperty(false); }
         if (entity.polyline) { entity.polyline.material = kind === 'exposure' ? new PolylineGlowMaterialProperty({ color, glowPower: .2 }) : hypothetical ? new PolylineDashMaterialProperty({ color, dashLength: 12 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'exposure' ? 8 : kind === 'forest' || hypothetical ? 4 : 2); }

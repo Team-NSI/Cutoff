@@ -12,7 +12,7 @@ test('isolated station overlay retains observations, supports opacity, and clean
     creditDisplay: { addStaticCredit(credit: unknown) { credits.add(credit); }, removeStaticCredit(credit: unknown) { credits.delete(credit); } },
     dataSources: { add(source: CustomDataSource) { sources.push(source); return Promise.resolve(source); },
       remove(source: CustomDataSource) { const i = sources.indexOf(source); if (i >= 0) sources.splice(i, 1); } } };
-  const controls: OverlayControls = { exposure: { visible: false, opacity: .8 }, forest: { visible: false, opacity: .6 }, roads: { visible: false, opacity: .8 }, weather: { visible: true, opacity: .9 } };
+  const controls: OverlayControls = { power: { visible: false, opacity: .9 }, exposure: { visible: false, opacity: .8 }, forest: { visible: false, opacity: .6 }, roads: { visible: false, opacity: .8 }, weather: { visible: true, opacity: .9 } };
   const manager = new OverlayManager(viewer as never, controls, kind => errors.push(kind));
   await manager.load('weather', { reading: { station_id: 'synthetic-test', timestamp_utc: '2025-12-27T22:00:00Z',
     wind_gust_mps: 12, ordinary_wind_speed_mps: 4, ordinary_wind_direction_deg: null }, position: [23, 61] });
@@ -37,7 +37,7 @@ test('exposure markers use source road vertices and hypothetical obstructions dr
   const viewer = { scene: { requestRender() {} }, isDestroyed: () => false,
     creditDisplay: { addStaticCredit() {}, removeStaticCredit() {} },
     dataSources: { add(source: CustomDataSource) { sources.push(source); return Promise.resolve(source); }, remove(source: CustomDataSource) { sources.splice(sources.indexOf(source), 1); } } };
-  const controls: OverlayControls = { exposure: { visible: true, opacity: .8 }, roads: { visible: true, opacity: .9 }, forest: { visible: false, opacity: .6 }, weather: { visible: false, opacity: .9 } };
+  const controls: OverlayControls = { power: { visible: false, opacity: .9 }, exposure: { visible: true, opacity: .8 }, roads: { visible: true, opacity: .9 }, forest: { visible: false, opacity: .6 }, weather: { visible: false, opacity: .9 } };
   const manager = new OverlayManager(viewer as never, controls, kind => errors.push(kind));
   const page = { type: 'FeatureCollection' as const, total: 1, offset: 0, limit: 5000, features: [{ type: 'Feature' as const, properties: { physical_segment_id: 'synthetic-road', exposure_index: 70 }, geometry: { type: 'LineString' as const, coordinates: [[23, 61], [23.01, 61.01]] } }] };
   try {

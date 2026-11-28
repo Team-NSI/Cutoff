@@ -3,7 +3,7 @@ import { visualModes, type OverlayId, type VisualMode, type WeatherEvidence } fr
 import type { OverlayControls } from '../geospatial/OverlayManager';
 import { displayTime } from '../api/contracts';
 
-export const overlayLabels: Record<OverlayId, string> = { exposure: 'Higher-exposure roads', forest: 'Tree cover by road buffer', weather: 'FMI station observations', roads: 'OSM baseline roads' };
+export const overlayLabels: Record<OverlayId, string> = { power: 'Power infrastructure context', exposure: 'Higher-exposure roads', forest: 'Tree cover by road buffer', weather: 'FMI station observations', roads: 'OSM baseline roads' };
 export interface OverlayAvailability { ready: boolean; note: string }
 interface Props {
   mode: VisualMode; onMode: (mode: VisualMode) => void; terrainAvailable: boolean;
@@ -24,7 +24,7 @@ export default function VisualLayerControls(p: Props) {
 export function OverlayLayerControls(p: Pick<Props, 'overlays' | 'onOverlay' | 'availability' | 'weather'> & { preview?: boolean }) {
   return <>
     <div className="section-label section-divider">MAP OVERLAYS</div>
-    {(['exposure', 'weather', 'forest', 'roads'] as const).map(kind => <div className="overlay-control" key={kind}>
+    {(['exposure', 'weather', 'forest', 'roads', 'power'] as const).map(kind => <div className="overlay-control" key={kind}>
       <div className="overlay-heading"><span>{p.preview && kind === 'exposure' ? 'Scenario emphasis' : overlayLabels[kind]}</span><button className="icon-button" aria-label={`${p.overlays[kind].visible && p.availability[kind].ready ? 'Hide' : 'Show'} ${p.preview && kind === 'exposure' ? 'Scenario emphasis' : overlayLabels[kind]}`} aria-pressed={p.overlays[kind].visible && p.availability[kind].ready} disabled={!p.availability[kind].ready} onClick={() => p.onOverlay(kind, { visible: !p.overlays[kind].visible })}>{p.overlays[kind].visible && p.availability[kind].ready ? <Eye size={16} /> : <EyeOff size={16} />}</button></div>
       <small>{p.availability[kind].note}</small>
       <label className="overlay-opacity"><span>Opacity</span><input type="range" min="0" max="100" value={Math.round(p.overlays[kind].opacity * 100)} disabled={!p.availability[kind].ready || !p.overlays[kind].visible} aria-label={`${overlayLabels[kind]} opacity`} onChange={e => p.onOverlay(kind, { opacity: Number(e.target.value) / 100 })} /><output>{Math.round(p.overlays[kind].opacity * 100)}%</output></label>

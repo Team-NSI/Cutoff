@@ -5,27 +5,30 @@ import type { GeographicPage } from '../geospatial/visualModes';
 import type { Municipality } from '../api/analysis';
 import { areaNotices, type AreaNotice } from '../geospatial/areaNotices';
 import AreaNotifications from '../components/AreaNotifications';
+import { realPowerContext } from './powerContext';
+import { featureBounds } from '../geospatial/areaNotices';
 import type { InformationPerspective } from '../components/ScenarioOverview';
 
 const files = import.meta.glob('./fixtures/*-map-source.json', { import: 'default' });
-export interface PreviewScene { cityId: string; source: GeographicPage; roads: GeographicPage; exposure: GeographicPage | null; atmosphere: boolean; paused: boolean }
+export interface PreviewScene { cityId: string; source: GeographicPage; roads: GeographicPage; exposure: GeographicPage | null; power: GeographicPage | null; atmosphere: boolean; paused: boolean }
 const stages = ['Baseline', 'Weather', 'Disruption', 'Review'];
 export default function RehearsalPreview({ municipality, perspective, onPerspective, onScene, onFrame, onFocus, onExit }: {
   municipality: Municipality; perspective: InformationPerspective; onPerspective: (perspective: InformationPerspective) => void;
   onScene: (scene: PreviewScene) => void; onFrame: (bounds: [number, number, number, number]) => void; onFocus: (notice: AreaNotice) => void; onExit: () => void;
 }) {
   const [source, setSource] = useState<GeographicPage | null>(null), [error, setError] = useState('');
+  const [power, setPower] = useState<GeographicPage | null>(null);
   const [ids, setIds] = useState<string[]>([]), [emphasis, setEmphasis] = useState(true), [atmosphere, setAtmosphere] = useState(false);
   const [progress, setProgress] = useState(0), [playing, setPlaying] = useState(false);
   const stage = progress < .15 ? 0 : progress < .45 ? 1 : progress < .8 ? 2 : 3;
   useEffect(() => {
     let disposed = false;
-    setSource(null); setError(''); setPlaying(false); setProgress(0);
+    setSource(null); setPower(null); setError(''); setPlaying(false); setProgress(0);
     const load = files[`./fixtures/${municipality.name.toLowerCase()}-map-source.json`];
     if (load) void load().then(value => {
       const page = realRoadSample(value);
       if (disposed) return;
-      setSource(page); setIds(page.features.slice(0, 2).map(feature => String(feature.properties.physical_segment_id)));
+      setSource(page); setPower(realPowerContext(value)); setIds(page.features.slice(0, 2).map(feature => String(feature.properties.physical_segment_id)));
       onFrame(roadSampleBounds(page));
     }).catch(() => { if (!disposed) setError('The cached road sample is unavailable. No replacement geometry has been generated.'); });
     else setError('No verified road sample is available for this preview.');
@@ -42,7 +45,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
   }, [playing]);
   useEffect(() => { if (progress === 1) setPlaying(false); }, [progress]);
   const layers = useMemo(() => source ? visualTestLayers(source, stage >= 2, ids) : null, [source, stage >= 2, ids]);
-  const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, atmosphere: atmosphere && stage >= 1, paused: !playing } : null, [source, layers, municipality.id, emphasis, atmosphere, stage >= 1, playing]);
+  const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, power, atmosphere: atmosphere && stage >= 1, paused: !playing } : null, [source, layers, municipality.id, emphasis, power, atmosphere, stage >= 1, playing]);
   useEffect(() => { if (scene) onScene(scene); }, [scene, onScene]);
   const notices = useMemo(() => areaNotices(scene?.exposure ?? null, scene?.roads ?? null, true), [scene]);
   return <section className="rehearsal-preview" aria-label="Municipality rehearsal preview">
@@ -59,6 +62,9 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
       <label className="analysis-ack"><input type="checkbox" checked={atmosphere} onChange={event => setAtmosphere(event.target.checked)} />Include assumed snow and gust atmosphere</label>
       {stage === 3 && <div className="evidence-note"><p>This preview illustrates the selected restrictions. It does not calculate power outages, road-network accessibility or affected population. Those results require the corresponding backend study and validated inputs.</p></div>}
       <button className="area-link" disabled={!source} onClick={() => { if (source) onFrame(roadSampleBounds(source)); }}>Focus exercise roads →</button>
+      <div className="section-label section-divider">POWER INFRASTRUCTURE CONTEXT</div>
+      <p className="muted-note">{power?.features.length ? `${power.features.length} OSM power asset in the cached extract. Geometry only; electrical connections, operating state and outage consequences are not supplied.` : 'No power assets are present in this cached extract. This does not mean the municipality has no power infrastructure.'}</p>
+      {power?.features.map(feature => <button key={String(feature.id)} className="area-link" onClick={() => { const bounds = featureBounds(feature); if (bounds) onFrame(bounds); }}>{String(feature.properties.name ?? feature.properties.power)} · view on map →</button>)}
     </>}
     {error && <p className="muted-note" role="status">{error}</p>}
     <p className="attribution">{source?.features.length ?? 0} real road ways · © OpenStreetMap contributors, ODbL. Bounded contemporary extracts; not historical Hannes damage records.</p>

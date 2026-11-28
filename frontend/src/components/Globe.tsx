@@ -160,7 +160,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
           if (['study-centre', 'municipality-centre'].includes(picked?.id?.id)) callbacks.current.onPick();
           else if (picked?.id?.properties) {
             const properties = picked.id.properties.getValue(JulianDate.now());
-            if (['forest', 'roads', 'weather', 'exposure'].includes(properties.overlay_kind)) callbacks.current.onOverlayPick({ kind: properties.overlay_kind, title: picked.id.name, properties });
+            if (['forest', 'roads', 'weather', 'exposure', 'power'].includes(properties.overlay_kind)) callbacks.current.onOverlayPick({ kind: properties.overlay_kind, title: picked.id.name, properties });
           }
         }, ScreenSpaceEventType.LEFT_CLICK);
         removeCamera = v.camera.changed.addEventListener(() => {
@@ -261,6 +261,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     if (!v || !initialized || !props.overlayData || !props.overlays) return;
     const manager = new OverlayManager(v, callbacks.current.overlays, kind => callbacks.current.onOverlayError(kind), import.meta.env.DEV && callbacks.current.visualTest === true);
     overlayManager.current = manager;
+    void manager.load('power', props.overlayData.power ?? null);
     void manager.load('forest', props.overlayData.forest);
     void manager.load('roads', props.overlayData.roads);
     void manager.load('weather', props.overlayData.weather);
