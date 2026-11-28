@@ -1,0 +1,25 @@
+{
+  "scenario_id": "hannes_2025",
+  "name": "Storm Hannes historical rehearsal",
+  "study_area": {
+    "country": "Finland",
+    "region": "Pirkanmaa",
+    "development_area": "Pirkkala",
+    "centre_latitude": 61.465,
+    "centre_longitude": 23.645,
+    "radius_metres": 1000,
+    "metric_crs": "EPSG:3067",
+    "geographic_crs": "EPSG:4326"
+  },
+  "event_start": "2025-12-27",
+  "event_end": "2025-12-28",
+  "weather_start": "2025-12-26",
+  "weather_end": "2025-12-28",
+  "timezone": "Europe/Helsinki",
+  "scenario_type": "historical weather replay",
+  "limitations": [
+    "The 1000-metre development area is not the entire municipality of Pirkkala or the Pirkanmaa region.",
+    "Historical observations support retrospective rehearsal; they are not historical forecasts or a validated pre-event prediction.",
+    "Event label and dates are supplied scenario configuration, not independently verified impact evidence."
+  ]
+}
