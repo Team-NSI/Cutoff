@@ -1730,6 +1730,119 @@
         "title": "FeatureCollection",
         "type": "object"
       },
+      "GalileoAnalysisStatus": {
+        "properties": {
+          "computational_analysis_available": {
+            "title": "Computational Analysis Available",
+            "type": "boolean"
+          },
+          "ewss_reception_available": {
+            "const": false,
+            "default": false,
+            "title": "Ewss Reception Available",
+            "type": "boolean"
+          },
+          "independently_validated_orbits": {
+            "const": false,
+            "default": false,
+            "title": "Independently Validated Orbits",
+            "type": "boolean"
+          },
+          "label": {
+            "default": "Modelled Galileo satellite geometry from broadcast ephemerides.",
+            "title": "Label",
+            "type": "string"
+          },
+          "limitations": {
+            "default": [
+              "Modelled Galileo satellite geometry from broadcast ephemerides.",
+              "No receiver observations, received signal measurements, receiver position fix or measured accuracy are available.",
+              "DOP is dimensionless, unweighted geometry, not positioning error in metres or a guarantee of a fix.",
+              "No independent trusted orbit implementation or precise-orbit comparison has validated these results; exploratory engineering analysis only.",
+              "No OSNMA authentication, live citizen positioning or EWSS reception/transmission is implemented.",
+              "Observer is the configured Pirkkala centre at assumed zero ellipsoidal height; GTRF satellite coordinates are approximated in WGS84 without epoch-dependent frame transformation.",
+              "Receive-epoch geometric positions omit signal-flight-time/Earth-rotation propagation, atmospheric effects, terrain/building masks and receiver errors.",
+              "GST is approximated by GPS time; UTC conversion uses 18 seconds for these 2025/2026 dates, without broadcast sub-microsecond GST-UTC corrections.",
+              "Record clock epochs are not reception timestamps. This is retrospective geometry, not proof that messages were available to a receiver at that instant."
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "live_citizen_positioning_available": {
+            "const": false,
+            "default": false,
+            "title": "Live Citizen Positioning Available",
+            "type": "boolean"
+          },
+          "measured_accuracy_available": {
+            "const": false,
+            "default": false,
+            "title": "Measured Accuracy Available",
+            "type": "boolean"
+          },
+          "modelled_geometry_available": {
+            "title": "Modelled Geometry Available",
+            "type": "boolean"
+          },
+          "modelled_visibility_available": {
+            "title": "Modelled Visibility Available",
+            "type": "boolean"
+          },
+          "navigation_data_available": {
+            "title": "Navigation Data Available",
+            "type": "boolean"
+          },
+          "osnma_available": {
+            "const": false,
+            "default": false,
+            "title": "Osnma Available",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "receiver_observations_available": {
+            "const": false,
+            "default": false,
+            "title": "Receiver Observations Available",
+            "type": "boolean"
+          },
+          "receiver_position_fix_available": {
+            "const": false,
+            "default": false,
+            "title": "Receiver Position Fix Available",
+            "type": "boolean"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          }
+        },
+        "required": [
+          "navigation_data_available",
+          "computational_analysis_available",
+          "modelled_visibility_available",
+          "modelled_geometry_available",
+          "run_id",
+          "reasons"
+        ],
+        "title": "GalileoAnalysisStatus",
+        "type": "object"
+      },
       "GalileoStatus": {
         "additionalProperties": false,
         "properties": {
@@ -4267,6 +4380,284 @@
         "summary": "Timeseries",
         "tags": [
           "exposure"
+        ]
+      }
+    },
+    "/api/v1/galileo/datasets": {
+      "get": {
+        "operationId": "datasets_api_v1_galileo_datasets_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Datasets",
+        "tags": [
+          "Galileo modelled satellite geometry"
+        ]
+      }
+    },
+    "/api/v1/galileo/geometry": {
+      "get": {
+        "operationId": "geometry_api_v1_galileo_geometry_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dataset_id",
+            "required": false,
+            "schema": {
+              "default": "historical",
+              "enum": [
+                "historical",
+                "recent"
+              ],
+              "title": "Dataset Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Geometry",
+        "tags": [
+          "Galileo modelled satellite geometry"
+        ]
+      }
+    },
+    "/api/v1/galileo/previews": {
+      "get": {
+        "operationId": "previews_api_v1_galileo_previews_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Previews",
+        "tags": [
+          "Galileo modelled satellite geometry"
+        ]
+      }
+    },
+    "/api/v1/galileo/previews/{dataset_id}/{name}": {
+      "get": {
+        "operationId": "preview_api_v1_galileo_previews__dataset_id___name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataset_id",
+            "required": true,
+            "schema": {
+              "enum": [
+                "historical",
+                "recent"
+              ],
+              "title": "Dataset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "enum": [
+                "skyplot.png",
+                "visibility.png",
+                "dop.png"
+              ],
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview",
+        "tags": [
+          "Galileo modelled satellite geometry"
+        ]
+      }
+    },
+    "/api/v1/galileo/status": {
+      "get": {
+        "operationId": "status_api_v1_galileo_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalileoAnalysisStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "Galileo modelled satellite geometry"
+        ]
+      }
+    },
+    "/api/v1/galileo/summary": {
+      "get": {
+        "operationId": "summary_api_v1_galileo_summary_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dataset_id",
+            "required": false,
+            "schema": {
+              "default": "historical",
+              "enum": [
+                "historical",
+                "recent"
+              ],
+              "title": "Dataset Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary",
+        "tags": [
+          "Galileo modelled satellite geometry"
+        ]
+      }
+    },
+    "/api/v1/galileo/visibility": {
+      "get": {
+        "operationId": "visibility_api_v1_galileo_visibility_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dataset_id",
+            "required": false,
+            "schema": {
+              "default": "historical",
+              "enum": [
+                "historical",
+                "recent"
+              ],
+              "title": "Dataset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 250,
+              "maximum": 1500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Visibility",
+        "tags": [
+          "Galileo modelled satellite geometry"
         ]
       }
     },
