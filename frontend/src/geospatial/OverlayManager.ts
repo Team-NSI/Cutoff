@@ -1,4 +1,4 @@
-import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineDashMaterialProperty, PolylineOutlineMaterialProperty, PointGraphics, ConstantPositionProperty, DistanceDisplayCondition, HeightReference, BillboardGraphics, VerticalOrigin, LabelGraphics, NearFarScalar } from 'cesium';
+import { Cartesian2, Cartesian3, Color, ColorMaterialProperty, ConstantProperty, Credit, CustomDataSource, GeoJsonDataSource, JulianDate, Viewer, LabelStyle, PolylineOutlineMaterialProperty, PointGraphics, ConstantPositionProperty, DistanceDisplayCondition, HeightReference, BillboardGraphics, VerticalOrigin, LabelGraphics, NearFarScalar } from 'cesium';
 import { treePercentage, type GeographicPage, type OverlayId, type WeatherReading } from './visualModes.ts';
 
 export interface OverlaySettings { visible: boolean; opacity: number }
@@ -79,7 +79,7 @@ export class OverlayManager {
             if (positions?.length && !markedRoads.has(roadId)) {
               markedRoads.add(roadId);
               entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
-              entity.billboard = new BillboardGraphics({ image: '/markers/road-lock.svg', width: 30, height: 30, verticalOrigin: VerticalOrigin.CENTER, heightReference: HeightReference.CLAMP_TO_GROUND, scaleByDistance: new NearFarScalar(1500, 1, 80000, .65), distanceDisplayCondition: new DistanceDisplayCondition(0, 80000) });
+              entity.billboard = new BillboardGraphics({ image: '/markers/road-barrier.svg', width: 86, height: 62, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, scaleByDistance: new NearFarScalar(1500, 1, 80000, .4), distanceDisplayCondition: new DistanceDisplayCondition(0, 80000) });
               entity.name = `Simulated road restriction · ${properties.name ?? properties.physical_segment_id ?? properties.edge_id ?? 'source road'}`;
               markers++;
             }
@@ -108,26 +108,41 @@ export class OverlayManager {
         const focused = this.focus?.kind === kind && this.focus.id === String(p.source_element ?? p.physical_segment_id ?? p.edge_id ?? entity.id);
         if (p.rendering_role === 'restriction_casing' && entity.polyline) {
           entity.polyline.material = new ColorMaterialProperty(Color.fromCssColorString('#10191f').withAlpha(opacity * .95));
-          entity.polyline.width = new ConstantProperty(focused ? 12 : 10);
+          entity.polyline.width = new ConstantProperty(focused ? 9 : 6);
           entity.polyline.zIndex = new ConstantProperty(29);
           continue;
         }
         const value = treePercentage(p);
         const hypothetical = kind === 'roads' && p.hypothetical_change_applied === true && p.available_in_model === false;
+        if (this.visualTest && kind === 'roads') entity.show = hypothetical;
         const score = typeof p.exposure_index === 'number' && Number.isFinite(p.exposure_index) ? Math.max(0, Math.min(100, p.exposure_index)) : null;
         const color = kind === 'exposure' ? score === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#e9c48b'), Color.fromCssColorString('#de8b91'), score / 100, new Color()) : hypothetical ? Color.fromCssColorString('#e7a17d') : kind === 'forest'
           ? value === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#d8d3a0'), Color.fromCssColorString('#2b9a72'), value / 100, new Color())
           : Color.fromCssColorString(kind === 'power' ? '#d4ba7c' : kind === 'weather' ? '#b5d7e4' : '#b6cbd7');
         color.alpha = opacity;
         if (entity.polygon) { entity.polygon.material = new ColorMaterialProperty(color); entity.polygon.outline = new ConstantProperty(false); }
-        if (entity.polyline) { entity.polyline.material = kind === 'exposure' ? new PolylineOutlineMaterialProperty({ color, outlineColor: Color.fromCssColorString('#10191f').withAlpha(opacity), outlineWidth: 1.5 }) : hypothetical ? new PolylineDashMaterialProperty({ color, gapColor: color.withAlpha(opacity * .22), dashLength: 32, dashPattern: 0xfff0 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'exposure' ? focused ? 8 : 6 : hypothetical ? focused ? 8 : 6 : kind === 'forest' ? 4 : 2); }
+        if (entity.polyline) { entity.polyline.material = kind === 'exposure' ? new PolylineOutlineMaterialProperty({ color, outlineColor: Color.fromCssColorString('#10191f').withAlpha(opacity), outlineWidth: 1.5 }) : hypothetical ? new PolylineOutlineMaterialProperty({ color, outlineColor: Color.fromCssColorString('#10191f').withAlpha(opacity), outlineWidth: 1.2 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'exposure' ? focused ? 8 : 6 : hypothetical ? focused ? 7 : 4 : kind === 'forest' ? 4 : 2); }
         if (entity.polygon) entity.polygon.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : 10);
         if (entity.polyline) entity.polyline.zIndex = new ConstantProperty(hypothetical ? 30 : kind === 'exposure' ? 20 : kind === 'forest' ? 10 : 0);
         if (entity.point) entity.point.color = new ConstantProperty(color);
         if (entity.billboard) entity.billboard.color = new ConstantProperty(Color.WHITE.withAlpha(opacity));
         if (entity.billboard) entity.billboard.scale = new ConstantProperty(focused ? 1.22 : 1);
         if (kind === 'power' && entity.billboard) entity.label = focused ? new LabelGraphics({ text: String(p.name ?? p.power), font: '12px sans-serif', fillColor: Color.fromCssColorString('#f0dfb0'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#10191f'), outlineWidth: 3, showBackground: true, backgroundColor: Color.fromCssColorString('#10191fed'), backgroundPadding: new Cartesian2(8, 5), pixelOffset: new Cartesian2(0, -55), heightReference: HeightReference.CLAMP_TO_GROUND }) : undefined;
-        if (entity.label) entity.label.fillColor = new ConstantProperty(color);
+        if (hypothetical && entity.billboard) {
+          const road = String(p.name ?? p.physical_segment_id ?? p.edge_id ?? 'Road reference');
+          const reason = typeof p.hypothetical_reason === 'string' ? p.hypothetical_reason.trim().slice(0, 95) : '';
+          entity.label = new LabelGraphics({
+            show: !this.focus || this.focus.kind !== 'roads' || focused,
+            text: focused ? road + '\nASSUMED CLOSED' + (reason ? '\n' + reason : '') : road + '\nASSUMED CLOSED',
+            font: '11px sans-serif', fillColor: Color.fromCssColorString('#f5d5b5').withAlpha(opacity),
+            style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#0b151d'), outlineWidth: 2,
+            showBackground: true, backgroundColor: Color.fromCssColorString('#10191ff0').withAlpha(opacity * .95),
+            backgroundPadding: new Cartesian2(10, 7), pixelOffset: new Cartesian2(0, -88),
+            heightReference: HeightReference.CLAMP_TO_GROUND,
+            distanceDisplayCondition: new DistanceDisplayCondition(0, focused ? 25000 : 6000),
+          });
+        }
+        if (entity.label && !hypothetical) entity.label.fillColor = new ConstantProperty(color);
       }
     }
     this.viewer.scene.requestRender();

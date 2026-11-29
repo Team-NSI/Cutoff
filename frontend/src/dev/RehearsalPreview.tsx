@@ -17,7 +17,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
 }) {
   const [source, setSource] = useState<GeographicPage | null>(null), [error, setError] = useState('');
   const [power, setPower] = useState<GeographicPage | null>(null);
-  const [ids, setIds] = useState<string[]>([]), [emphasis, setEmphasis] = useState(true), [atmosphere, setAtmosphere] = useState(true);
+  const [ids, setIds] = useState<string[]>([]), [emphasis, setEmphasis] = useState(false), [atmosphere, setAtmosphere] = useState(true);
   const [progress, setProgress] = useState(0), [playing, setPlaying] = useState(false);
   const stage = progress < .15 ? 0 : progress < .45 ? 1 : progress < .8 ? 2 : 3;
   useEffect(() => {

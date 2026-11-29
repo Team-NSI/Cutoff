@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { JulianDate, Cartesian3, PolylineOutlineMaterialProperty, PolylineDashMaterialProperty, type CustomDataSource } from 'cesium';
+import { JulianDate, Cartesian3, PolylineOutlineMaterialProperty, type CustomDataSource } from 'cesium';
 import { OverlayManager, powerMarker, type OverlayControls } from '../src/geospatial/OverlayManager.ts';
 
 test('isolated station overlay retains observations, supports opacity, and cleans up independently', async () => {
@@ -49,9 +49,11 @@ test('exposure markers use source road vertices and hypothetical obstructions dr
     assert.ok(Cartesian3.distance(exposure.position!.getValue(JulianDate.now())!, Cartesian3.fromDegrees(23.01, 61.01)) < 1e-5);
     await manager.load('roads', { ...page, features: [{ ...page.features[0], properties: { hypothetical_change_applied: true, available_in_model: false } }] });
     const road = sources[1].entities.values[0];
-    assert.ok(road.polyline?.material instanceof PolylineDashMaterialProperty);
+    assert.ok(road.polyline?.material instanceof PolylineOutlineMaterialProperty);
     assert.equal(road.polyline.zIndex?.getValue(JulianDate.now()), 30);
-    assert.ok(road.billboard, 'only explicitly unavailable exercise roads get a lock pin');
+    assert.ok(road.billboard, 'only explicitly unavailable exercise roads get a barrier');
+    assert.match(String(road.billboard.image?.getValue(JulianDate.now())), /road-barrier/);
+    assert.match(road.label?.text?.getValue(JulianDate.now()) ?? '', /ASSUMED CLOSED/);
     const casing = sources[1].entities.values.find(entity => entity.properties?.getValue(JulianDate.now()).rendering_role === 'restriction_casing');
     assert.ok(casing?.polyline);
     assert.equal(casing.polyline.zIndex?.getValue(JulianDate.now()), 29);
