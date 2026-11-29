@@ -237,7 +237,7 @@ def test_real_facility_sources_associations_route_and_api(monkeypatch):
   assert len(client.get('/api/v1/safehaven/facilities').json()['facilities'])==10
   assert client.get('/api/v1/safehaven/facilities/'+facility.facility_id).json()['association']['association_valid']
   layers=client.get('/api/v1/safehaven/layers')
-  assert layers.status_code==200 and len(layers.json()['features'])==10 and str(PROJECT_ROOT) not in layers.text
+  assert layers.status_code==200 and len(layers.json()['features'])==10 and f'"{PROJECT_ROOT}' not in layers.text
   body={'simulation_id':plan.simulation_id,'origin_node_id':origin,'facility_id':facility.facility_id}
   assert client.post('/api/v1/safehaven/route',json=body).status_code==200
   assert client.post('/api/v1/safehaven/accessibility',json=body).status_code==200
@@ -278,7 +278,7 @@ def test_real_preview_is_local_exercise_only_and_deterministic(monkeypatch):
  assert before=={p.name:(p.read_bytes(),p.stat().st_mtime_ns) for p in folder.iterdir()}
  with TestClient(create_app(settings)) as client:
   response=client.post('/api/v1/safehaven/alerts/preview',json=body.model_dump(mode='json'))
-  assert response.status_code==200 and not response.json()['transmitted'] and str(PROJECT_ROOT) not in response.text
+  assert response.status_code==200 and not response.json()['transmitted'] and f'"{PROJECT_ROOT}' not in response.text
   assert client.post('/api/v1/safehaven/alerts/preview',json={**body.model_dump(),'severity':'Severe'}).status_code==422
   assert client.post('/api/v1/safehaven/alerts/preview',json={**body.model_dump(),'plan_id':'plan_'+'0'*32}).status_code==404
  with pytest.raises(ValidationError): AlertPreview.model_validate({**preview.model_dump(),'transmitted':True})

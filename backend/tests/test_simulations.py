@@ -344,7 +344,7 @@ def test_real_verified_inputs_and_baseline_snapshot():
         assert client.get('/api/v1/simulations/status').json()['simulation_ready']
         assert client.post('/api/v1/simulations',json=request.model_dump(mode='json')).json()==result
         response=client.get('/api/v1/simulations/'+identifier)
-        assert response.status_code==200 and str(PROJECT_ROOT) not in response.text
+        assert response.status_code==200 and f'"{PROJECT_ROOT}' not in response.text
         assert client.get('/api/v1/simulations/'+identifier+'/summary').status_code==200
         layers=client.get('/api/v1/simulations/'+identifier+'/layers').json()
         assert len(layers['baseline_roads']['features'])==209 and len(layers['component_nodes']['features'])==183

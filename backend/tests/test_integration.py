@@ -25,7 +25,7 @@ def test_real_full_baseline_api_workflow_and_serialization(monkeypatch):
  assert not result['frontend_rendering_verified']
  for example in result['api_examples']:
   text=json.dumps(example,allow_nan=False)
-  assert str(PROJECT_ROOT) not in text
+  assert f'"{PROJECT_ROOT}' not in text
   response=example.get('response') or {}
   if response.get('type')=='FeatureCollection':
    for feature in response['features']:

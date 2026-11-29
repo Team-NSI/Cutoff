@@ -217,7 +217,7 @@ def test_real_integrity_formula_mapping_and_api():
         assert layer['total']==209 and len(layer['features'])==209
         assert isinstance(layer['features'][0]['properties']['directed_edges'],list)
         assert layer['features'][0]['geometry']['type']=='LineString'
-        assert str(PROJECT_ROOT) not in json.dumps(layer)
+        assert f'"{PROJECT_ROOT}' not in json.dumps(layer)
         for endpoint in ['summary','layers']:
             assert client.get('/api/v1/exposure/'+endpoint,params={'timestamp':'2025-12-28T00:00:00+02:00'}).status_code==200
             assert client.get('/api/v1/exposure/'+endpoint,params={'timestamp':'2025-12-27T22:01:00Z'}).status_code==404

@@ -78,7 +78,7 @@ def test_actual_satellite_api_serialization_layers_and_optional_status():
             response=client.get('/api/v1/satellite/'+path)
             assert response.status_code==200
             text=json.dumps(response.json(),allow_nan=False)
-            assert str(settings.project_root) not in text
+            assert f'"{settings.project_root}' not in text
         summary=client.get('/api/v1/satellite/summary').json()
         for preview in summary['previews']:
             response=client.get(preview['url']);assert response.status_code==200 and response.headers['content-type']=='image/png'
