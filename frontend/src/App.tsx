@@ -258,7 +258,7 @@ export default function App() {
 
     </section>}
 
-    {phase === 'intro' && <footer className="intro-footer"><span>TEAM NSI <span className="divider">/</span> 12TH CASSINI HACKATHON</span><span className="orbit-hint"><span className="orbit-line" /> ONE PLANET. A SHARED RESPONSIBILITY.</span><span className="drag-hint">DRAG TO EXPLORE <Compass size={15} /></span></footer>}
+    {phase === 'intro' && <footer className="intro-footer"><span>TEAM NSI <span className="divider">/</span> Niroj | Samir | Irina</span><span className="orbit-hint"><span className="orbit-line" /> ONE PLANET. A SHARED RESPONSIBILITY.</span><span className="drag-hint">DRAG TO EXPLORE <Compass size={15} /></span></footer>}
 
     {workspace && <div className="workspace-ui without-timeline">
       <div className="workspace-title"><span className="eyebrow">FINLAND / {previewCity ? 'REHEARSAL PREVIEW' : 'ENVIRONMENTAL EVIDENCE'}</span><h1>A rehearsal starts<br />with understanding.</h1><p>{previewCity ? `${previewCity.name} test · real roads, simulated conditions` : backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
