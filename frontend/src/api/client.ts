@@ -1,23 +1,14 @@
 import { parseAvailability, parseHealth } from './contracts';
 import { isObject, parseGeographicPage, parseWeatherEvidence } from '../geospatial/visualModes';
 import { observationTime, parseCapabilities, parseCatalog, parseExposure, parseExercise, parseImpact, parseAdvice, parseRadar, type ExerciseRequest } from './analysis';
+import { requestJson } from './transport';
+export { ApiError } from './transport';
 
 // Accept the origin or the /api/v1 base documented by the backend handover.
 const base = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '').replace(/\/api\/v1$/, '');
 
-export class ApiError extends Error {
-  status: number;
-  constructor(status: number) { super(status === 409 ? 'These saved results need to be refreshed before this step can continue.' : status === 422 ? 'Please check your selections and exercise assumptions.' : status === 404 ? 'This selection has no available result. Choose another observation or study.' : 'The requested evidence is currently unavailable. Please try again later.'); this.status = status; }
-}
 export async function get(path: string, signal: AbortSignal, body?: unknown): Promise<unknown> {
-  const response = await fetch(`${base}${path}`, {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(body === undefined ? 15000 : 60000)]),
-    method: body === undefined ? 'GET' : 'POST',
-    headers: { Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) }, credentials: 'omit',
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
-  if (!response.ok) throw new ApiError(response.status);
-  return response.json();
+  return requestJson(base, path, signal, body);
 }
 const timeQuery = (timestamp?: string) => timestamp ? `&${new URLSearchParams({ timestamp })}` : '';
 export const previewUrl = (url: string) => /^\/api\/v1\/satellite\/previews\/(before_vv|after_vv|before_vh|after_vh|delta_vv|delta_vh|valid_overlap)\.png$/.test(url) ? `${base}${url}` : null;

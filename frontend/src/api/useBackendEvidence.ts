@@ -20,13 +20,23 @@ export function useBackendEvidence(municipality: Municipality | null, refresh: n
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true); setAvailability(null); setCatalog(null); setCapabilities(null);
-    void Promise.allSettled([api.datasets(controller.signal), api.scenarios(controller.signal), api.capabilities(controller.signal)]).then(([datasets, studies, capabilities]) => {
+    void api.datasets(controller.signal).then(value => {
+      if (!controller.signal.aborted) setAvailability(value);
+    }, () => {});
+    const studies = api.scenarios(controller.signal);
+    void studies.then(value => {
+      if (!controller.signal.aborted) { setCatalog(value); setLoading(false); }
+    }, () => { if (!controller.signal.aborted) setLoading(false); });
+    // Publish the catalogue independently; the full readiness audit is slower.
+    // Defer that audit so it does not compete with initial catalogue validation.
+    const loadCapabilities = async () => {
       if (controller.signal.aborted) return;
-      if (datasets.status === 'fulfilled') setAvailability(datasets.value);
-      if (studies.status === 'fulfilled') setCatalog(studies.value);
-      if (capabilities.status === 'fulfilled') setCapabilities(capabilities.value);
-      setLoading(false);
-    });
+      try {
+        const value = await api.capabilities(controller.signal);
+        if (!controller.signal.aborted) setCapabilities(value);
+      } catch { /* Existing capability-dependent controls remain unavailable. */ }
+    };
+    void studies.then(loadCapabilities, loadCapabilities);
     return () => controller.abort();
   }, [refresh]);
   useEffect(() => {
