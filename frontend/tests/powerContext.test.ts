@@ -2,6 +2,26 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { realPowerContext } from '../src/dev/powerContext.ts';
+import { createHash } from 'node:crypto';
+import { areaNotices } from '../src/geospatial/areaNotices.ts';
+
+test('Rovaniemi power preview retains verified source assets and isolates exercise notifications', () => {
+  const root = new URL('../src/dev/fixtures/', import.meta.url);
+  const provenance = JSON.parse(fs.readFileSync(new URL('rovaniemi-power-provenance.json', root), 'utf8'));
+  const raw = fs.readFileSync(new URL(provenance.rawFile, root));
+  const bytes = fs.readFileSync(new URL(provenance.derivedFile, root));
+  assert.equal(createHash('sha256').update(raw).digest('hex'), provenance.rawSha256);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), provenance.derivedSha256);
+  const original = JSON.parse(raw.toString()).elements;
+  const compact = JSON.parse(bytes.toString());
+  for (const element of compact.elements) assert.deepEqual(element, original.find((item: {type: string; id: number}) => item.type === element.type && item.id === element.id));
+  const page = realPowerContext(compact);
+  assert.equal(page.features.length, 9);
+  assert.ok(page.features.every(feature => feature.properties.power === 'substation' && feature.properties.outage_status === null));
+  const exercise = { ...page, features: page.features.map((feature, index) => ({ ...feature, properties: { ...feature.properties, exercise_power_unavailable: index === 0 } })) };
+  assert.equal(areaNotices(null, null, false, exercise).length, 0);
+  assert.equal(areaNotices(null, null, true, exercise).filter(notice => notice.kind === 'power').length, 1);
+});
 
 test('power context preserves the cached OSM asset and leaves absent networks and outage state unknown', () => {
   for (const city of ['helsinki', 'espoo', 'rovaniemi']) {

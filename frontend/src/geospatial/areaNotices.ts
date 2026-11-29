@@ -1,12 +1,12 @@
 import type { GeographicFeature, GeographicPage } from './visualModes.ts';
 
-export interface AreaNotice { id: string; title: string; kind: 'exposure' | 'obstruction'; feature: GeographicFeature; simulated: boolean }
-export function areaNotices(exposure: GeographicPage | null, roads: GeographicPage | null, preview = false): AreaNotice[] {
+export interface AreaNotice { id: string; title: string; kind: 'exposure' | 'obstruction' | 'power'; feature: GeographicFeature; simulated: boolean }
+export function areaNotices(exposure: GeographicPage | null, roads: GeographicPage | null, preview = false, power: GeographicPage | null = null): AreaNotice[] {
   const notices: AreaNotice[] = [], seen = new Set<string>();
   const append = (feature: GeographicFeature, kind: AreaNotice['kind']) => {
     const p = feature.properties;
     if (!preview && p.synthetic_test_preview === true) return;
-    const sourceId = p.physical_segment_id ?? p.edge_id ?? feature.id;
+    const sourceId = p.source_element ?? p.physical_segment_id ?? p.edge_id ?? feature.id;
     if (typeof sourceId !== 'string' && typeof sourceId !== 'number') return;
     const id = `${kind}:${sourceId}`;
     if (seen.has(id)) return;
@@ -15,6 +15,7 @@ export function areaNotices(exposure: GeographicPage | null, roads: GeographicPa
   };
   for (const feature of exposure?.features ?? []) append(feature, 'exposure');
   for (const feature of roads?.features ?? []) if (feature.properties.hypothetical_change_applied === true && feature.properties.available_in_model === false) append(feature, 'obstruction');
+  if (preview) for (const feature of power?.features ?? []) if (feature.properties.exercise_power_unavailable === true) append(feature, 'power');
   return notices;
 }
 

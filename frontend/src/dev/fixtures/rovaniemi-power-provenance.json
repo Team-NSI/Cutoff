@@ -1,0 +1,19 @@
+{
+  "sourceUrl": "https://api.openstreetmap.org/api/0.6/map.json?bbox=25.69,66.49,25.76,66.52",
+  "retrievedAt": "2026-11-29T07:42:08.910Z",
+  "sourceSnapshotUtc": null,
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "crs": "EPSG:4326",
+  "rawFile": "rovaniemi-power-source.json",
+  "rawSha256": "149c25f710b5bdc8d526b166288c8c56b44875af3b847e8cbfa7fe96b7d006dd",
+  "derivedFile": "rovaniemi-power-context.json",
+  "derivedSha256": "bf7686bb434117c5a42990181e226a9f8d02477e2a5ba4aa382e1a6b8c9b4d41",
+  "processing": "Select explicitly power-tagged elements and their original referenced nodes; preserve all source coordinates and tags.",
+  "limitations": [
+    "Contemporary partial OSM extract, not a complete grid or historical outage record.",
+    "No mapped line/cable geometry in this extract; nine substation features only.",
+    "No electrical topology or supply/customer relationships are inferred."
+  ]
+}

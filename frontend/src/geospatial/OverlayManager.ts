@@ -113,12 +113,14 @@ export class OverlayManager {
           continue;
         }
         const value = treePercentage(p);
+        const powerFault = this.visualTest && kind === 'power' && p.exercise_power_unavailable === true;
+        if (kind === 'power' && entity.billboard) entity.billboard.image = new ConstantProperty(powerFault ? '/markers/power-fault.svg' : '/markers/power-asset.svg');
         const hypothetical = kind === 'roads' && p.hypothetical_change_applied === true && p.available_in_model === false;
         if (this.visualTest && kind === 'roads') entity.show = hypothetical;
         const score = typeof p.exposure_index === 'number' && Number.isFinite(p.exposure_index) ? Math.max(0, Math.min(100, p.exposure_index)) : null;
         const color = kind === 'exposure' ? score === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#e9c48b'), Color.fromCssColorString('#de8b91'), score / 100, new Color()) : hypothetical ? Color.fromCssColorString('#e7a17d') : kind === 'forest'
           ? value === null ? Color.fromCssColorString('#7f8a90') : Color.lerp(Color.fromCssColorString('#d8d3a0'), Color.fromCssColorString('#2b9a72'), value / 100, new Color())
-          : Color.fromCssColorString(kind === 'power' ? '#d4ba7c' : kind === 'weather' ? '#b5d7e4' : '#b6cbd7');
+          : Color.fromCssColorString(kind === 'power' ? powerFault ? '#e7a3c0' : '#d4ba7c' : kind === 'weather' ? '#b5d7e4' : '#b6cbd7');
         color.alpha = opacity;
         if (entity.polygon) { entity.polygon.material = new ColorMaterialProperty(color); entity.polygon.outline = new ConstantProperty(false); }
         if (entity.polyline) { entity.polyline.material = kind === 'exposure' ? new PolylineOutlineMaterialProperty({ color, outlineColor: Color.fromCssColorString('#10191f').withAlpha(opacity), outlineWidth: 1.5 }) : hypothetical ? new PolylineOutlineMaterialProperty({ color, outlineColor: Color.fromCssColorString('#10191f').withAlpha(opacity), outlineWidth: 1.2 }) : new ColorMaterialProperty(color); entity.polyline.width = new ConstantProperty(kind === 'exposure' ? focused ? 8 : 6 : hypothetical ? focused ? 7 : 4 : kind === 'forest' ? 4 : 2); }
@@ -127,7 +129,7 @@ export class OverlayManager {
         if (entity.point) entity.point.color = new ConstantProperty(color);
         if (entity.billboard) entity.billboard.color = new ConstantProperty(Color.WHITE.withAlpha(opacity));
         if (entity.billboard) entity.billboard.scale = new ConstantProperty(focused ? 1.22 : 1);
-        if (kind === 'power' && entity.billboard) entity.label = focused ? new LabelGraphics({ text: String(p.name ?? p.power), font: '12px sans-serif', fillColor: Color.fromCssColorString('#f0dfb0'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#10191f'), outlineWidth: 3, showBackground: true, backgroundColor: Color.fromCssColorString('#10191fed'), backgroundPadding: new Cartesian2(8, 5), pixelOffset: new Cartesian2(0, -55), heightReference: HeightReference.CLAMP_TO_GROUND }) : undefined;
+        if (kind === 'power' && entity.billboard) entity.label = focused ? new LabelGraphics({ text: (powerFault ? 'POWER INTERRUPTION\n' : '') + String(p.name ?? p.source_element ?? p.power), font: '12px sans-serif', fillColor: Color.fromCssColorString('#f0dfb0'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#10191f'), outlineWidth: 3, showBackground: true, backgroundColor: Color.fromCssColorString('#10191fed'), backgroundPadding: new Cartesian2(8, 5), pixelOffset: new Cartesian2(0, -55), heightReference: HeightReference.CLAMP_TO_GROUND }) : undefined;
         if (hypothetical && entity.billboard) {
           const road = String(p.name ?? p.physical_segment_id ?? p.edge_id ?? 'Road reference');
           const reason = typeof p.hypothetical_reason === 'string' ? p.hypothetical_reason.trim().slice(0, 95) : '';

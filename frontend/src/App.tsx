@@ -75,7 +75,7 @@ export default function App() {
   const forestData = previewCity ? null : backend.evidence.forest;
   const exposureData = useMemo(() => previewCity ? previewScene?.exposure ?? null : higherExposurePage(forestData, backend.evidence.exposure), [previewCity, previewScene, forestData, backend.evidence.exposure]);
   const roadData = previewCity ? previewScene?.roads ?? null : (exerciseMap?.scope === backend.scope ? exerciseMap.page : null) ?? backend.evidence.roads;
-  const notices = useMemo(() => areaNotices(exposureData, roadData, !!previewCity), [exposureData, roadData, previewCity]);
+  const notices = useMemo(() => areaNotices(exposureData, roadData, !!previewCity, previewScene?.power ?? null), [exposureData, roadData, previewCity, previewScene]);
   const weatherEvidence = previewCity ? null : backend.evidence.exposure?.weather ?? null;
   const powerData = previewCity ? previewScene?.power ?? null : null;
   const registryError = 'Dataset details are currently unavailable. Please try refreshing later.';
@@ -185,7 +185,7 @@ export default function App() {
   function focusNotice(notice: AreaNotice) {
     const bounds = featureBounds(notice.feature);
     if (!bounds) return;
-    setOverlayFocus({ kind: notice.kind === 'exposure' ? 'exposure' : 'roads', id: String(notice.feature.properties.physical_segment_id ?? notice.feature.properties.edge_id ?? notice.feature.id) });
+    setOverlayFocus({ kind: notice.kind === 'power' ? 'power' : notice.kind === 'exposure' ? 'exposure' : 'roads', id: String(notice.feature.properties.physical_segment_id ?? notice.feature.properties.edge_id ?? notice.feature.id) });
     setOverlays(current => ({ ...current, [notice.kind === 'exposure' ? 'exposure' : 'roads']: { ...current[notice.kind === 'exposure' ? 'exposure' : 'roads'], visible: true } }));
     globe.current?.flyToArea(bounds);
     if (innerWidth < 900) setInfoOpen(false);

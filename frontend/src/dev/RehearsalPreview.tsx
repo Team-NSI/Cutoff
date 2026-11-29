@@ -9,6 +9,7 @@ import { realPowerContext } from './powerContext';
 import type { InformationPerspective } from '../components/ScenarioOverview';
 
 const files = import.meta.glob('./fixtures/*-map-source.json', { import: 'default' });
+const powerFiles = import.meta.glob('./fixtures/*-power-context.json', { import: 'default' });
 export interface PreviewScene { cityId: string; source: GeographicPage; roads: GeographicPage; exposure: GeographicPage | null; power: GeographicPage | null; atmosphere: boolean; paused: boolean }
 const stages = ['Baseline', 'Weather', 'Disruption', 'Review'];
 export default function RehearsalPreview({ municipality, perspective, onPerspective, onScene, onFrame, onFocus, onPowerFocus, onExit }: {
@@ -17,6 +18,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
 }) {
   const [source, setSource] = useState<GeographicPage | null>(null), [error, setError] = useState('');
   const [power, setPower] = useState<GeographicPage | null>(null);
+  const [powerFailure, setPowerFailure] = useState(true);
   const [ids, setIds] = useState<string[]>([]), [emphasis, setEmphasis] = useState(false), [atmosphere, setAtmosphere] = useState(true);
   const [progress, setProgress] = useState(0), [playing, setPlaying] = useState(false);
   const stage = progress < .15 ? 0 : progress < .45 ? 1 : progress < .8 ? 2 : 3;
@@ -28,6 +30,8 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
       const page = realRoadSample(value);
       if (disposed) return;
       setSource(page); setPower(realPowerContext(value)); setIds(page.features.slice(0, 2).map(feature => String(feature.properties.physical_segment_id)));
+      const powerLoad = powerFiles[`./fixtures/${municipality.name.toLowerCase()}-power-context.json`];
+      if (powerLoad) void powerLoad().then(value => { if (!disposed) setPower(realPowerContext(value)); }).catch(() => {});
       onFrame(roadSampleBounds(page));
     }).catch(() => { if (!disposed) setError('The cached road sample is unavailable. No replacement geometry has been generated.'); });
     else setError('No verified road sample is available for this preview.');
@@ -44,9 +48,10 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
   }, [playing]);
   useEffect(() => { if (progress === 1) setPlaying(false); }, [progress]);
   const layers = useMemo(() => source ? visualTestLayers(source, stage >= 2, ids) : null, [source, stage >= 2, ids]);
-  const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, power, atmosphere, paused: false } : null, [source, layers, municipality.id, emphasis, power, atmosphere]);
+  const exercisePower = useMemo<GeographicPage | null>(() => power ? { ...power, features: power.features.map((feature, index) => ({ ...feature, properties: { ...feature.properties, exercise_power_unavailable: powerFailure && stage >= 2 && index === 0 } })) } : null, [power, powerFailure, stage >= 2]);
+  const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, power: exercisePower, atmosphere, paused: false } : null, [source, layers, municipality.id, emphasis, exercisePower, atmosphere]);
   useEffect(() => { if (scene) onScene(scene); }, [scene, onScene]);
-  const notices = useMemo(() => areaNotices(scene?.exposure ?? null, scene?.roads ?? null, true), [scene]);
+  const notices = useMemo(() => areaNotices(scene?.exposure ?? null, scene?.roads ?? null, true, scene?.power ?? null), [scene]);
   return <section className="rehearsal-preview" aria-label="Municipality rehearsal preview">
     <div className="context-kicker">REHEARSAL PREVIEW / SIMULATED CONDITIONS</div><h3>{municipality.name} test</h3>
     <div className="analysis-tabs"><button aria-pressed={perspective !== 'vulnerability'} onClick={() => onPerspective('rehearsal')}>Rehearsal</button><button aria-pressed={perspective === 'vulnerability'} onClick={() => onPerspective('vulnerability')}>Vulnerable areas</button></div>
@@ -63,8 +68,9 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
       {stage === 3 && <div className="evidence-note"><p>This preview illustrates the selected restrictions. It does not calculate power outages, road-network accessibility or affected population. Those results require the corresponding backend study and validated inputs.</p></div>}
       <button className="area-link" disabled={!source} onClick={() => { if (source) onFrame(roadSampleBounds(source)); }}>Focus exercise roads →</button>
       <div className="section-label section-divider">POWER INFRASTRUCTURE CONTEXT</div>
+      {!!power?.features.length && <label className="analysis-ack"><input type="checkbox" checked={powerFailure} onChange={event => setPowerFailure(event.target.checked)} />Include a power interruption at {String(power.features[0].properties.name ?? power.features[0].properties.source_element)}</label>}
       <p className="muted-note">{power?.features.length ? `${power.features.length} OSM power asset in the cached extract. Geometry only; electrical connections, operating state and outage consequences are not supplied.` : 'No power assets are present in this cached extract. This does not mean the municipality has no power infrastructure.'}</p>
-      {power?.features.map(feature => <button key={String(feature.id)} className="area-link" onClick={() => onPowerFocus(feature)}>{String(feature.properties.name ?? feature.properties.power)} · view on map →</button>)}
+      {exercisePower?.features.map(feature => <button key={String(feature.id)} className="area-link" onClick={() => onPowerFocus(feature)}>{feature.properties.exercise_power_unavailable ? '⚡ Power interruption · ' : ''}{String(feature.properties.name ?? feature.properties.source_element)} · view on map →</button>)}
     </>}
     {error && <p className="muted-note" role="status">{error}</p>}
     <p className="attribution">{source?.features.length ?? 0} real road ways · © OpenStreetMap contributors, ODbL. Bounded contemporary extracts; not historical Hannes damage records.</p>
