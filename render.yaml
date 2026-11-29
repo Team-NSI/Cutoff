@@ -1,18 +1,14 @@
-# Review the paid service/disk selections before creating this Blueprint.
+# Render Free: restore approved artifacts at runtime; saved changes are ephemeral.
 services:
   - type: web
     name: cutoff-api
     runtime: docker
-    plan: standard
+    plan: free
     region: frankfurt
     dockerfilePath: ./Dockerfile
     dockerContext: .
     autoDeployTrigger: "off"
     healthCheckPath: /health
-    disk:
-      name: cutoff-application-data
-      mountPath: /app/data
-      sizeGB: 1
     envVars:
       - key: CUTOFF_ENVIRONMENT
         value: production
@@ -22,6 +18,10 @@ services:
         value: /app
       - key: CUTOFF_CORS_ORIGINS
         sync: false
+      - key: CUTOFF_ARTIFACT_URL
+        sync: false
+      - key: CUTOFF_ARTIFACT_SHA256
+        value: 7f51a56300088e638c985a75a5a5b12148327f393f76e3f3b1916e411bf38e6b
       # Default bootstrap mode deliberately refuses business API requests.
       - key: CUTOFF_BOOTSTRAP_ONLY
         value: "true"

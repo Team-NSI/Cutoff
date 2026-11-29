@@ -1,5 +1,7 @@
 # CutOff Rehearse
 
+Current launch path: [Render Free with private HTTPS artifact restore](docs/RENDER_FREE.md). This supersedes the paid-disk instructions below for the user's free service. Source through `71b1785` is published; the new Free-tier adaptation is pending review/publishing. The hosted backend is currently in bootstrap mode. Git alone does not contain the application data; private bundle storage and successful startup validation are required. Saved changes on Free are temporary.
+
 Deployment preparation: [Render backend and Vercel frontend](docs/DEPLOYMENT.md). Configuration is local/uncommitted; no deployment or upload has occurred. The backend requires the validated application artifacts on persistent storage, not just a Git checkout.
 
 Latest integration: teammate main `2d96a15` is merged locally as `12a6345`, with vulnerability/weather/map improvements preserved alongside Galileo and SafeHaven integration. Current combined checks: 376 backend tests, 43 frontend tests, 74 registered checksums and a passing production build. The Linux/amd64 Render image builds and validates restored artifacts. Additional edits remain uncommitted/unpushed. See [integration and deployment verification](docs/INTEGRATION_DEPLOYMENT_REPORT.md) for actual Linux/container and HTTP results.

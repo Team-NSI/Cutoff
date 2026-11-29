@@ -1,7 +1,7 @@
 """Render entry point: seed configuration, validate artifacts, bind PORT.
 
-Bootstrap mode exposes health only, so the disk can be provisioned before
-turning on the existing application. No acquisition or revalidation is run.
+Bootstrap mode exposes health only. Normal startup optionally restores the
+approved bundle from a private link before offline provenance validation.
 """
 import os
 from pathlib import Path
@@ -42,6 +42,12 @@ def main():
             return JSONResponse(status_code=503,content={'detail':'Application artifacts have not been activated; bootstrap mode only'})
         uvicorn.run(bootstrap,host='0.0.0.0',port=port)
         return
+    artifact_url=os.environ.get('CUTOFF_ARTIFACT_URL','')
+    artifact_sha=os.environ.get('CUTOFF_ARTIFACT_SHA256','')
+    if artifact_url or artifact_sha:
+        from scripts.fetch_deployment_artifacts import fetch_and_restore
+        count=fetch_and_restore(artifact_url,artifact_sha,root)
+        print(f'Verified/restored {count} approved artifact files.',flush=True)
     # Fail before serving business APIs if the exact code/data generation is invalid.
     subprocess.run([sys.executable,'-m','scripts.validate_backend_artifacts'],check=True)
     os.execv(sys.executable,[sys.executable,'-m','uvicorn','backend.app.main:app',
