@@ -1,6 +1,26 @@
 # Final backend handover inventory
 
-Handover preparation on **28 November 2026** verified branch **backend** at `3a85dea0a18133e536a4144a9ea445adaadf46c6`, matching live `origin/backend`. The implementation is committed and pushed; the working tree was clean before this documentation update. Backend is 77 commits ahead of `origin/main`, with zero behind. Upstream tracking is now configured to `origin/backend`. No commit, push, merge, branch switch or history rewrite was performed during this preparation.
+## Phase 14 prepared source and artifacts
+
+Current development branch: `feature/final-galileo-integration`, based on main `1979a8b` after the teammate's frontend merge. Phase 14 changes are **uncommitted/unpushed** for user review. Do not confuse the committed pre-Phase-14 baseline described below with this new source snapshot. No Phase 14 final commit or publishing result exists.
+
+The original `3a85dea` archive below remains a historical backup; its durable checksum was manually verified by the user. The new Phase 14 bundle includes both FINPOS ZIPs, extracted Galileo navigation members, the geometry generation and six previews, all previous artifacts, updated registry and source attributions. The bundle requires the reviewed Phase 14 code snapshot; remote main currently lacks it. Do not bypass fingerprints or force-add data. FINPOS redistribution permission is not established; no upload is authorised/performed.
+
+- Verified durable archive: `/Users/samirbk/CutOff-Handover-Phase14/cutoff-phase14-artifacts-20261128.tar.gz`.
+- Verified temporary original: `/private/tmp/cutoff-phase14-handover-20261128/cutoff-phase14-artifacts-20261128.tar.gz`.
+- Size: **65,094,584 bytes (62.079 MiB)**; **506 payload files plus one embedded manifest**, **221,138,356 payload bytes**.
+- SHA-256: `7f51a56300088e638c985a75a5a5b12148327f393f76e3f3b1916e411bf38e6b`.
+- Sidecar: archive filename with `.sha256` appended. Both archive copies were hashed successfully by Codex; no manual verification workaround was needed for this location.
+- Test extraction: all payload hashes/sizes/nanosecond timestamps matched; copying the matching source snapshot into that temporary extraction and running the artifact validator verified **74 registered checksums and recomputed 242 Galileo epochs**.
+- Preservation: all **488** earlier data/result files retain hashes/mtimes; all **69** previous registry entries are substantively identical. Thirteen nested source-archive members passed credential/path scans. No flagged credentials, personal-location fields, disposable caches, environments, node_modules or Git history are included. The registered original Overpass response under `data/raw/roads/cache` remains required source evidence.
+
+The archive includes `docs/DATA_SOURCES.md` and `docs/GALILEO_OBSERVATIONS.md`; the other implementation/docs must come from the reviewed source snapshot. The previous archive is unchanged. The following extraction commands now target the Phase 14 archive; historical baseline details are retained separately below.
+
+Before review, verify `git diff --check`, the 74 registered checksums, 368 backend tests, frontend tests/build and full-stack HTTP results. See [FINAL_FULLSTACK_REPORT.md](FINAL_FULLSTACK_REPORT.md) for remaining scientific/browser limitations. Stop before staging, committing or pushing.
+
+## Historical baseline handover record (before Phase 14)
+
+Handover preparation on **28 November 2026** verified branch **backend** at `3a85dea0a18133e536a4144a9ea445adaadf46c6`, matching live `origin/backend`. The implementation was committed and pushed; the working tree was clean before that documentation update. Backend was 77 commits ahead of `origin/main`, with zero behind. Upstream tracking was configured to `origin/backend`. No commit, push, merge, branch switch or history rewrite was performed during that preparation.
 
 A checkout contains the backend implementation, but **does not contain all required application data**. Supply the separately packaged local artifacts below. Historical phase reports describe their original validation-time repository state and have not been rewritten. No archive was uploaded or transmitted.
 
@@ -38,7 +58,7 @@ Do **not** distribute `.env`, OAuth credentials/tokens, machine environments or 
 
 Dataset licences/attributions in manifest and DATA_SOURCES.md still apply; packaging does not grant new rights. Public-facility listings are not verified emergency destinations. A separate frontend and any basemap/CDN resources are outside this backend bundle and have not been rendered or verified offline here.
 
-## Prepared local artifact bundle
+## Historical pre-Phase-14 artifact bundle
 
 - Durable location: `/Users/samirbk/Documents/CutOff-Handover/cutoff-backend-artifacts-3a85dea.tar.gz`.
 - Temporary original retained: `/private/tmp/cutoff-handover-20261128/cutoff-backend-artifacts-3a85dea.tar.gz`.
@@ -57,15 +77,15 @@ The archive and checksum sidecar were copied to the durable Documents location a
 
 ## Teammate setup and extraction
 
-On the receiving machine, obtain the backend code (commands below are handover instructions, not actions performed during this preparation):
+Phase 14 source is currently uncommitted locally. Use this reviewed working tree for local review. Only **after separate user approval and publication** may a teammate obtain the integration source with the following commands; the remote feature branch does not yet exist:
 
 ```sh
-git clone --branch backend --single-branch https://github.com/Team-NSI/Cutoff.git Cutoff
+git clone --branch feature/final-galileo-integration --single-branch https://github.com/Team-NSI/Cutoff.git Cutoff
 cd Cutoff
 git rev-parse HEAD
 ```
 
-The artifact bundle was verified against `3a85dea0a18133e536a4144a9ea445adaadf46c6`. A later documentation-only handover commit may also be used; do not substitute changed model source bytes. For an existing checkout, preserve local work and deliberately obtain the backend branch rather than overwriting files.
+The Phase 14 artifact bundle was verified against the uncommitted integration source based on `1979a8b`. No final Phase 14 commit exists yet. After publication, record the reviewed commit explicitly; do not substitute changed model source bytes. For an existing checkout, preserve local work and deliberately obtain the reviewed integration source rather than overwriting files. The old `3a85dea` source is sufficient only for the historical archive, not the new Galileo generation.
 
 Use the existing `cutoff` environment. Only on a new machine without it, create it from the committed definition (dependency installation was not performed during handover preparation):
 
@@ -80,19 +100,19 @@ The validated environment used Python 3.12.16. `environment.yml` is not a fully 
 Place the supplied archive and sidecar together. In that directory, verify:
 
 ```sh
-shasum -a 256 -c cutoff-backend-artifacts-3a85dea.tar.gz.sha256
+shasum -a 256 -c cutoff-phase14-artifacts-20261128.tar.gz.sha256
 ```
 
 From the repository root, set the actual received archive path and run the following standard-library extractor in `cutoff`. It rejects unexpected members and conflicting existing bytes, verifies payload hashes, and restores exact nanosecond mtimes instead of relying on a tar extractor's fractional-timestamp handling:
 
 ```sh
-export CUTOFF_ARTIFACT_ARCHIVE=/absolute/path/to/cutoff-backend-artifacts-3a85dea.tar.gz
+export CUTOFF_ARTIFACT_ARCHIVE=/absolute/path/to/cutoff-phase14-artifacts-20261128.tar.gz
 python - <<'PY'
 import hashlib, json, os, shutil, tarfile
 from pathlib import Path
 
 archive = Path(os.environ['CUTOFF_ARTIFACT_ARCHIVE'])
-expected = 'fc10af0f8f8f8eb611a57346c9fb3711c063903b79fc3d42ad6c40323d067dbb'
+expected = '7f51a56300088e638c985a75a5a5b12148327f393f76e3f3b1916e411bf38e6b'
 assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected
 root = Path.cwd().resolve()
 assert (root / 'backend/app/main.py').is_file(), 'Run from repository root'
@@ -147,4 +167,4 @@ Live remote heads inspected during this preparation:
 
 The frontend has advanced from the earlier audited `5f3d599`; the earlier no-overlapping-paths finding must not be assumed for its new tip. Refresh the comparison during PR review. Recommend reviewing/merging backend into main first, then reviewing the frontend against updated main and testing the combined baseline: API base/CORS, returned simulation/impact/plan IDs, missing-artifact behavior, facility limitations, satellite image panels and unavailable emergency/Galileo capabilities. Browser rendering and full frontend offline operation remain unverified.
 
-Only this handover document is changed by handover preparation. The user explicitly approved committing it as `docs: reconcile handover inventory with committed backend state`, pushing backend, then merging backend into main with history preserved and publishing only after successful validation. Do not merge frontend-niroj as part of this backend handover. Preserve the existing separate commits and history.
+The earlier baseline documentation commit and backend-to-main merge completed before Phase 14. The frontend was subsequently merged by the teammate at main `1979a8b` (frontend tip `8c579fd` is an ancestor). Phase 14 does not repeat either merge. Current explicit instruction: keep all Phase 14 changes uncommitted and unpushed for review. Preserve the existing commits and branches.

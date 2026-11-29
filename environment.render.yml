@@ -1,0 +1,29 @@
+# Runtime/test subset of environment.yml. No notebook kernel in the service image.
+name: base
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - gdal
+  - shapely
+  - pyproj
+  - matplotlib
+  - scipy
+  - numpy
+  - rasterio
+  - pandas
+  - rasterstats
+  - networkx
+  - geopandas
+  - osmnx
+  - folium
+  - python-multipart
+  - requests
+  - pydantic-settings
+  - httpx
+  - pytest
+  - python-dotenv
+  - fastapi
+  - uvicorn
+  - pydantic

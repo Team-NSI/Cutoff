@@ -1,0 +1,39 @@
+# Galileo broadcast navigation observations and modelled geometry
+
+Local FINPOS sources supplied by the user; no new navigation downloads. Run `e515a8e4133ca9f352086f76` is retrospective engineering analysis, not a receiver position solution. Original ZIP bytes are preserved. All ten archive members are navigation files; neither archive contains receiver observations. ZIP CRC, member paths, bounded decompression, file type/version and fixed-width fields were checked. Only the Galileo members were extracted, into `data/raw/galileo/finpos/extracted/`.
+
+- `historical`: `data/raw/galileo/finpos/CutOff_Galileo_Hannes_2025.zip`, 192742 bytes, SHA-256 `f116cbc980e3fa1e4fe188a72b051e65465313bf85296917b9a3f1b2d02efbf4`. Galileo member `nav/eph_3610.25l`, 222467 bytes, SHA-256 `1b2cd4d435b5824302aef8ad789c14203d9a4876266bbe47de8d2054fb9e131e`. GST record clock coverage 2025-12-27T20:00:00 → 2025-12-27T22:50:00; satellites: E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E18, E19, E21, E23, E25, E26, E27, E29, E30, E31, E33, E34, E36.
+- `recent`: `data/raw/galileo/finpos/CutOff_Galileo_2026.zip`, 175133 bytes, SHA-256 `3153ee04604d9df18f7779a3645b2a254c7365ab8295a4ef541bfc05fed315b1`. Galileo member `nav/eph_3310.26l`, 210487 bytes, SHA-256 `13e7227ba7293cd3193299f9a56772a052fd2eda68c2316496f1ee5150f81976`. GST record clock coverage 2026-11-27T08:00:00 → 2026-11-27T10:50:00; satellites: E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E18, E19, E21, E23, E25, E26, E27, E28, E29, E30, E31, E32, E33, E34, E36.
+
+Both files are RINEX 3.05 Galileo navigation. Parsed counts are calculated, not hardcoded. Source bits are 517 throughout; health words include 0 and 65. Clock coefficients, toe/toc, IODnav, week, orbital corrections, SISA and signal-specific flags are retained/checked. Exact duplicate counts and status distributions are in the report. Zero message-transmission fields are not treated as reception timestamps. Retrieval time, station identity and dataset licence are unknown; user-supplied provenance is not cryptographic provider authentication.
+
+## Method and validation boundary
+
+[RINEX 3.05 A8](https://files.igs.org/pub/data/format/rinex305.pdf) specifies full GPS-aligned continuous weeks; transmitted GST week numbers must not be substituted. The implementation rejects inconsistent weeks rather than silently repairing them. UTC inputs for 2025/2026 use GPS/GST ≈ UTC + 18 s, based on the [USNO leap-second table](https://maia.usno.navy.mil/ser7/tai-utc.dat); sub-microsecond broadcast corrections are omitted. Unsupported years and naive timestamps are rejected.
+
+The orbital equations follow [Galileo OS SIS ICD 2.2, Table 68](https://www.gsc-europa.eu/sites/default/files/sites/all/files/Galileo_OS_SIS_ICD_in_force.pdf): corrected Keplerian orbit, harmonic corrections and Earth-fixed node rotation, using Galileo constants. Selection takes the latest non-future batch before health filtering, rejects conflicting duplicate batches, and requires E1 I/NAV health/data-valid status and known SISA. It does not fall back to an older healthy batch past a newer unhealthy one. The conservative forward age bound is 0–4 hours from toe and toc; [ESA Navipedia](https://gssc.esa.int/navipedia/index.php/GPS_and_Galileo_Satellite_Coordinates_Computation) cautions against propagation outside prescribed validity. Full absolute weeks handle week boundaries without wrapping an invalid old record into range.
+
+Observer: configured Pirkkala centre, 23.645° E / 61.465° N, WGS84 ellipsoidal height assumed 0 m. Satellite GTRF coordinates are approximated in WGS84, without an epoch-dependent frame transform. EPSG:4979→4978 and ENU rotation give azimuth, elevation and geometric range. The default elevation mask is 10°; the offline `analyse` function accepts a different mask and step, requiring a separately fingerprinted build to publish it. Default step is 60 s. Geometry uses unweighted ENU line-of-sight rows and a clock column; fewer than four satellites, deficient rank or design-matrix condition number above 1e6 produce null DOP. DOP is dimensionless.
+
+Tests cover analytic circular orbits, an independent scipy bracketed Kepler root, known ENU axes and tetrahedral DOP, malformed fields, week/time rejection, health, duplicate conflicts, unavailable epochs and API contracts. These are useful checks, **not independent validation of the complete orbit implementation**. No trusted independent full-ephemeris implementation, precise orbit file or published matched numerical example was available. Do not call the results operationally validated. The artifact validator also recomputes all 242 saved epochs from the ZIPs; this is reproducibility checking with the same orbit implementation.
+
+## Actual results
+
+| Dataset | Records | Unique IDs | Analysis UTC | Epochs | Visible min / mean / max | Mean PDOP | Mean HDOP |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| historical | 371 | 28 | 2025-12-27T20:00:00Z → 2025-12-27T23:00:00Z | 181 | 5 / 8.066298 / 9 | 2.592225 | 1.056537 |
+| recent | 351 | 30 | 2026-11-27T10:00:00Z → 2026-11-27T11:00:00Z | 61 | 7 / 7.868852 / 9 | 2.344871 | 1.192834 |
+
+Both intervals have zero unavailable epochs and zero unavailable geometry epochs; 100% have at least four eligible visible satellites. This does not establish received signals or a receiver fix. The historical interval includes the configured 22:00 UTC peak gust but is not a continuous 27–28 December service assessment. The recent requested 10:00–11:00 UTC interval is supported under the bounded ephemeris policy, including valid older batches beyond the last clock epoch. The two different time windows are descriptive examples, not a controlled comparison of navigation performance.
+
+Full min/max/mean DOP statistics, every epoch, eligible ECEF coordinates, angles, ranges, issue/health/source bits and age are in `data/processed/galileo/e515a8e4133ca9f352086f76/report.json`. Six previews are in `data/results/galileo/e515a8e4133ca9f352086f76/{historical,recent}/{skyplot,visibility,dop}.png`. Skyplots show the first geometry-supported epoch, with below-mask satellites grey; the frontend epoch table is separately selectable.
+
+## APIs and reuse
+
+Read-only `/api/v1/galileo/status`, `/datasets`, `/summary?dataset_id=historical|recent`, `/visibility`, `/geometry`, `/previews`, and `/previews/{dataset_id}/{name}` consume validated saved artifacts. Visibility supports bounded pagination; HTTP reads do not calculate new orbits, download sources or save observations. Missing/stale evidence returns unavailable/503; invalid selections return 422. Aggregate status separates navigation/computation/visibility/geometry from receiver capabilities. Existing `/safehaven/galileo/status` remains compatible and unknown for receiver participation.
+
+Reproduce offline: `conda run -n cutoff python -m scripts.build_galileo_observations`. An unchanged validated generation is reused. Verify: `conda run -n cutoff python -m scripts.validate_backend_artifacts`.
+
+[NLS FINPOS service description](https://www.maanmittauslaitos.fi/en/finpos/rinex) documents navigation downloads; [FINPOS terms](https://www.maanmittauslaitos.fi/en/finpos/kayttoehdot) apply. The supplied archives do not establish a redistribution licence. Keep provider credit, hashes and terms with the local bundle; confirm permission before external redistribution, rather than claiming CC BY by analogy with other NLS products.
+
+Unavailable: receiver observations, receiver-derived fixes, signal strength, measured accuracy, citizen positioning, OSNMA and actual EWSS reception. Signal-flight-time/Earth-rotation corrections, atmospheric/terrain/building effects and receiver errors are not modelled. Geometry is independent of exposure and road accessibility. Local processing alone does not establish GDPR compliance.

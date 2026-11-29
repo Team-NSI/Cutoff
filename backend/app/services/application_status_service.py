@@ -77,6 +77,10 @@ def application_status(settings):
  from backend.app.services.satellite_service import satellite_status
  satellite,satellite_error=collect(lambda:satellite_status(settings))
  add('satellite_observations',satellite.get('analysis_ready',False),satellite_error,operational='analysis_only',data=satellite.get('acquisitions_available',False),details={'run_id':satellite.get('run_id'),'exploratory_only':True},reasons=satellite.get('reasons',[]))
+ from backend.app.services.galileo_analysis_service import analysis_status
+ navigation,nav_error=collect(lambda:analysis_status(settings))
+ for name,key in [('galileo_navigation_data','navigation_data_available'),('galileo_computational_analysis','computational_analysis_available'),('galileo_modelled_visibility','modelled_visibility_available'),('galileo_modelled_geometry','modelled_geometry_available')]:
+  add(name,navigation.get(key,False),nav_error,operational='analysis_only',details={'run_id':navigation.get('run_id'),'receiver_observations':False,'independently_validated_orbits':False},reasons=navigation.get('reasons',[]))
  required=('datasets','preprocessing','network','exposure','simulation','population_impact','preparedness')
  return ApplicationStatus(capabilities=capabilities,baseline_backend_demo_ready=all(capabilities[k].demonstration_ready for k in required),limitations=[
   'Backend health is liveness only. Each capability separates software, data, demonstration and operational interpretation.',

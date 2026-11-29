@@ -34,3 +34,6 @@ router.include_router(application_status_router)
 
 from backend.app.api.routes.satellite import router as satellite_router
 router.include_router(satellite_router)
+
+from backend.app.api.routes.galileo import router as galileo_router
+router.include_router(galileo_router)

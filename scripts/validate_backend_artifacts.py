@@ -31,6 +31,9 @@ def close(actual,expected):
     if isinstance(expected,dict):
         assert set(actual)==set(expected)
         for key in expected:close(actual[key],expected[key])
+    elif isinstance(expected,list):
+        assert isinstance(actual,list) and len(actual)==len(expected)
+        for item,reference in zip(actual,expected):close(item,reference)
     elif expected is None:assert actual is None
     elif isinstance(expected,(float,int)):
         assert np.isclose(actual,expected,rtol=1e-10,atol=1e-10),(actual,expected)
@@ -47,10 +50,17 @@ def validate(settings=None):
             verified.append(entry.dataset_id)
     checksum_seconds=time.perf_counter()-started
     report=verified_report(settings);area=load_scenario(settings.project_root/'data/scenarios/hannes_2025.json').study_area
-    root=settings.project_root/ROOT;target=from_bounds(*area.geometry().bounds,200,200)
-    aoi=geometry_mask([mapping(area.geometry())],out_shape=(200,200),transform=target,invert=True)
-    linear=[];masks=[];source_records=[]
+    root=settings.project_root/ROOT;expected_target=from_bounds(*area.geometry().bounds,200,200)
     def artifact(name):return service.resolve_path(next(p for p in report['artifacts'] if p.endswith('/'+name)))
+    # Validate intended grid within 0.1 micrometre, then recompute on its exact
+    # serialized affine. PROJ can round the AOI bounds differently across OSes.
+    # The registered source/output checksums remain exact and unchanged.
+    with rasterio.open(artifact('before_aligned.tif')) as saved_grid:
+        assert saved_grid.crs.to_epsg()==3067 and saved_grid.shape==(200,200)
+        assert np.allclose(tuple(saved_grid.transform),tuple(expected_target),rtol=0,atol=1e-7)
+        target=saved_grid.transform
+    aoi=geometry_mask([mapping(area.geometry())],out_shape=(200,200),transform=target,invert=True)
+    linear=[];masks=[];source_records=[];linear_max_abs_error=0.0;linear_max_relative_error=0.0
     for label in ['before','after']:
         meta,source_validation=verify_cached(root,label,area);source_records.append({'role':label,'product_id':meta['catalog']['id'],'validation':source_validation})
         with rasterio.open(root/label/'scene.tif') as src:
@@ -66,9 +76,17 @@ def validate(settings=None):
         with rasterio.open(artifact(label+'_aligned.tif')) as src:
             assert src.crs.to_epsg()==3067 and src.transform==target and src.shape==(200,200)
             saved=src.read(masked=True).filled(np.nan)
-            assert np.array_equal(saved[:2],out,equal_nan=True)
+            # Linux/macOS GDAL/PROJ arithmetic can differ by Float32 rounding.
+            # Validity masks must be exact; power may differ by at most 2 eps
+            # relative (no absolute floor that could hide small positive power).
+            assert np.array_equal(np.isnan(saved[:2]),np.isnan(out))
+            assert np.allclose(saved[:2],out,rtol=2*np.finfo('float32').eps,atol=0,equal_nan=True)
+            linear_max_abs_error=max(linear_max_abs_error,float(np.nanmax(np.abs(saved[:2]-out))))
+            linear_max_relative_error=max(linear_max_relative_error,float(np.nanmax(np.abs((saved[:2]-out)/out))))
             assert np.array_equal(saved[2],mask.astype('float32'))
-        linear.append(out.astype('float64'));masks.append(mask)
+        # After independently validating the warp, use the exact serialized
+        # power to verify its derived dB/statistics, without accumulating drift.
+        linear.append(saved[:2].astype('float64'));masks.append(mask)
     overlap=masks[0]&masks[1];bdb=np.full((2,200,200),np.nan);adb=bdb.copy()
     for dst,values,mask in [(bdb,linear[0],masks[0]),(adb,linear[1],masks[1])]:dst[:,mask]=10*np.log10(values[:,mask])
     delta=adb-bdb;delta[:,~overlap]=np.nan
@@ -104,10 +122,30 @@ def validate(settings=None):
     return {'registered_local_files_verified':len(verified),'registered_entries':len(entries),'checksum_seconds':checksum_seconds,
         'satellite_run_id':report['run_id'],'satellite_numeric_recompute_verified':True,'coverage':coverage,
         'source_records':source_records,'statistics':report['statistics'],'roads':report['roads'],'previews_verified':previews,
+        'source_warp_validation':{'relative_tolerance':float(2*np.finfo('float32').eps),'absolute_tolerance':0,
+            'maximum_absolute_power_difference':linear_max_abs_error,'maximum_relative_power_difference':linear_max_relative_error,
+            'validity_masks_exact':True,'grid_coordinate_tolerance_metres':1e-7},
         'total_validation_seconds':time.perf_counter()-started,'network_requests':0,'registry_written':False}
 
 
 def main():
-    result=validate();print(json.dumps(result,indent=2,allow_nan=False))
+    result=validate()
+    settings=Settings(_env_file=None)
+    service=DatasetService(settings)
+    if service.get('galileo_analysis_report') is not None:
+        from backend.app.services.galileo_analysis_service import report as galileo_report
+        from backend.app.geospatial.galileo_navigation import archive_navigation,parse_rinex,analyse
+        from datetime import datetime
+        galileo=galileo_report(settings);epochs=0
+        for dataset in galileo['datasets']:
+            raw,_,_=archive_navigation(service.resolve_path(dataset['archive_path']))
+            records=parse_rinex(raw);saved=galileo['analyses'][dataset['dataset_id']]
+            assert len(records)==dataset['record_count']
+            recomputed=analyse(records,datetime.fromisoformat(saved['start_utc'].replace('Z','+00:00')),
+                datetime.fromisoformat(saved['end_utc'].replace('Z','+00:00')),saved['observer'],saved['elevation_mask_deg'],saved['step_seconds'])
+            close(saved,recomputed);epochs+=len(saved['epochs'])
+        result.update(galileo_run_id=galileo['run_id'],galileo_recomputed_epochs=epochs,
+                      galileo_independent_full_orbit_validation=False)
+    print(json.dumps(result,indent=2,allow_nan=False))
 
 if __name__=='__main__':main()

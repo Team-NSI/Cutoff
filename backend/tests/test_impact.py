@@ -203,7 +203,8 @@ def test_real_baseline_conservation_provenance_api_and_repeat():
     with TestClient(create_app(settings)) as client:
         assert client.get('/api/v1/impact/status').json()['impact_ready']
         response=client.post('/api/v1/impact',json=request.model_dump(mode='json'))
-        assert response.status_code==200 and response.json()==result and str(PROJECT_ROOT) not in response.text
+        # Match an absolute JSON path, not the relative provenance path backend/app/ on Docker.
+        assert response.status_code==200 and response.json()==result and f'"{PROJECT_ROOT}' not in response.text
         assert client.get('/api/v1/impact/'+identifier).json()==result
         assert client.get('/api/v1/impact/'+identifier+'/summary').json()==s
         assert len(client.get('/api/v1/impact/'+identifier+'/layers?limit=2').json()['features'])==2

@@ -8,6 +8,9 @@ import { previewUrl } from '../api/client';
 import type { GeographicPage } from '../geospatial/visualModes';
 import VulnerabilityOverview from './VulnerabilityOverview';
 import type { AreaNotice } from '../geospatial/areaNotices';
+import GalileoPanel from './GalileoPanel';
+import SafeHavenPanel from './SafeHavenPanel';
+import RadarFacts from './RadarFacts';
 
 const number = (value: number | null, digits = 1) => value === null ? 'Unavailable' : value.toLocaleString('en-GB', { maximumFractionDigits: digits });
 const scenarioNames: Record<ScenarioType, string> = { baseline: 'Baseline comparison', storm_rehearsal: 'Storm rehearsal', infrastructure_outage_exercise: 'Infrastructure outage exercise' };
@@ -56,8 +59,10 @@ export default function ScenarioOverview({ backend, municipality, onStudy, onRoa
         <div className="evidence-note"><Info size={15} /><p>Historical observations and calculated wind–vegetation exposure. The exposure index is not a failure probability, damage observation or forecast.</p></div>
         {evidence.exposure.limitations.map((l,i) => <p className="limitation" key={i}>{l}</p>)}
       </> : <p className="panel-description">Historical findings are currently unavailable for this study. No values have been estimated to fill the gap.</p>}
-      {evidence.radar && <details className="radar-evidence"><summary>{evidence.radar.label}</summary><p className="muted-note">Retrospective, exploratory radar comparison. Post-event observations are not pre-event predictions or proof of storm damage.</p>{!previewError && evidence.radar.previews.filter(p => /delta_vv\.png$/.test(p.url)).map(p => { const url = previewUrl(p.url); return url ? <img key={p.url} src={url} alt="Backend engineering plot of signed VV radar backscatter change, with source axes and legend" loading="lazy" onError={() => setPreviewError(true)} /> : null; })}{previewError && <p className="muted-note">The source preview is unavailable.</p>}{evidence.radar.limitations.map((l,i) => <p className="limitation" key={i}>{l}</p>)}<p className="attribution">Copernicus Sentinel-1 · source-specific licence and provenance in Datasets.</p></details>}
+      {evidence.radar && <details className="radar-evidence"><summary>{evidence.radar.label}</summary><RadarFacts runId={evidence.radar.run_id} /><p className="muted-note">Retrospective, exploratory radar comparison. Post-event observations are not pre-event predictions or proof of storm damage.</p>{!previewError && evidence.radar.previews.map(p => { const url = previewUrl(p.url); return url ? <img key={p.url} src={url} alt={`Backend Sentinel-1 engineering figure ${p.name ?? p.url.split("/").pop()}, with source axes and legend`} loading="lazy" onError={() => setPreviewError(true)} /> : null; })}{previewError && <p className="muted-note">The source preview is unavailable.</p>}{evidence.radar.limitations.map((l,i) => <p className="limitation" key={i}>{l}</p>)}<p className="attribution">Copernicus Sentinel-1 · source-specific licence and provenance in Datasets.</p></details>}
     </>}
+    {scenario && <GalileoPanel key={scenario.scenario_id} />}
+    {exercise.exercise && tab === 'rehearsal' && <SafeHavenPanel key={requestScope} simulationId={exercise.exercise.simulation_id} planId={exercise.advice?.plan.plan_id ?? null} />}
     {tab === 'latest' && <>
       <p className="panel-description">Latest available files reported by the connected data registry. Reference years and observation dates can differ. This is not live monitoring.{!scenario ? ' These entries describe backend coverage, not measurements for the current map location.' : ''}</p>
       {!datasets.length && <p className="muted-note">Dataset details are currently unavailable.</p>}

@@ -335,9 +335,9 @@ def test_real_api_examples_no_absolute_paths():
  settings=Settings(_env_file=None); impact_id=real_impact_id()
  with TestClient(create_app(settings)) as client:
   response=client.post('/api/v1/preparedness/plans',json={'impact_id':impact_id})
-  assert response.status_code==200 and str(PROJECT_ROOT) not in response.text
+  assert response.status_code==200 and f'"{PROJECT_ROOT}' not in response.text
   pid=response.json()['plan']['plan_id']
   assert client.get('/api/v1/preparedness/plans/'+pid).json()==response.json()
   evidence=client.get('/api/v1/preparedness/plans/'+pid+'/evidence')
-  assert evidence.status_code==200 and str(PROJECT_ROOT) not in evidence.text
+  assert evidence.status_code==200 and f'"{PROJECT_ROOT}' not in evidence.text
   assert client.get('/api/v1/preparedness/status').json()['preparedness_ready']

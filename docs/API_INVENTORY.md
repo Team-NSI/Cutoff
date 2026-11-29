@@ -750,6 +750,112 @@ Preview
 - Workflow dependencies: Validated local Sentinel-1 before/after pair and offline analysis generation.
 - Limitations: Exploratory observed radar change; no damage/closure attribution. GeoJSON longitude/latitude; PNG previews are labeled engineering images, not georeferenced map tiles. No HTTP acquisition/build.
 
+## Galileo modelled geometry
+
+Validated local FINPOS navigation files and precomputed geometry generation. Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
+### GET /api/v1/galileo/status
+
+Status
+
+- Required path parameters: none.
+- Required query parameters: none.
+- JSON body: **none**, optional / absent.
+- HTTP 200 response (application/json): **GalileoAnalysisStatus**.
+- Expected errors: none expected for ordinary valid service execution.
+- OpenAPI-declared statuses: 200.
+- Workflow dependencies: Validated local FINPOS navigation files and precomputed geometry generation.
+- Limitations: Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
+### GET /api/v1/galileo/datasets
+
+Datasets
+
+- Required path parameters: none.
+- Required query parameters: none.
+- JSON body: **none**, optional / absent.
+- HTTP 200 response (application/json): **untyped JSON object (current contract)**.
+- Expected errors: 422, 503.
+- OpenAPI-declared statuses: 200.
+- Workflow dependencies: Validated local FINPOS navigation files and precomputed geometry generation.
+- Limitations: Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
+### GET /api/v1/galileo/summary
+
+Summary
+
+- Required path parameters: none.
+- Required query parameters: none.
+- All parameters (actual defaults/constraints are retained in OpenAPI):
+  - `dataset_id` (query): `{"enum":["historical","recent"],"type":"string","default":"historical","title":"Dataset Id"}` optional.
+- JSON body: **none**, optional / absent.
+- HTTP 200 response (application/json): **untyped JSON object (current contract)**.
+- Expected errors: 422, 503.
+- OpenAPI-declared statuses: 200, 422.
+- Workflow dependencies: Validated local FINPOS navigation files and precomputed geometry generation.
+- Limitations: Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
+### GET /api/v1/galileo/visibility
+
+Visibility
+
+- Required path parameters: none.
+- Required query parameters: none.
+- All parameters (actual defaults/constraints are retained in OpenAPI):
+  - `dataset_id` (query): `{"enum":["historical","recent"],"type":"string","default":"historical","title":"Dataset Id"}` optional.
+  - `offset` (query): `{"type":"integer","minimum":0,"default":0,"title":"Offset"}` optional.
+  - `limit` (query): `{"type":"integer","maximum":1500,"minimum":1,"default":250,"title":"Limit"}` optional.
+- JSON body: **none**, optional / absent.
+- HTTP 200 response (application/json): **untyped JSON object (current contract)**.
+- Expected errors: 422, 503.
+- OpenAPI-declared statuses: 200, 422.
+- Workflow dependencies: Validated local FINPOS navigation files and precomputed geometry generation.
+- Limitations: Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
+### GET /api/v1/galileo/geometry
+
+Geometry
+
+- Required path parameters: none.
+- Required query parameters: none.
+- All parameters (actual defaults/constraints are retained in OpenAPI):
+  - `dataset_id` (query): `{"enum":["historical","recent"],"type":"string","default":"historical","title":"Dataset Id"}` optional.
+- JSON body: **none**, optional / absent.
+- HTTP 200 response (application/json): **untyped JSON object (current contract)**.
+- Expected errors: 422, 503.
+- OpenAPI-declared statuses: 200, 422.
+- Workflow dependencies: Validated local FINPOS navigation files and precomputed geometry generation.
+- Limitations: Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
+### GET /api/v1/galileo/previews
+
+Previews
+
+- Required path parameters: none.
+- Required query parameters: none.
+- JSON body: **none**, optional / absent.
+- HTTP 200 response (application/json): **untyped JSON object (current contract)**.
+- Expected errors: 422, 503.
+- OpenAPI-declared statuses: 200.
+- Workflow dependencies: Validated local FINPOS navigation files and precomputed geometry generation.
+- Limitations: Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
+### GET /api/v1/galileo/previews/{dataset_id}/{name}
+
+Preview
+
+- Required path parameters: `dataset_id`, `name`.
+- Required query parameters: none.
+- All parameters (actual defaults/constraints are retained in OpenAPI):
+  - `dataset_id` (path): `{"enum":["historical","recent"],"type":"string","title":"Dataset Id"}` required.
+  - `name` (path): `{"enum":["skyplot.png","visibility.png","dop.png"],"type":"string","title":"Name"}` required.
+- JSON body: **none**, optional / absent.
+- HTTP 200 response (image/png): **string (binary PNG)**.
+- Expected errors: 422, 503.
+- OpenAPI-declared statuses: 200, 422.
+- Workflow dependencies: Validated local FINPOS navigation files and precomputed geometry generation.
+- Limitations: Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.
+
 ## Error interpretation
 
 Validation errors are FastAPI `HTTPValidationError` (`detail` list); application errors generally use `{"detail":"..."}`. A missing optional capability may instead be an explicit HTTP-200 unavailable result. Unknown IDs: 404; malformed input: 422; evidence/review conflict: 409; missing/stale/corrupt prerequisites: 503. Unreachable simulation/SafeHaven route comparisons are ordinary model outcomes with null route/distance, while the standalone network route uses 409. Health remains liveness only.

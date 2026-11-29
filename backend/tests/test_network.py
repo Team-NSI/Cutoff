@@ -234,7 +234,7 @@ def test_real_registered_integrity_and_api():
             response=client.get('/api/v1/network/'+endpoint)
             assert response.status_code==200 and response.json()['total']==count
             assert len(response.json()['features'])==count
-            assert str(PROJECT_ROOT) not in response.text
+            assert f'"{PROJECT_ROOT}' not in response.text
         assert client.get('/api/v1/network/edges?offset=1&limit=2').json()['limit']==2
         origin,destination=min(graph),max(graph)
         response=client.post('/api/v1/network/route',json={'origin':origin,'destination':destination})

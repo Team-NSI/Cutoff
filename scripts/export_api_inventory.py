@@ -9,6 +9,7 @@ from backend.app.services.preprocessing_service import atomic_json
 
 def group(path):
  if path.endswith('/health') or path=='/health': return 'Health'
+ if '/galileo/' in path and '/safehaven/' not in path: return 'Galileo modelled geometry'
  if path.endswith('/status') and path.count('/')==3: return 'Application integration'
  if '/satellite/' in path: return 'Satellite observations'
  if '/safehaven/galileo/' in path: return 'Galileo capability'
@@ -23,6 +24,8 @@ def errors(path,method):
  # existing OpenAPI declares only a subset, which is reported separately below.
  if path.endswith('/health'): return []
  if path=='/health': return []
+ if '/galileo/' in path and '/safehaven/' not in path:
+  return [] if path.endswith('/status') else [422,503]
  if '/satellite/' in path:
   if path.endswith('/status'): return []
   return [422,503] if '/previews/' in path or path.endswith('/layers') else [503]
@@ -63,6 +66,7 @@ CONTEXT={
  'Preparedness':('Existing impact and matching simulation; local deterministic evidence','Generated draft is immutable; current review state is separate. Review is unauthenticated demo-only, never operational authority.'),
  'SafeHaven':('Approved validated public facilities; routes also need an existing saved simulation and node ID','Public facility is not a verified shelter. Existing-road mode permissions/physical access/safety unverified. No coordinate input/history.'),
  'Galileo capability':('No receiver inputs supported in this version','Unknown Galileo participation, unavailable OSNMA; capability reporting is not signal processing.'),
+ 'Galileo modelled geometry':('Validated local FINPOS navigation files and precomputed geometry generation','Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.'),
  'Warning exercise preview':('Matching existing preparedness plan and simulation','CAP-style local Exercise preview; not official, not transmitted/satellite-received, no affected-area invention.'),
 }
 
@@ -90,7 +94,7 @@ def export(spec,output_root):
    request_schema=(body or {}).get('content',{}).get('application/json',{}).get('schema',{})
    response_schema=response.get('content',{}).get('application/json',{}).get('schema',{})
    response_media='application/json'
-   if '/satellite/previews/' in path:
+   if '/satellite/previews/' in path or '/galileo/previews/' in path:
     response_schema=response.get('content',{}).get('image/png',{}).get('schema',{}); response_media='image/png'
    title=group(path); dependencies,limits=CONTEXT[title]
    record={'method':method.upper(),'path':path,'group':title,'purpose':operation.get('summary') or operation.get('description'),

@@ -1,5 +1,5 @@
 {
-  "operation_count": 49,
+  "operation_count": 56,
   "operations": [
     {
       "dependencies": "None; liveness only",
@@ -1623,6 +1623,265 @@
       "request_body_required": false,
       "request_body_schema": {},
       "required_path_parameters": [
+        "name"
+      ],
+      "required_query_parameters": [],
+      "response_media_type": "image/png",
+      "response_schema": {
+        "format": "binary",
+        "type": "string"
+      }
+    },
+    {
+      "dependencies": "Validated local FINPOS navigation files and precomputed geometry generation",
+      "expected_runtime_errors": [],
+      "group": "Galileo modelled geometry",
+      "limitations": "Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/galileo/status",
+      "purpose": "Status",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {
+        "$ref": "#/components/schemas/GalileoAnalysisStatus"
+      }
+    },
+    {
+      "dependencies": "Validated local FINPOS navigation files and precomputed geometry generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Galileo modelled geometry",
+      "limitations": "Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/galileo/datasets",
+      "purpose": "Datasets",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Validated local FINPOS navigation files and precomputed geometry generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Galileo modelled geometry",
+      "limitations": "Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "dataset_id",
+          "required": false,
+          "schema": {
+            "default": "historical",
+            "enum": [
+              "historical",
+              "recent"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/galileo/summary",
+      "purpose": "Summary",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Validated local FINPOS navigation files and precomputed geometry generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Galileo modelled geometry",
+      "limitations": "Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "dataset_id",
+          "required": false,
+          "schema": {
+            "default": "historical",
+            "enum": [
+              "historical",
+              "recent"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 250,
+            "maximum": 1500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "path": "/api/v1/galileo/visibility",
+      "purpose": "Visibility",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Validated local FINPOS navigation files and precomputed geometry generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Galileo modelled geometry",
+      "limitations": "Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "query",
+          "name": "dataset_id",
+          "required": false,
+          "schema": {
+            "default": "historical",
+            "enum": [
+              "historical",
+              "recent"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/galileo/geometry",
+      "purpose": "Geometry",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Validated local FINPOS navigation files and precomputed geometry generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Galileo modelled geometry",
+      "limitations": "Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200"
+      ],
+      "parameters": [],
+      "path": "/api/v1/galileo/previews",
+      "purpose": "Previews",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [],
+      "required_query_parameters": [],
+      "response_media_type": "application/json",
+      "response_schema": {}
+    },
+    {
+      "dependencies": "Validated local FINPOS navigation files and precomputed geometry generation",
+      "expected_runtime_errors": [
+        422,
+        503
+      ],
+      "group": "Galileo modelled geometry",
+      "limitations": "Modelled E1 visibility and dimensionless DOP; no receiver fix, measured accuracy, OSNMA or EWSS reception; no independent full-orbit validation.",
+      "method": "GET",
+      "openapi_declared_responses": [
+        "200",
+        "422"
+      ],
+      "parameters": [
+        {
+          "in": "path",
+          "name": "dataset_id",
+          "required": true,
+          "schema": {
+            "enum": [
+              "historical",
+              "recent"
+            ],
+            "title": "Dataset Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "schema": {
+            "enum": [
+              "skyplot.png",
+              "visibility.png",
+              "dop.png"
+            ],
+            "title": "Name",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/galileo/previews/{dataset_id}/{name}",
+      "purpose": "Preview",
+      "request_body_required": false,
+      "request_body_schema": {},
+      "required_path_parameters": [
+        "dataset_id",
         "name"
       ],
       "required_query_parameters": [],

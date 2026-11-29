@@ -1,19 +1,20 @@
 # CutOff Rehearse
 
+Deployment preparation: [Render backend and Vercel frontend](docs/DEPLOYMENT.md). Configuration is local/uncommitted; no deployment or upload has occurred. The backend requires the validated application artifacts on persistent storage, not just a Git checkout.
+
+Latest integration: teammate main `2d96a15` is merged locally as `12a6345`, with vulnerability/weather/map improvements preserved alongside Galileo and SafeHaven integration. Current combined checks: 376 backend tests, 43 frontend tests, 74 registered checksums and a passing production build. The Linux/amd64 Render image builds and validates restored artifacts. Additional edits remain uncommitted/unpushed. See [integration and deployment verification](docs/INTEGRATION_DEPLOYMENT_REPORT.md) for actual Linux/container and HTTP results.
+
 Backend foundation for a space-enabled crisis preparedness and infrastructure resilience platform for the 12th CASSINI Hackathon.
 
 ## Current status
-Final Phase 12 validation passed: **356 tests, 63 checksums, 104 actual offline loopback HTTP requests**. Start with the [demo runbook](docs/DEMO_RUNBOOK.md), [verified project facts](docs/FINAL_PROJECT_FACTS.md) and [final report](docs/PHASE12_REPORT.md). Backend baseline demo is ready; disruptive exercise, external emergency/Galileo/OSNMA/EWSS evidence and frontend rendering remain explicitly outstanding. Scope is frozen.
 
-Phase 13A now provides genuine Sentinel-1 Observed Radar Change for the approved 17→29 December pair: 356 passing tests, 63 verified registered files, two successful Process requests and an independent read-only satellite API. See [the actual Phase 13A report](docs/PHASE13A_REPORT.md) and [satellite frontend handover](docs/SENTINEL1_OBSERVATIONS.md). This is exploratory retrospective evidence; no damage/closure attribution or exposure-model change.
+Phase 14 is prepared on `feature/final-galileo-integration`, based on merged main `1979a8b`. **Changes remain uncommitted/unpushed for review.** The merged React/Vite/Cesium frontend uses the existing FastAPI models; FINPOS Galileo broadcast navigation metadata and exploratory satellite geometry are integrated. See [Phase 14 report](docs/PHASE14_REPORT.md), [full-stack validation](docs/FINAL_FULLSTACK_REPORT.md), [Galileo observations](docs/GALILEO_OBSERVATIONS.md), [demo runbook](docs/DEMO_RUNBOOK.md) and [handover inventory](docs/HANDOVER_INVENTORY.md).
 
-Earlier Phase 11 established baseline backend integration and frontend handover on `backend` with 327 passing tests, 44 verified local-file checksums and 30 actual loopback HTTP workflow checks; the Phase 13A counts above describe the current state. `GET /api/v1/status` separates software, data, demo and operational capabilities. Start with [FRONTEND_INTEGRATION.md](docs/FRONTEND_INTEGRATION.md), the [API inventory](docs/API_INVENTORY.md) and [Phase 11 report](docs/PHASE11_REPORT.md). Frontend port 5173 is supported by existing CORS defaults. Frontend rendering remains unverified.
+Actual checks: **368 backend tests, 74 registered checksums, 24 frontend tests, production build success, 59 backend HTTP requests, 6 frontend resources and 13 actual-response frontend-parser checks**. Native Chrome entry/workspace rendered; full browser workflow/console validation remains incomplete. Full-orbit independent numerical validation is not established. Historical Phase 12/13A reports preserve their original evidence.
 
-Public facilities remain unverified as emergency destinations; readiness/capacity are unknown. Galileo receiver evidence, independent OSNMA verification and actual EWSS delivery remain unavailable. Warning previews are local Exercise JSON. No approved disruptive real-data exercise exists; baseline API readiness does not establish operational readiness.
+Start backend from repository root: `conda run --no-capture-output -n cutoff python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`. In another terminal: `cd frontend && npm run dev -- --port 5173 --strictPort`. Frontend: `http://127.0.0.1:5173/`; Swagger: `http://127.0.0.1:8000/docs`; API: `http://127.0.0.1:8000/api/v1`. A Git checkout alone lacks required application artifacts; restore the reviewed bundle and validate first. No acquisition credentials are required for existing local evidence.
 
-No separate project description, detailed architecture document, or implementation roadmap was present. This README and AGENTS.md document the supplied scope; missing detailed requirements have not been invented.
-
-The targeted [Phase 10B audit](docs/PHASE10B_REPORT.md) preserves this baseline readiness and all APIs. No receiver evidence or suitable approved official destination dataset was supplied; no external capability was promoted. See the [receiver evidence handover](docs/GNSS_EVIDENCE_HANDOVER.md) for practical next inputs.
+Radar changes are not confirmed damage; hypothetical closures are not historical events; GHSL counts are estimates. Public facilities are not verified emergency shelters. Predicted Galileo geometry is not measured reception/accuracy or receiver positioning; OSNMA and actual EWSS remain unavailable. Warning previews are local Exercise JSON. No approved disruptive real-data exercise exists. No external LLM is used and local processing does not certify GDPR compliance.
 
 ## Existing environment
 Use the existing `cutoff` Conda environment with Python 3.12:
