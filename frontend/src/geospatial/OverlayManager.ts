@@ -129,13 +129,13 @@ export class OverlayManager {
         if (entity.point) entity.point.color = new ConstantProperty(color);
         if (entity.billboard) entity.billboard.color = new ConstantProperty(Color.WHITE.withAlpha(opacity));
         if (entity.billboard) entity.billboard.scale = new ConstantProperty(focused ? 1.22 : 1);
-        if (kind === 'power' && entity.billboard) entity.label = focused ? new LabelGraphics({ text: (powerFault ? 'POWER INTERRUPTION\n' : '') + String(p.name ?? p.source_element ?? p.power), font: '12px sans-serif', fillColor: Color.fromCssColorString('#f0dfb0'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#10191f'), outlineWidth: 3, showBackground: true, backgroundColor: Color.fromCssColorString('#10191fed'), backgroundPadding: new Cartesian2(8, 5), pixelOffset: new Cartesian2(0, -55), heightReference: HeightReference.CLAMP_TO_GROUND }) : undefined;
+        if (kind === 'power' && entity.billboard) entity.label = focused ? new LabelGraphics({ text: (powerFault ? '✕ OUT OF SERVICE\n' : '') + String(p.name ?? p.source_element ?? p.power), font: '12px sans-serif', fillColor: Color.fromCssColorString('#f0dfb0'), style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#10191f'), outlineWidth: 3, showBackground: true, backgroundColor: Color.fromCssColorString('#10191fed'), backgroundPadding: new Cartesian2(8, 5), pixelOffset: new Cartesian2(0, -55), heightReference: HeightReference.CLAMP_TO_GROUND }) : undefined;
         if (hypothetical && entity.billboard) {
           const road = String(p.name ?? p.physical_segment_id ?? p.edge_id ?? 'Road reference');
           const reason = typeof p.hypothetical_reason === 'string' ? p.hypothetical_reason.trim().slice(0, 95) : '';
           entity.label = new LabelGraphics({
             show: !this.focus || this.focus.kind !== 'roads' || focused,
-            text: focused ? road + '\nASSUMED CLOSED' + (reason ? '\n' + reason : '') : road + '\nASSUMED CLOSED',
+            text: focused ? road + '\n✕ OUT OF SERVICE' + (reason ? '\n' + reason : '') : road + '\n✕ OUT OF SERVICE',
             font: '11px sans-serif', fillColor: Color.fromCssColorString('#f5d5b5').withAlpha(opacity),
             style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#0b151d'), outlineWidth: 2,
             showBackground: true, backgroundColor: Color.fromCssColorString('#10191ff0').withAlpha(opacity * .95),

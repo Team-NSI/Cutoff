@@ -53,7 +53,7 @@ test('exposure markers use source road vertices and hypothetical obstructions dr
     assert.equal(road.polyline.zIndex?.getValue(JulianDate.now()), 30);
     assert.ok(road.billboard, 'only explicitly unavailable exercise roads get a barrier');
     assert.match(String(road.billboard.image?.getValue(JulianDate.now())), /road-barrier/);
-    assert.match(road.label?.text?.getValue(JulianDate.now()) ?? '', /ASSUMED CLOSED/);
+    assert.match(road.label?.text?.getValue(JulianDate.now()) ?? '', /OUT OF SERVICE/);
     const casing = sources[1].entities.values.find(entity => entity.properties?.getValue(JulianDate.now()).rendering_role === 'restriction_casing');
     assert.ok(casing?.polyline);
     assert.equal(casing.polyline.zIndex?.getValue(JulianDate.now()), 29);
