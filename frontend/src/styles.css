@@ -1432,3 +1432,119 @@ button,a{
 .area-menu-dropdown{background:#10191ff5;backdrop-filter:blur(18px);text-align:left}.area-menu-dropdown h4,.area-menu-dropdown p{text-align:left}.geo-nav .area-menu-dropdown .text-button{padding:0;text-align:left;justify-content:flex-start}.geo-nav .area-menu-dropdown .area-menu-details{padding-top:14px}
 
 .crisis-response h3{font-size:24px;font-weight:400;margin:12px 0}.response-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.response-counters span{font-size:9px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:9px}.response-counters strong{display:block;font-size:23px;font-weight:400;color:var(--accent)}.response-incident{border:1px solid #d99daf38;border-left:2px solid #d99daf;background:#d99daf06;padding:14px;margin:14px 0}.response-incident-header{display:flex;align-items:center;gap:7px;color:#f0b9c6;font-size:9px;letter-spacing:.7px}.response-incident-header small{margin-left:auto;font-size:9px;color:var(--muted);letter-spacing:0}.response-incident h4{font-size:15px;font-weight:400;margin:12px 0}.response-incident>p,.response-action-prompt{font-size:11px;line-height:1.7;color:var(--muted)}.response-incident .text-button{display:flex;align-items:center;gap:6px;font-size:11px}.response-log{list-style:none;padding:0;font-size:10px;color:var(--muted)}.response-log li{border-left:1px solid var(--line);padding:4px 0 12px 12px;line-height:1.6}.response-log time{display:block;color:var(--accent);font-size:9px}.response-message{border:1px solid var(--line);padding:14px;font-size:11px;line-height:1.7;overflow-wrap:anywhere}.response-review .text-button{font-size:11px}.crisis-response details{font-size:12px;margin:14px 0}.analysis-tabs{flex-wrap:wrap}
+
+/* Phone workspace: keep the existing map and panels usable as separate touch areas. */
+@media (max-width:900px) {
+  .phase-workspace,.phase-flight {
+    --mobile-header:112px;
+    --mobile-sheet:min(40dvh,420px);
+    --mobile-bottom:calc(48px + env(safe-area-inset-bottom,0px));
+    min-height:0;
+  }
+  .phase-workspace .topbar,.phase-flight .topbar {
+    height:calc(var(--mobile-header) + env(safe-area-inset-top,0px));
+    padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 44px;
+    grid-template-rows:48px 44px;
+    gap:6px 10px;
+  }
+  .phase-workspace .brand,.phase-flight .brand {font-size:18px;gap:10px;min-width:0}
+  .phase-workspace .brand-light,.phase-flight .brand-light {display:inline}
+  .phase-workspace .brand-logo,.phase-flight .brand-logo {width:64px;height:36px}
+  .phase-workspace .brand small,.phase-flight .brand small {font-size:9px;margin-top:5px}
+  .phase-workspace .header-actions,.phase-flight .header-actions {grid-column:2;grid-row:1}
+  .phase-workspace .header-actions .icon-button,.phase-flight .header-actions .icon-button {width:44px;height:44px}
+  .phase-workspace .geo-nav,.phase-flight .geo-nav {
+    grid-column:1/-1;grid-row:2;display:grid;
+    grid-template-columns:minmax(0,1fr) 44px 44px;gap:8px;width:100%;
+  }
+  .geo-nav>button:not(.storm-film-trigger),.geo-nav>svg {display:none}
+  .geo-nav .location-selector .region-button {max-width:none;width:100%;height:44px;padding:0 12px;margin:0;border:1px solid var(--line);gap:8px;font-size:14px}
+  .geo-nav .location-selector .region-button span {flex:1;text-align:left}
+  .geo-nav .vulnerable-areas-menu>.vulnerability-trigger,.geo-nav>.storm-film-trigger {width:44px;height:44px;padding:10px;justify-content:center}
+  .geo-nav .storm-film-trigger span,.geo-nav .vulnerability-trigger>span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .vulnerable-areas-menu .area-menu-chevron {display:none}
+  .vulnerable-areas-menu .area-notice-count {position:absolute;top:-3px;right:-3px}
+  .location-menu,.area-menu-dropdown {
+    position:fixed;top:calc(var(--mobile-header) + env(safe-area-inset-top,0px) + 8px);
+    left:8px;right:8px;width:auto;max-width:none;
+    max-height:calc(100dvh - var(--mobile-header) - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    overflow:auto;overscroll-behavior:contain;padding:16px;background:#10171b;
+  }
+  .location-results {max-height:min(44dvh,360px);overscroll-behavior:contain}
+  .location-search input {font-size:16px;min-height:44px}
+  .geo-nav .location-option {min-height:48px;padding:12px;font-size:14px}
+  .geo-nav .location-option small {font-size:12px}
+  .workspace-ui {top:calc(var(--mobile-header) + env(safe-area-inset-top,0px))}
+  .workspace-title {left:12px;right:12px;top:12px}
+  .workspace-title .eyebrow {font-size:9px;letter-spacing:1px}
+  .workspace-title h1 {font-size:18px;line-height:1.25;letter-spacing:-.4px;margin:7px 0}
+  .workspace-title h1 br {display:none}
+  .workspace-title p {max-width:none;font-size:12px;line-height:1.45}
+  .panel-toggles {left:12px;right:12px;top:104px;gap:8px}
+  .panel-toggles button {min-height:44px;font-size:12px;justify-content:center}
+  .panel-toggles button:last-child {flex:1}
+  .without-timeline>.info-panel,.without-timeline>.layer-panel {
+    top:auto;bottom:var(--mobile-bottom);left:8px;right:8px;width:auto;
+    height:var(--mobile-sheet);max-height:calc(100% - 162px - var(--mobile-bottom));
+    padding:0 16px 18px;overflow:auto;overscroll-behavior:contain;
+    scroll-padding-top:64px;background:#10171bf5;border-radius:12px 12px 0 0;z-index:2;
+  }
+  .workspace-ui>.panel>.panel-heading {
+    position:sticky;top:0;z-index:3;margin:0 -16px 16px;padding:10px 12px 10px 16px;
+    min-height:58px;background:#10171b;border-bottom:1px solid var(--line);
+  }
+  .workspace-ui .panel-heading h2 {font-size:15px}
+  .workspace-ui .panel-heading .icon-button,.location-menu .icon-button,.area-menu-dropdown .icon-button {width:44px;height:44px;flex-shrink:0}
+  .info-panel .context-kicker {margin-top:14px;font-size:11px}
+  .info-panel h3 {font-size:25px}
+  .analysis-tabs {gap:6px}
+  .analysis-tabs button {min-height:44px;font-size:12px;flex:1 1 85px}
+  .analysis-field,.analysis-ack {font-size:13px}
+  .analysis-field select,.analysis-field textarea {font-size:16px;min-height:44px}
+  .analysis-field select[multiple] {font-size:14px}
+  .analysis-ack {padding:8px 0;align-items:flex-start;gap:10px}
+  .analysis-ack input {width:20px;height:20px}
+  .info-panel .text-button,.info-panel .area-link,.area-menu-dropdown .text-button {min-height:44px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+  .info-panel .muted-note,.info-panel .response-action-prompt,.response-incident>p {font-size:13px}
+  .response-incident-header {flex-wrap:wrap;line-height:1.5}
+  .response-incident h4 {overflow-wrap:anywhere}
+  .rehearsal-playback .primary {min-height:44px}
+  .rehearsal-playback .icon-button {width:44px;height:44px}
+  .visual-mode-grid button {min-height:44px;font-size:13px}
+  .overlay-opacity input,.rehearsal-preview input[type=range] {height:32px}
+  .without-timeline>.map-controls {
+    right:12px;bottom:var(--mobile-bottom);padding:2px;flex-direction:row;z-index:1;
+  }
+  .without-timeline.has-open-panel>.map-controls {bottom:calc(var(--mobile-bottom) + var(--mobile-sheet) + 8px)}
+  .map-controls button,.map-controls button:first-child {width:44px;height:44px;align-items:center;padding:0}
+  .map-controls small {display:none}
+  .map-controls>span {width:1px;height:auto;margin:5px 2px}
+  .map-footer {left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));gap:8px}
+  .map-footer>span:first-child {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+  .map-footer button {min-height:32px;white-space:nowrap}
+  .toast {bottom:calc(var(--mobile-bottom) + 8px);max-height:40dvh;overflow:auto;z-index:10}
+  .guide {width:calc(100vw - 24px);max-height:calc(100dvh - 32px);overflow:auto}
+}
+@media (max-width:760px) and (max-height:700px) and (orientation:portrait) {
+  .phase-workspace,.phase-flight {--mobile-sheet:32dvh}
+}
+/* Short landscape screens retain a map beside the same scrollable panel. */
+@media (max-width:900px) and (max-height:500px) and (orientation:landscape) {
+  .phase-workspace,.phase-flight {--mobile-header:60px;min-height:0}
+  .phase-workspace .topbar,.phase-flight .topbar {height:60px;display:flex;padding:4px 12px;gap:10px}
+  .phase-workspace .geo-nav,.phase-flight .geo-nav {display:flex;width:auto;flex:1;justify-content:flex-end;gap:8px}
+  .phase-workspace .brand-light,.phase-flight .brand-light {display:inline}
+  .geo-nav .location-selector .region-button {width:160px;max-width:160px}
+  .workspace-ui {top:60px}
+  .workspace-title {left:12px;top:12px;right:55%}
+  .workspace-title h1 {font-size:17px;margin:7px 0}
+  .workspace-title p {font-size:11px}
+  .panel-toggles {top:118px;left:12px;right:55%}
+  .panel-toggles button {padding:8px;font-size:11px}
+  .without-timeline>.info-panel,.without-timeline>.layer-panel {top:8px;bottom:44px;left:auto;right:8px;width:49%;height:auto;max-height:none}
+  .without-timeline>.map-controls,.without-timeline.has-open-panel>.map-controls {left:12px;right:auto;bottom:44px;flex-direction:row}
+  .location-menu,.area-menu-dropdown {top:64px;max-height:calc(100dvh - 76px);left:auto;right:8px;width:min(360px,calc(100vw - 16px))}
+  .location-results {max-height:30dvh}
+}

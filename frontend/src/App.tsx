@@ -52,7 +52,7 @@ export default function App() {
   const [terrain, setTerrain] = useState(false);
   const [terrainReady, setTerrainReady] = useState(false);
   const [terrainError, setTerrainError] = useState(false);
-  const [layersOpen, setLayersOpen] = useState(true);
+  const [layersOpen, setLayersOpen] = useState(() => !matchMedia('(max-width:899px)').matches);
   const [infoOpen, setInfoOpen] = useState(true);
   const [perspective, setPerspective] = useState<InformationPerspective>('historical');
   const [help, setHelp] = useState(false);
@@ -259,11 +259,11 @@ export default function App() {
 
     {phase === 'intro' && <footer className="intro-footer"><span>TEAM NSI <span className="divider">/</span> Niroj | Samir | Irina</span><span className="orbit-hint"><span className="orbit-line" /> ONE PLANET. A SHARED RESPONSIBILITY.</span><span className="drag-hint">DRAG TO EXPLORE <Compass size={15} /></span></footer>}
 
-    {workspace && <div className="workspace-ui without-timeline">
-      <div className="workspace-title"><span className="eyebrow">FINLAND / {previewCity ? 'REHEARSAL PREVIEW' : 'ENVIRONMENTAL EVIDENCE'}</span><h1>A rehearsal starts<br />with understanding.</h1><p>{previewCity ? `${previewCity.name} test · real roads, simulated conditions` : backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
-      <div className="panel-toggles"><button className={layersOpen ? 'selected' : ''} onClick={() => { setLayersOpen(!layersOpen); if (innerWidth < 900) setInfoOpen(false); }}><Layers3 size={16} /> Layers</button><button className={infoOpen ? 'selected' : ''} onClick={() => { setInfoOpen(!infoOpen); if (innerWidth < 900) setLayersOpen(false); }}><Info size={16} /> Detailed information</button></div>
+    {workspace && <div className={`workspace-ui without-timeline${layersOpen || infoOpen ? ' has-open-panel' : ''}`}>
+      <div className="workspace-title"><span className="eyebrow">FINLAND / {previewCity ? 'REHEARSAL PREVIEW' : 'ENVIRONMENTAL EVIDENCE'}</span><h1>A rehearsal starts<br /> with understanding.</h1><p>{previewCity ? `${previewCity.name} test · real roads, simulated conditions` : backend.scenario ? `${backend.scenario.name} · historical evidence and explicit exercises` : municipality ? `${municipality.name} · geographic overview` : 'Choose a municipality to explore available evidence'}</p></div>
+      <div className="panel-toggles"><button aria-expanded={layersOpen} aria-controls="map-layers-panel" className={layersOpen ? 'selected' : ''} onClick={() => { setLayersOpen(!layersOpen); if (innerWidth < 900) setInfoOpen(false); }}><Layers3 size={16} /> Layers</button><button aria-expanded={infoOpen} aria-controls="information-panel" className={infoOpen ? 'selected' : ''} onClick={() => { setInfoOpen(!infoOpen); if (innerWidth < 900) setLayersOpen(false); }}><Info size={16} /> Detailed information</button></div>
 
-      {layersOpen && <aside className="layer-panel panel" aria-label="Map layers">
+      {layersOpen && <aside id="map-layers-panel" className="layer-panel panel" aria-label="Map layers">
         <div className="panel-heading"><h2>Layers</h2><button className="icon-button" onClick={() => setLayersOpen(false)} aria-label="Collapse layers"><ChevronLeft size={16} /></button></div>
         <VisualLayerControls mode={mode} onMode={changeMode} terrainAvailable={!terrainError} overlays={overlays} onOverlay={changeOverlay} availability={overlayAvailability} weather={weatherEvidence} />
         {mode === 'weather' && <WeatherGlobeControls weather={weatherGlobe} />}
