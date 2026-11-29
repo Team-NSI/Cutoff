@@ -7,6 +7,7 @@ import { areaNotices, type AreaNotice } from '../geospatial/areaNotices';
 import AreaNotifications from '../components/AreaNotifications';
 import { realPowerContext } from './powerContext';
 import type { InformationPerspective } from '../components/ScenarioOverview';
+import CrisisResponse from '../components/CrisisResponse';
 
 const files = import.meta.glob('./fixtures/*-map-source.json', { import: 'default' });
 const powerFiles = import.meta.glob('./fixtures/*-power-context.json', { import: 'default' });
@@ -21,6 +22,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
   const [powerFailure, setPowerFailure] = useState(true);
   const [ids, setIds] = useState<string[]>([]), [emphasis, setEmphasis] = useState(false), [atmosphere, setAtmosphere] = useState(true);
   const [progress, setProgress] = useState(0), [playing, setPlaying] = useState(false);
+  const [runSequence, setRunSequence] = useState(0);
   const stage = progress < .15 ? 0 : progress < .45 ? 1 : progress < .8 ? 2 : 3;
   useEffect(() => {
     let disposed = false;
@@ -51,21 +53,23 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
   const exercisePower = useMemo<GeographicPage | null>(() => power ? { ...power, features: power.features.map((feature, index) => ({ ...feature, properties: { ...feature.properties, exercise_power_unavailable: powerFailure && stage >= 2 && index === 0 } })) } : null, [power, powerFailure, stage >= 2]);
   const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, power: exercisePower, atmosphere, paused: false } : null, [source, layers, municipality.id, emphasis, exercisePower, atmosphere]);
   useEffect(() => { if (scene) onScene(scene); }, [scene, onScene]);
+  const openResponse = () => { setPlaying(false); setProgress(value => Math.max(.45, value)); onPerspective('response'); };
   const notices = useMemo(() => areaNotices(scene?.exposure ?? null, scene?.roads ?? null, true, scene?.power ?? null), [scene]);
   return <section className="rehearsal-preview" aria-label="Municipality rehearsal preview">
     <div className="context-kicker">REHEARSAL PREVIEW / SIMULATED CONDITIONS</div><h3>{municipality.name} test</h3>
-    <div className="analysis-tabs"><button aria-pressed={perspective !== 'vulnerability'} onClick={() => onPerspective('rehearsal')}>Rehearsal</button><button aria-pressed={perspective === 'vulnerability'} onClick={() => onPerspective('vulnerability')}>Vulnerable areas</button></div>
+    <div className="analysis-tabs"><button aria-pressed={perspective === 'rehearsal'} onClick={() => onPerspective('rehearsal')}>Rehearsal</button><button aria-pressed={perspective === 'vulnerability'} onClick={() => onPerspective('vulnerability')}>Vulnerable areas</button><button aria-pressed={perspective === 'response'} onClick={openResponse}>Crisis response</button></div>
     <p className="panel-description">A staged exercise on real road geometry. Restrictions, atmosphere and highlighted areas are assumptions, separate from historical backend findings.</p>
-    {perspective === 'vulnerability' ? <AreaNotifications notices={notices} onFocus={onFocus} /> : <>
+    <div hidden={perspective !== 'response'}><CrisisResponse key={`${municipality.id}:${ids.join(',')}:${powerFailure}:${runSequence}`} notices={notices} onFocus={onFocus} /></div>
+    {perspective === 'vulnerability' ? <><AreaNotifications notices={notices} onFocus={onFocus} />{!notices.length && <button className="area-link" onClick={() => { setPlaying(false); setProgress(.45); }}>Show exercise disruptions →</button>}<button className="area-link" onClick={openResponse}>Coordinate crisis response →</button></> : perspective !== 'response' && <>
       <ol className="rehearsal-stages" aria-label="Rehearsal sequence">{stages.map((name, index) => <li key={name} aria-current={index === stage ? 'step' : undefined} className={index <= stage ? 'reached' : ''}><span>{index + 1}</span>{name}</li>)}</ol>
       <label className="analysis-field">Rehearsal sequence · {Math.round(progress * 100)}%<input aria-label="Rehearsal sequence" type="range" min="0" max="100" value={Math.round(progress * 100)} onChange={event => { setPlaying(false); setProgress(Number(event.target.value) / 100); }} /></label>
-      <div className="rehearsal-playback"><button className="primary" disabled={!source || !!error} onClick={() => { if (progress === 1) setProgress(0); setPlaying(!playing); }}>{playing ? <Pause size={14} /> : <Play size={14} />}{playing ? 'Pause rehearsal' : progress === 1 ? 'Replay rehearsal' : 'Play rehearsal'}</button><button className="icon-button" aria-label="Reset rehearsal preview" onClick={() => { setPlaying(false); setProgress(0); }}><RotateCcw size={15} /></button></div>
+      <div className="rehearsal-playback"><button className="primary" disabled={!source || !!error} onClick={() => { if (progress === 1) { setProgress(0); setRunSequence(value => value + 1); } setPlaying(!playing); }}>{playing ? <Pause size={14} /> : <Play size={14} />}{playing ? 'Pause rehearsal' : progress === 1 ? 'Replay rehearsal' : 'Play rehearsal'}</button><button className="icon-button" aria-label="Reset rehearsal preview" onClick={() => { setPlaying(false); setProgress(0); setRunSequence(value => value + 1); }}><RotateCcw size={15} /></button></div>
       <p className="muted-note" role="status">{stage < 2 ? `${stages[stage]} · source roads remain available in this exercise.` : `${stages[stage]} · ${scene?.roads.features.filter(feature => feature.properties.hypothetical_change_applied === true).length ?? 0} source road ways assumed unavailable.`}</p>
       <label className="analysis-field">Road restrictions to rehearse<select multiple size={4} value={ids} onChange={event => { setPlaying(false); setIds(Array.from(event.target.selectedOptions, option => option.value)); }}>{source?.features.map(feature => <option key={String(feature.id)} value={String(feature.properties.physical_segment_id)}>{String(feature.properties.name)}</option>)}</select></label>
       <label className="analysis-ack"><input type="checkbox" checked={emphasis} onChange={event => setEmphasis(event.target.checked)} />Show scenario emphasis</label>
       <label className="analysis-ack"><input type="checkbox" checked={atmosphere} onChange={event => setAtmosphere(event.target.checked)} />Include assumed snow and gust atmosphere</label>
       <p className="muted-note">The atmosphere layer stays animated while enabled. Playback controls the road-disruption sequence; snow and gusts are exercise assumptions.</p>
-      {stage === 3 && <div className="evidence-note"><p>This preview illustrates the selected restrictions. It does not calculate power outages, road-network accessibility or affected population. Those results require the corresponding backend study and validated inputs.</p></div>}
+      {stage >= 2 && <button className="area-link" onClick={openResponse}>Continue to crisis response →</button>}
       <button className="area-link" disabled={!source} onClick={() => { if (source) onFrame(roadSampleBounds(source)); }}>Focus exercise roads →</button>
       <div className="section-label section-divider">POWER INFRASTRUCTURE CONTEXT</div>
       {!!power?.features.length && <label className="analysis-ack"><input type="checkbox" checked={powerFailure} onChange={event => setPowerFailure(event.target.checked)} />Include a power interruption at {String(power.features[0].properties.name ?? power.features[0].properties.source_element)}</label>}
