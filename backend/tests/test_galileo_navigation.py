@@ -102,6 +102,17 @@ def test_missing_epochs_are_explicit_and_analysis_deterministic():
     assert analyse([record()],start,start,observer)==analyse([record()],start,start,observer)
 
 
+def test_epoch_list_recomputation_uses_strict_numeric_tolerance():
+    from scripts.validate_backend_artifacts import close
+    # Synthetic nested epoch fixture: platform rounding is accepted, changed
+    # satellites, missing epochs and meaningful angular drift are rejected.
+    expected={'epochs':[{'satellite_id':'E01','azimuth_deg':123.0}]}
+    close({'epochs':[{'satellite_id':'E01','azimuth_deg':123.0+1e-12}]},expected)
+    for actual in [{'epochs':[]},{'epochs':[{'satellite_id':'E02','azimuth_deg':123.0}]},
+                   {'epochs':[{'satellite_id':'E01','azimuth_deg':123.01}]}]:
+        with pytest.raises(AssertionError):close(actual,expected)
+
+
 def test_missing_galileo_api_is_unavailable_without_download(tmp_path):
     (tmp_path/'data').mkdir();(tmp_path/'data/manifest.json').write_text('{"datasets":[]}')
     client=TestClient(create_app(Settings(_env_file=None,project_root=tmp_path)))

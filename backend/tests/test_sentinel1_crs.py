@@ -8,6 +8,7 @@ from shapely.geometry import shape,box
 from backend.app.geospatial.study_area import load_scenario
 from backend.app.services.sentinel1_acquisition import APPROVED
 from backend.app.services.sentinel1_crs_acquisition import corrected_request,acquire_utm_pair,ROOT
+from backend.app.services.sentinel1_crs_acquisition import cached_request_matches
 from backend.app.config import Settings
 from scripts.check_sentinel1_catalog import ProviderError
 
@@ -44,3 +45,23 @@ def test_incomplete_utm_attempt_prevents_network_and_after(tmp_path):
     with pytest.raises(ProviderError,match='no retry'):
         acquire_utm_pair(settings,None)
     assert not (tmp_path/ROOT/'after/attempt.json').exists()
+
+
+def test_cached_request_allows_only_tiny_projected_coordinate_rounding():
+    expected=corrected_request('before',load_scenario().study_area)
+    actual=deepcopy(expected)
+    actual['input']['bounds']['bbox'][0]+=1e-9
+    actual['input']['bounds']['geometry']['coordinates'][0][0][0]+=1e-9
+    original=deepcopy(actual)
+    assert cached_request_matches(actual,expected)
+    assert actual==original
+    actual['input']['bounds']['bbox'][0]+=.001
+    assert not cached_request_matches(actual,expected)
+    actual=deepcopy(expected);actual['output']['width']=201
+    assert not cached_request_matches(actual,expected)
+    actual=deepcopy(expected);actual['evalscript']+=' '
+    assert not cached_request_matches(actual,expected)
+    actual=deepcopy(expected);actual['input']['bounds']['bbox'][0]=float('nan')
+    assert not cached_request_matches(actual,expected)
+    actual=deepcopy(expected);actual['input']['bounds']['geometry']['coordinates'][0].pop()
+    assert not cached_request_matches(actual,expected)

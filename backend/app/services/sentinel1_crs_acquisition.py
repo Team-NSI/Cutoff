@@ -2,6 +2,8 @@
 from datetime import datetime,timezone
 import hashlib
 import json
+import math
+from copy import deepcopy
 from pathlib import Path
 
 from pyproj import Transformer
@@ -32,9 +34,31 @@ def corrected_request(label,area):
     return json.loads(json.dumps(request))
 
 
+def cached_request_matches(actual,expected):
+    """Only tolerate sub-micrometre platform rounding in projected coordinates.
+
+    PROJ's Linux/macOS output can differ by a few nanometres. Preserve exact
+    comparison of every other request field; never change stored request bytes.
+    """
+    def coordinates_match(a,b):
+        if isinstance(a,list) and isinstance(b,list):
+            return len(a)==len(b) and all(coordinates_match(x,y) for x,y in zip(a,b))
+        if type(a) not in (float,int) or type(b) not in (float,int):return False
+        return math.isfinite(a) and math.isfinite(b) and math.isclose(a,b,rel_tol=0,abs_tol=1e-7)
+    try:
+        normalized=deepcopy(actual)
+        bounds=normalized['input']['bounds'];target=expected['input']['bounds']
+        if not coordinates_match(bounds['bbox'],target['bbox']):return False
+        if not coordinates_match(bounds['geometry']['coordinates'],target['geometry']['coordinates']):return False
+        bounds['bbox']=target['bbox']
+        bounds['geometry']['coordinates']=target['geometry']['coordinates']
+        return normalized==expected
+    except (KeyError,TypeError):return False
+
+
 def verify_cached(root,label,area):
     metadata=json.loads((root/label/'metadata.json').read_text())
-    if metadata['request']!=corrected_request(label,area):raise ValueError('Cached processing request differs')
+    if not cached_request_matches(metadata['request'],corrected_request(label,area)):raise ValueError('Cached processing request differs')
     verify_catalog(metadata['catalog'],label,area);verify_scene_metadata(metadata['response_metadata'],label)
     for name,digest in metadata['checksums'].items():
         if sha256(root/label/name)!=digest:raise ValueError('Cached source checksum mismatch')
