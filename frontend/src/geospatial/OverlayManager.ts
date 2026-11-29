@@ -59,7 +59,7 @@ export class OverlayManager {
             const positions = entity.polyline?.positions?.getValue(JulianDate.now());
             if (!entity.position && positions?.length) entity.position = new ConstantPositionProperty(positions[Math.floor(positions.length / 2)]);
             if (powerMarker(properties) && entity.position && markers < 200) {
-              entity.billboard = new BillboardGraphics({ image: '/markers/power-asset.svg', width: 32, height: 40, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, scaleByDistance: new NearFarScalar(1500, 1, 100000, .65), distanceDisplayCondition: new DistanceDisplayCondition(0, 100000) }); markers++;
+              entity.billboard = new BillboardGraphics({ image: '/markers/power-asset.svg', width: 32, height: 40, verticalOrigin: VerticalOrigin.BOTTOM, heightReference: HeightReference.CLAMP_TO_GROUND, distanceDisplayCondition: new DistanceDisplayCondition(0, 100000) }); markers++;
             }
           }
           if (kind !== 'power') entity.name = kind === 'exposure' ? `${this.visualTest ? 'Simulated scenario emphasis' : 'Higher relative exposure'} · ${properties.physical_segment_id}` : kind === 'forest' ? `Road-buffer tree cover · ${properties.physical_segment_id ?? 'source geometry'}` : `OSM road · ${properties.edge_id ?? 'source geometry'}`;

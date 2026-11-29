@@ -6,6 +6,7 @@ import {
 } from 'cesium';
 import { useState } from 'react';
 import { BasemapManager } from '../geospatial/BasemapManager';
+import { renderResolutionScale } from '../geospatial/renderResolution';
 import { activeIonToken, PUBLIC_TERRAIN_URL } from '../geospatial/mapProviders';
 import { WeatherRasterManager, type WeatherRaster, type WeatherRasterStatus } from '../geospatial/WeatherRasterManager';
 import { AtmosphereIllustration, atmosphereStyle, type ExerciseAtmosphere } from '../geospatial/AtmosphereIllustration';
@@ -112,6 +113,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     let input: ScreenSpaceEventHandler | undefined;
     let removeCamera: (() => void) | undefined;
     let removeRenderError: (() => void) | undefined;
+    let resolutionObserver: ResizeObserver | undefined;
     let v: Viewer;
     const init = async () => {
       try {
@@ -124,7 +126,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
           fullscreenButton: false, infoBox: false, selectionIndicator: false,
           requestRenderMode: true, maximumRenderTimeChange: Infinity,
           contextOptions: { webgl: { alpha: false, antialias: false, powerPreference: 'low-power' } },
-          useBrowserRecommendedResolution: true,
+          useBrowserRecommendedResolution: false,
         });
         viewer.current = v;
         v.creditDisplay.addStaticCredit(new Credit('Municipality names and geographic bounds: Statistics Finland (2026), <a href="https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use" target="_blank" rel="noreferrer">CC BY 4.0</a>. Navigation extents only, not analytical coverage.', false));
@@ -134,14 +136,21 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
           sourcesLink.setAttribute('aria-label', 'Map sources and attribution');
           sourcesLink.title = 'Map sources and licences';
         }
-        v.resolutionScale = Math.min(1, 1.5 / window.devicePixelRatio);
+        const updateResolution = () => {
+          if (v.isDestroyed()) return;
+          v.resolutionScale = renderResolutionScale(v.container.clientWidth, v.container.clientHeight, window.devicePixelRatio);
+          v.scene.requestRender();
+        };
+        updateResolution();
+        resolutionObserver = new ResizeObserver(updateResolution);
+        resolutionObserver.observe(v.container);
         v.scene.globe.maximumScreenSpaceError = 2.5;
         v.scene.globe.tileCacheSize = 80;
         v.scene.globe.baseColor = Color.fromCssColorString('#17282d');
         v.scene.backgroundColor = Color.fromCssColorString('#06090c');
         v.scene.fog.enabled = true;
         v.scene.globe.showGroundAtmosphere = true;
-        v.scene.postProcessStages.fxaa.enabled = true;
+        v.scene.postProcessStages.fxaa.enabled = false;
         if (v.scene.skyAtmosphere) {
           v.scene.skyAtmosphere.perFragmentAtmosphere = navigator.hardwareConcurrency >= 8;
           v.scene.skyAtmosphere.atmosphereLightIntensity = 40;
@@ -205,7 +214,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
-      input?.destroy(); removeCamera?.(); removeRenderError?.();
+      input?.destroy(); removeCamera?.(); removeRenderError?.(); resolutionObserver?.disconnect();
       basemap.current?.destroy(); basemap.current = null;
       overlayManager.current?.destroy(); overlayManager.current = null;
       weatherRasterManager.current?.destroy(); weatherRasterManager.current = null;
