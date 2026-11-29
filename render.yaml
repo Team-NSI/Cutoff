@@ -1,0 +1,27 @@
+# Review the paid service/disk selections before creating this Blueprint.
+services:
+  - type: web
+    name: cutoff-api
+    runtime: docker
+    plan: standard
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /health
+    disk:
+      name: cutoff-application-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: CUTOFF_ENVIRONMENT
+        value: production
+      - key: CUTOFF_DEBUG
+        value: "false"
+      - key: CUTOFF_PROJECT_ROOT
+        value: /app
+      - key: CUTOFF_CORS_ORIGINS
+        sync: false
+      # Default bootstrap mode deliberately refuses business API requests.
+      - key: CUTOFF_BOOTSTRAP_ONLY
+        value: "true"
