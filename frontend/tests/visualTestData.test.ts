@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { realRoadSample, roadSampleBounds, visualTestLayers } from '../src/dev/visualTestData.ts';
+import { realRoadSample, roadSampleBounds, rehearsalRoads, visualTestLayers } from '../src/dev/visualTestData.ts';
 import { higherExposurePage } from '../src/api/vulnerability.ts';
 
 const manifest = JSON.parse(fs.readFileSync(new URL('../src/dev/fixtures/roads-provenance.json', import.meta.url), 'utf8'));
@@ -40,6 +40,19 @@ test('visual tests label fictional assumptions separately and never mutate real 
   const source = { ...testScene.exposure, total: 1, features: [testScene.exposure.features[0]] };
   const exposure = { classes: { relative_upper: { segments: 1, physical_length_m: 1 } }, summary: { evaluated_physical_segments: 1 }, weather: { reading: { timestamp_utc: '2025-12-27T22:00:00Z' } } };
   assert.equal(higherExposurePage(source, exposure as never), null);
+});
+
+test('deployed rehearsals apply selected assumptions without generating analytical scores', () => {
+  const entry = manifest.entries[2];
+  const source = realRoadSample(JSON.parse(fs.readFileSync(new URL(`../src/dev/fixtures/${entry.file}`, import.meta.url), 'utf8')));
+  const before = JSON.stringify(source);
+  const selected = String(source.features[3].properties.physical_segment_id);
+  const roads = rehearsalRoads(source, true, [selected, 'unknown']);
+  assert.deepEqual(roads.features.filter(f => f.properties.hypothetical_change_applied).map(f => f.properties.physical_segment_id), [selected]);
+  assert.ok(roads.features.every(f => f.properties.exposure_index === undefined && f.properties.availability_is_observed === false && f.properties.synthetic_test_preview === true));
+  assert.deepEqual(roads.features.map(f => f.geometry), source.features.map(f => f.geometry));
+  assert.ok(rehearsalRoads(source, false, [selected]).features.every(f => f.properties.available_in_model === true));
+  assert.equal(JSON.stringify(source), before);
 });
 
 test('invalid or missing source geometry produces no invented road sample', () => {

@@ -21,9 +21,14 @@ export function realRoadSample(value: unknown): GeographicPage {
   return { type: 'FeatureCollection', features, total: features.length, offset: 0, limit: 16 };
 }
 
-export function visualTestLayers(source: GeographicPage, obstructed: boolean, selectedIds = source.features.slice(0, 2).map(feature => String(feature.properties.physical_segment_id))) {
+export function rehearsalRoads(source: GeographicPage, obstructed: boolean, selectedIds = source.features.slice(0, 2).map(feature => String(feature.properties.physical_segment_id))): GeographicPage {
   const selected = new Set(selectedIds);
-  const roads: GeographicPage = { ...source, features: source.features.map(feature => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, hypothetical_change_applied: obstructed && selected.has(String(feature.properties.physical_segment_id)), available_in_model: !(obstructed && selected.has(String(feature.properties.physical_segment_id))), hypothetical_reason: 'Simulated exercise restriction, not an observed closure' } })) };
+  return { ...source, features: source.features.map(feature => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, hypothetical_change_applied: obstructed && selected.has(String(feature.properties.physical_segment_id)), available_in_model: !(obstructed && selected.has(String(feature.properties.physical_segment_id))), hypothetical_reason: 'Simulated exercise restriction, not an observed closure' } })) };
+}
+
+/** Decorative scores are exclusively for the standalone development inspection. */
+export function visualTestLayers(source: GeographicPage, obstructed: boolean, selectedIds = source.features.slice(0, 2).map(feature => String(feature.properties.physical_segment_id))) {
+  const roads = rehearsalRoads(source, obstructed, selectedIds);
   const features = source.features.slice(2, 9).map((feature, index) => ({ ...feature, properties: { ...feature.properties, synthetic_test_preview: true, exposure_index: [35, 65, 90][index % 3], interpretation: 'Scenario emphasis only; not a backend exposure result or municipal risk assessment' } }));
   return { roads, exposure: { ...source, features, total: features.length } };
 }

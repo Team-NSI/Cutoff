@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
-import { realRoadSample, roadSampleBounds, visualTestLayers } from './visualTestData';
+import { realRoadSample, roadSampleBounds, rehearsalRoads, visualTestLayers } from './visualTestData';
 import type { GeographicPage, GeographicFeature } from '../geospatial/visualModes';
 import type { Municipality } from '../api/analysis';
 import { areaNotices, type AreaNotice } from '../geospatial/areaNotices';
@@ -49,7 +49,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
     return () => clearInterval(timer);
   }, [playing]);
   useEffect(() => { if (progress === 1) setPlaying(false); }, [progress]);
-  const layers = useMemo(() => source ? visualTestLayers(source, stage >= 2, ids) : null, [source, stage >= 2, ids]);
+  const layers = useMemo(() => source ? import.meta.env.DEV && emphasis ? visualTestLayers(source, stage >= 2, ids) : { roads: rehearsalRoads(source, stage >= 2, ids), exposure: null } : null, [source, stage >= 2, ids, emphasis]);
   const exercisePower = useMemo<GeographicPage | null>(() => power ? { ...power, features: power.features.map((feature, index) => ({ ...feature, properties: { ...feature.properties, exercise_power_unavailable: powerFailure && stage >= 2 && index === 0 } })) } : null, [power, powerFailure, stage >= 2]);
   const scene = useMemo(() => source && layers ? { cityId: municipality.id, source, roads: layers.roads, exposure: emphasis ? layers.exposure : null, power: exercisePower, atmosphere, paused: false } : null, [source, layers, municipality.id, emphasis, exercisePower, atmosphere]);
   useEffect(() => { if (scene) onScene(scene); }, [scene, onScene]);
@@ -66,7 +66,7 @@ export default function RehearsalPreview({ municipality, perspective, onPerspect
       <div className="rehearsal-playback"><button className="primary" disabled={!source || !!error} onClick={() => { if (progress === 1) { setProgress(0); setRunSequence(value => value + 1); } setPlaying(!playing); }}>{playing ? <Pause size={14} /> : <Play size={14} />}{playing ? 'Pause rehearsal' : progress === 1 ? 'Replay rehearsal' : 'Play rehearsal'}</button><button className="icon-button" aria-label="Reset rehearsal preview" onClick={() => { setPlaying(false); setProgress(0); setRunSequence(value => value + 1); }}><RotateCcw size={15} /></button></div>
       <p className="muted-note" role="status">{stage < 2 ? `${stages[stage]} · source roads remain available in this exercise.` : `${stages[stage]} · ${scene?.roads.features.filter(feature => feature.properties.hypothetical_change_applied === true).length ?? 0} source road ways assumed unavailable.`}</p>
       <label className="analysis-field">Road restrictions to rehearse<select multiple size={4} value={ids} onChange={event => { setPlaying(false); setIds(Array.from(event.target.selectedOptions, option => option.value)); }}>{source?.features.map(feature => <option key={String(feature.id)} value={String(feature.properties.physical_segment_id)}>{String(feature.properties.name)}</option>)}</select></label>
-      <label className="analysis-ack"><input type="checkbox" checked={emphasis} onChange={event => setEmphasis(event.target.checked)} />Show scenario emphasis</label>
+      {import.meta.env.DEV && <label className="analysis-ack"><input type="checkbox" checked={emphasis} onChange={event => setEmphasis(event.target.checked)} />Show scenario emphasis</label>}
       <label className="analysis-ack"><input type="checkbox" checked={atmosphere} onChange={event => setAtmosphere(event.target.checked)} />Include assumed snow and gust atmosphere</label>
       <p className="muted-note">The atmosphere layer stays animated while enabled. Playback controls the road-disruption sequence; snow and gusts are exercise assumptions.</p>
       {stage >= 2 && <button className="area-link" onClick={openResponse}>Continue to crisis response →</button>}

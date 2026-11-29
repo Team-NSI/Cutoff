@@ -269,7 +269,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   useEffect(() => {
     const v = viewer.current;
     if (!v || !initialized || !props.overlayData || !props.overlays) return;
-    const manager = new OverlayManager(v, callbacks.current.overlays, kind => callbacks.current.onOverlayError(kind), import.meta.env.DEV && callbacks.current.visualTest === true);
+    const manager = new OverlayManager(v, callbacks.current.overlays, kind => callbacks.current.onOverlayError(kind), callbacks.current.visualTest === true);
     overlayManager.current = manager;
     manager.setFocus(callbacks.current.overlayFocus ?? null);
     void manager.load('power', props.overlayData.power ?? null);
@@ -286,7 +286,7 @@ export default forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   useEffect(() => {
     const v = viewer.current;
     if (!v || !initialized || props.intro) return;
-    const style = atmosphereStyle(props.overlays.weather.visible ? props.overlayData.weather : null, props.exerciseAtmosphere ?? null, import.meta.env.DEV && props.visualTest === true);
+    const style = atmosphereStyle(props.overlays.weather.visible ? props.overlayData.weather : null, props.exerciseAtmosphere ?? null, props.visualTest === true);
     if (!style) return;
     const illustration = new AtmosphereIllustration(v, style);
     return () => illustration.destroy();

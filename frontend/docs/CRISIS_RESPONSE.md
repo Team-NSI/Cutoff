@@ -4,13 +4,13 @@ The existing panels, municipality navigation, Earth viewer and backend implement
 
 ## Test cities
 
-In Vite development, choose a test city and select **Crisis response**. This advances the existing sequence to Disruption, revealing the explicitly selected road restrictions and power interruption. Rehearsal and Vulnerable areas remain available in the same panel.
+In the municipality selector, choose **Helsinki test**, **Espoo test** or **Rovaniemi test** and select **Crisis response**. These labelled rehearsals are available in development and deployed builds. This advances the existing sequence to Disruption, revealing the explicitly selected road restrictions and power interruption. Rehearsal and Vulnerable areas remain available in the same panel.
 
 The response desk supports incident acknowledgement, role assignment, action progress, decision notes, a public-information draft and a downloadable JSON review report. A completed exercise task requires acknowledgement, an assigned role and a decision note of at least ten characters. Editing a completed decision reopens its action. Role assignment is an exercise choice, not a verified assignment to a real organisation or staff member.
 
 The log records actual UI actions and their current timestamps, not historical incident times. These records remain in memory until the municipality, selected disruptions or rehearsal run changes. Map focus, closing the panel and switching tabs retain the current response. Reset/replay begins a new response session. Downloads include the source incident IDs, optional backend simulation/plan IDs, decisions, event log and an explicit `transmitted: false` field. No notification delivery, email, SMS, public warning broadcast or satellite transmission is implemented.
 
-Test-city response fixtures remain excluded from production builds. No routing, service-area, electricity-topology or affected-population result is invented for those cities.
+The deployed rehearsals load their real OSM source geometry on demand and keep simulated restrictions separate from backend results. Decorative exposure scores and the standalone inspection page remain development-only. No routing, service-area, electricity-topology or affected-population result is invented for those cities.
 
 ## Existing backend connection
 

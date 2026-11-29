@@ -18,7 +18,7 @@ export default function LocationSelector({ selected, scenarios, onSelect, onPrev
     document.addEventListener('keydown', close); return () => document.removeEventListener('keydown', close);
   }, [open]);
   const results = searchMunicipalities(places, query);
-  const testCities = import.meta.env.DEV ? places.filter(place => ['Helsinki', 'Espoo', 'Rovaniemi'].includes(place.name) && `${place.name} test`.toLocaleLowerCase('fi').includes(query.trim().toLocaleLowerCase('fi'))) : [];
+  const testCities = onPreview ? places.filter(place => ['Helsinki', 'Espoo', 'Rovaniemi'].includes(place.name) && `${place.name} test`.toLocaleLowerCase('fi').includes(query.trim().toLocaleLowerCase('fi'))) : [];
   const choose = (m: Municipality | null) => { onSelect(m); setOpen(false); setQuery(''); trigger.current?.focus(); };
   return <div className="location-selector">
     <button ref={trigger} className="region-button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><Search size={14} /><span>{selected?.name ?? 'Choose municipality'}</span><ChevronDown size={12} /></button>

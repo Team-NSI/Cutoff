@@ -24,7 +24,7 @@ import { roadSampleBounds } from './geospatial/geometryBounds';
 import VulnerableAreasMenu from './components/VulnerableAreasMenu';
 
 const Globe = lazy(() => import('./components/Globe'));
-const RehearsalPreview = import.meta.env.DEV ? lazy(() => import('./dev/RehearsalPreview')) : null;
+const RehearsalPreview = lazy(() => import('./dev/RehearsalPreview'));
 
 const catalog = [
   { id: 'fmi_weather', name: 'Weather observations', note: 'FMI · historical measurements', icon: Wind },
@@ -159,7 +159,6 @@ export default function App() {
     if (value) globe.current?.flyToArea(value.bounds); else globe.current?.flyTo('finland');
   }
   function choosePreview(value: Municipality) {
-    if (!import.meta.env.DEV) return;
     chooseMunicipality(value); setPreviewCity(value); setPerspective('rehearsal'); setMode('analytical');
     setOverlays(current => ({ ...current, power: { ...current.power, visible: true }, roads: { ...current.roads, visible: true }, exposure: { ...current.exposure, visible: true } }));
   }
@@ -315,7 +314,7 @@ function MapEvidence({ selection, datasets }: { selection: OverlaySelection; dat
     <p className="muted-note">Source geometry only. Operating state, electricity supply connections and outage consequences are unknown. No link to nearby roads or affected population has been inferred.</p>
     <p className="attribution">© OpenStreetMap contributors · ODbL. Contemporary bounded source extract, not a historical Hannes power-network snapshot.</p>
   </>;
-  if (import.meta.env.DEV && p.synthetic_test_preview === true) return <>
+  if (p.synthetic_test_preview === true) return <>
     <div className="context-kicker">REHEARSAL PREVIEW / SIMULATED CONDITIONS</div><h3>{String(p.name ?? selection.title)}</h3>
     <p className="panel-description">{p.hypothetical_change_applied === true ? 'This real road is assumed unavailable in the selected exercise.' : 'Real source road geometry with illustrative scenario emphasis.'}</p>
     <p className="muted-note">This preview does not establish observed damage, actual road status or backend exposure. Map pins reference vertices of the source road.</p>
