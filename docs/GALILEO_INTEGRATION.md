@@ -1,5 +1,9 @@
 # Galileo and warning integration: evidence boundary
 
+## Phase 14 update
+
+FINPOS broadcast navigation geometry is now implemented separately at `/api/v1/galileo/*`; see [GALILEO_OBSERVATIONS.md](GALILEO_OBSERVATIONS.md). Navigation metadata, modelled visibility and dimensionless DOP do not establish receiver participation, accuracy or OSNMA. The earlier receiver-status contract below remains unchanged and truthful. Full-orbit independent validation is not established. No EWSS delivery exists.
+
 Phase 10 implements honest capability reporting and a local warning exercise preview. It does **not** implement Galileo signal processing, a receiver parser, OSNMA cryptographic verification or EWSS satellite delivery.
 
 No genuine receiver log/device telemetry or supported documented receiver format is present in the local application data. `GET /api/v1/safehaven/galileo/status` therefore reports:

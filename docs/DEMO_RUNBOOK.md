@@ -1,5 +1,13 @@
 # Backend demo runbook
 
+## Phase 14 full-stack entry point
+
+Use the reviewed Phase 14 source snapshot plus its final artifact bundle; Git main alone does not yet contain these uncommitted changes or ignored data. Validate first with `conda run -n cutoff python -m scripts.validate_backend_artifacts`. Start the backend using the command below; in a second terminal run `cd frontend && npm run dev -- --port 5173 --strictPort`. Open `http://127.0.0.1:5173/` and Swagger `http://127.0.0.1:8000/docs`.
+
+Enter workspace→select Storm Hannes study→inspect historical weather/radar and Galileo Satellite Availability→Rehearsal tab→baseline description and acknowledgement→calculate→population estimate→preparedness draft→public facility/origin-node route→local Exercise preview. Do not choose a disruptive exercise without the explicit inputs described below. Galileo recent data are 27 November 2026, not live telemetry; DOP is dimensionless and lacks independent full-orbit validation. Browser validation is partial; HTTP workflow/build evidence is in [FINAL_FULLSTACK_REPORT.md](FINAL_FULLSTACK_REPORT.md).
+
+Frontend tests/build: `cd frontend && npm test && npm run build`. Actual local verification from repository root: `conda run -n cutoff python -m scripts.verify_fullstack`; frontend parser check: `cd frontend && node --experimental-strip-types scripts/check-local-integration.mjs`. Basemap internet access can be required. The backend's absence of acquisition calls does not make basemap providers offline.
+
 Final validation: **28 November 2026**, branch **backend**, Python **3.12.16**, Conda **cutoff**. Baseline backend demonstration and local Sentinel-1 observations are verified. This does not certify operational readiness or frontend rendering.
 
 ## Startup and preflight

@@ -1,5 +1,11 @@
 # Dataset sources and acquisition
 
+## Phase 14 FINPOS local source addition
+
+National Land Survey of Finland / FINPOS, two user-supplied RINEX 3.05 navigation ZIPs, with 371 Galileo records / 28 unique IDs (27 Dec 2025) and 351 / 30 (27 Nov 2026). Actual archive/member hashes and coverage are in [GALILEO_OBSERVATIONS.md](GALILEO_OBSERVATIONS.md) and the registry. Retrieval timestamp and dataset redistribution licence are unknown. Consult [FINPOS terms](https://www.maanmittauslaitos.fi/en/finpos/kayttoehdot); do not assume another NLS product's open licence applies. Keep these metadata with any locally prepared bundle and confirm reuse permission before external redistribution.
+
+Derived geometry run `e515a8e4133ca9f352086f76` uses only these navigation sources and the configured public study centre, not personal location records. It adds modelled E1 availability, skyplots and dimensionless DOP; no observations, positioning accuracy, authentication or emergency messages are inferred. The original source ZIPs and previous datasets remain unchanged.
+
 Final local validation: 28 November 2026. Current facts are consolidated in FINAL_PROJECT_FACTS.md and PHASE12_REPORT.md. The source history below distinguishes genuine observations from derived relative exposure, exploratory radar changes and explicitly hypothetical rehearsal consequences; none establishes observed damage or closures.
 
 ## Study area and historical window

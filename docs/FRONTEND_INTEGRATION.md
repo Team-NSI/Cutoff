@@ -1,5 +1,13 @@
 # Frontend integration quick-start and data contracts
 
+## Phase 14 current integration
+
+The merged React/Vite/Cesium frontend is present. Work is uncommitted on `feature/final-galileo-integration` based on main `1979a8b`; frontend changes are limited to evidence/API integration. Run `cd frontend && npm run dev -- --port 5173 --strictPort`; open `http://127.0.0.1:5173/`. Default API origin is `http://127.0.0.1:8000` (`VITE_API_BASE_URL` may include `/api/v1`). Do not set it blank without a same-origin API proxy. No private credentials belong in VITE_ variables.
+
+The Hannes overview now provides Galileo datasets/summary/epoch table/figures from `/api/v1/galileo/*`, all seven radar images plus actual acquisition facts, and baseline-dependent SafeHaven/warning controls. Conditional routes use explicit analytical node IDs and the returned simulation ID; warning previews require the matching plan ID. Changing selection invalidates dependent results. No live receiver or verified emergency capability is claimed. See [FINAL_FULLSTACK_REPORT.md](FINAL_FULLSTACK_REPORT.md) for the actual HTTP/build evidence and partial browser coverage.
+
+The following sections retain the existing backend contracts; earlier statements about a placeholder-only frontend describe the pre-integration handover.
+
 This is a backend API handover, not confirmation of frontend rendering. Work stays on `backend`; frontend files were not modified. Teammates confirmed development port **5173**. This checkout has only a frontend placeholder/example, so the separately developed frontend must still be connected and rendered by its team.
 
 ## 1. Start the backend

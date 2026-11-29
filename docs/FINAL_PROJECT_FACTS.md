@@ -1,5 +1,18 @@
 # Final project facts — verified prototype, not operational certification
 
+## Phase 14 additions
+
+The current prepared source is an integrated React/Vite/Cesium and FastAPI prototype, not yet committed/pushed. Eight analytical source families include FINPOS; Statistics Finland supplies an additional presentation-only municipality catalog. The existing analytical values below remain unchanged. Actual FINPOS results:
+
+| Dataset | Records | Unique IDs | Analysis UTC | Epochs | Visible min / mean / max | Mean PDOP | Mean HDOP |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| historical | 371 | 28 | 2025-12-27T20:00:00Z → 2025-12-27T23:00:00Z | 181 | 5 / 8.066298 / 9 | 2.592225 | 1.056537 |
+| recent | 351 | 30 | 2026-11-27T10:00:00Z → 2026-11-27T11:00:00Z | 61 | 7 / 7.868852 / 9 | 2.344871 | 1.192834 |
+
+Both analysis windows use 60-second steps and a 10° mask; DOP is dimensionless. Modelled geometry is not observed signal reception, measured accuracy, a receiver fix or independently validated operational navigation. No genuine receiver observations, OSNMA, verified emergency destination or actual EWSS delivery is supplied. FINPOS reuse permission is not established.
+
+Current evidence: 368 backend tests, 74 checksums, 24 frontend tests, production build success, 59 actual backend HTTP checks + 6 frontend resources and 13 actual-response frontend-parser checks. Native Chrome entry/workspace rendered; deeper browser workflow/console verification remains incomplete. Previous Phase 12 evidence below is retained as historical validation, not a new claim that Phase 14 is published.
+
 Verified **28 November 2026**. CutOff Rehearse is a backend prototype for municipal preparedness/infrastructure analysts to inspect historical environmental evidence and rehearse explicitly assumed road-availability changes and estimated accessibility consequences. Study area: **1 km radius around 23.645 E, 61.465 N, Pirkkala, Finland**; it is not all Pirkkala/Pirkanmaa. The application is not a validated storm-damage forecasting or emergency-dispatch system.
 
 ## Actual sources and roles
