@@ -1,5 +1,7 @@
 # Render backend and Vercel frontend — deployment preparation
 
+**Current launch choice: Render Free with private HTTPS startup restore.** Follow [RENDER_FREE.md](RENDER_FREE.md). The user selected this after bootstrap deployment succeeded. The paid persistent-disk upload procedure below is an alternative. Source through `71b1785` is committed and pushed; the new Free-tier changes require review/publishing. The live backend is currently bootstrap-only, not application-ready. `render.yaml` now selects Free without a disk; paid storage descriptions below describe the earlier alternative.
+
 Latest remote integration: `origin/main` at `2d96a15` was merged into `feature/final-galileo-integration` in local merge `12a6345`, preserving the Galileo backend commit `3786b56` and teammate history. The ScenarioOverview import conflict was resolved by retaining vulnerability/navigation changes alongside Galileo/radar/SafeHaven panels. A pre-integration stash is retained as a backup. Additional source, frontend and deployment edits remain uncommitted for review. No cloud resource has been created, archive uploaded or code pushed. Select and publish the complete reviewed snapshot before connecting the platforms; current remote main alone does not contain all local work.
 
 ## Architecture
@@ -19,7 +21,7 @@ Render uses an ephemeral filesystem unless a paid persistent disk is attached. O
 
 ## Render settings
 
-Use repository root as the build context, Dockerfile `./Dockerfile`. Do not set root directory to `backend/`: imports, scripts, scenario configuration and provenance paths require the repository structure. `render.yaml` provides a **paid Standard service and 1 GB disk** in Frankfurt; review cost/region in Render before creation. No resource was purchased here. Resource capacity under concurrent users is not load-tested. Auto-deploy is disabled to prevent accidental deployment of unreviewed commits.
+Use repository root as the build context, Dockerfile `./Dockerfile`. Do not set root directory to `backend/`: imports, scripts, scenario configuration and provenance paths require the repository structure. For the paid-disk alternative, select **Standard compute and a 1 GB disk** in Frankfurt; review cost/region before creation. The current `render.yaml` instead selects Free without a disk. No resource was purchased here. Resource capacity under concurrent users is not load-tested. Auto-deploy is disabled to prevent accidental deployment of unreviewed commits.
 
 Set these environment variables in Render:
 
