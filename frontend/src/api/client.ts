@@ -9,7 +9,7 @@ export class ApiError extends Error {
   status: number;
   constructor(status: number) { super(status === 409 ? 'These saved results need to be refreshed before this step can continue.' : status === 422 ? 'Please check your selections and exercise assumptions.' : status === 404 ? 'This selection has no available result. Choose another observation or study.' : 'The requested evidence is currently unavailable. Please try again later.'); this.status = status; }
 }
-async function get(path: string, signal: AbortSignal, body?: unknown): Promise<unknown> {
+export async function get(path: string, signal: AbortSignal, body?: unknown): Promise<unknown> {
   const response = await fetch(`${base}${path}`, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(body === undefined ? 15000 : 60000)]),
     method: body === undefined ? 'GET' : 'POST',
@@ -21,6 +21,7 @@ async function get(path: string, signal: AbortSignal, body?: unknown): Promise<u
 }
 const timeQuery = (timestamp?: string) => timestamp ? `&${new URLSearchParams({ timestamp })}` : '';
 export const previewUrl = (url: string) => /^\/api\/v1\/satellite\/previews\/(before_vv|after_vv|before_vh|after_vh|delta_vv|delta_vh|valid_overlap)\.png$/.test(url) ? `${base}${url}` : null;
+export const galileoPreviewUrl = (url: string) => /^\/api\/v1\/galileo\/previews\/(historical|recent)\/(skyplot|visibility|dop)\.png$/.test(url) ? `${base}${url}` : null;
 
 export const api = {
   health: async (signal: AbortSignal) => parseHealth(await get('/api/v1/health', signal)),
